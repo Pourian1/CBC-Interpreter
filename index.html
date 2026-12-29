@@ -1,0 +1,1992 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مفسر CBC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>مفسر CBC | هماتولوژی</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#09090b; --bg2:#111113; --card:#18181b; --card2:#1c1c21; --fill:#222227; --line:#2a2a31;
+  --text:#f4f4f5; --muted:#a1a1aa; --faint:#8b8b96;
+  --accent:#e11d48; --accent2:#f43f5e; --accent3:#be123c; --accentTint:rgba(225,29,72,.14); --accentLine:rgba(244,63,94,.42); --accentInk:#fda4af;
+  --ok:#34d399; --okTint:rgba(52,211,153,.11); --okLine:rgba(52,211,153,.36);
+  --warn:#fbbf24; --warnTint:rgba(251,191,36,.10); --warnLine:rgba(251,191,36,.36);
+  --hi:#fb923c; --hiTint:rgba(251,146,60,.11); --hiLine:rgba(251,146,60,.36);
+  --crit:#fb7185; --critTint:rgba(244,63,94,.16); --critLine:rgba(251,113,133,.46);
+  --fa:-apple-system, BlinkMacSystemFont, "SF Arabic", "Vazirmatn", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", Consolas, monospace;
+  --rad:18px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px;}
+body{
+  margin:0;color:var(--text);
+  background:
+    radial-gradient(900px 480px at 86% -8%, rgba(225,29,72,.20), transparent 62%),
+    radial-gradient(700px 420px at 0% 0%, rgba(190,18,60,.10), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  font-family:var(--fa);font-size:15px;line-height:1.6;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;-webkit-appearance:none;appearance:none;}
+h1,h2,h3,p,ul,ol{margin:0;}
+ul,ol{padding:0;list-style:none;}
+.ltr{direction:ltr;unicode-bidi:isolate;}
+.mono{font-family:var(--mono);}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;}
+
+.wrap{max-width:700px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(44px + env(safe-area-inset-bottom));}
+@media (min-width:900px){.wrap{max-width:1040px;padding-left:20px;padding-right:20px;}}
+
+.top{display:flex;align-items:center;gap:12px;padding:6px 2px 4px;}
+.mark{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#be123c 0%,#e11d48 55%,#9f1239 100%);
+  box-shadow:0 6px 18px rgba(225,29,72,.30), inset 0 1px 0 rgba(255,255,255,.18);}
+.mark svg{width:24px;height:24px;display:block;}
+.top-t{min-width:0;}
+.top h1{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25;}
+.top .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+.tabbar{position:sticky;top:0;z-index:30;padding:10px 0 8px;background:linear-gradient(to bottom, var(--bg) 72%, rgba(9,9,11,0));}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;}
+.tab{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;padding:0 4px;white-space:nowrap;transition:transform .12s ease-out, background-color .15s, color .15s;}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;box-shadow:0 4px 14px rgba(225,29,72,.28);}
+.tab:active{transform:scale(.97);}
+
+.interp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:4px;}
+@media (min-width:900px){
+  .interp-grid{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:16px;align-items:start;}
+}
+.interp-in{min-width:0;}
+.interp-out{min-width:0;}
+#result{scroll-margin-top:74px;}
+#result > *{margin-top:12px;}
+#result > *:first-child{margin-top:0;}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px;min-width:0;}
+.interp-in > .card{margin-top:10px;}
+.interp-in > .card:first-child{margin-top:0;}
+
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px;font-weight:800;}
+.gh-en{font-size:11px;font-weight:600;color:var(--accent2);letter-spacing:.02em;}
+.ghint{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.55;}
+
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--fill);border-radius:14px;padding:4px;}
+.seg button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;padding:0 2px;transition:transform .12s, background-color .15s, color .15s;}
+.seg button[aria-pressed="true"]{background:var(--accentTint);color:#fecdd3;box-shadow:inset 0 0 0 1px var(--accentLine);}
+.seg button:active{transform:scale(.97);}
+.pnote{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px;}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;align-items:end;margin-top:10px;}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.field.span3{grid-column:1 / -1;}
+.fname{font-size:12px;font-weight:650;color:var(--text);line-height:1.3;}
+.fsym{font-size:10.5px;color:var(--muted);line-height:1.25;font-family:var(--mono);letter-spacing:.01em;}
+.field input{
+  width:100%;height:46px;border:1px solid transparent;border-radius:12px;background:var(--fill);color:var(--text);
+  font-family:var(--mono);font-size:17px;font-weight:600;text-align:center;direction:ltr;padding:0 4px;
+  font-variant-numeric:tabular-nums;outline:none;
+  transition:border-color .12s, box-shadow .12s, background-color .12s;
+}
+.field.span3 input{height:52px;font-size:20px;}
+.field input::placeholder{color:var(--faint);font-weight:400;opacity:1;}
+.field input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(244,63,94,.22);background:var(--card2);}
+.field input.bad{border-color:var(--crit);background:var(--critTint);}
+
+.actions{display:flex;gap:8px;margin-top:12px;}
+.clear{flex:1;min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--muted);font-size:13.5px;font-weight:650;cursor:pointer;transition:transform .12s, border-color .15s, color .15s;}
+.clear:active{transform:scale(.98);border-color:var(--accentLine);color:var(--accentInk);}
+
+.hero{position:relative;border-radius:20px;padding:16px 16px 14px;background:var(--card);border:1px solid var(--line);min-width:0;}
+.hero-critical{border-color:var(--critLine);background:linear-gradient(155deg, rgba(225,29,72,.22), rgba(24,24,27,1) 62%);}
+.hero-abnormal{border-color:var(--accentLine);background:linear-gradient(155deg, rgba(225,29,72,.13), rgba(24,24,27,1) 58%);}
+.hero-normal{border-color:var(--okLine);background:linear-gradient(155deg, rgba(52,211,153,.09), rgba(24,24,27,1) 55%);}
+.hero-t{font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.01em;}
+.hero-s{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.hchip{font-size:11.5px;font-weight:650;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--text);}
+.hchip-crit{color:#fecdd3;border-color:var(--critLine);background:var(--critTint);}
+.hchip-warn{color:#fde68a;border-color:var(--warnLine);background:var(--warnTint);}
+.hero-empty p{font-size:13px;color:var(--muted);line-height:1.75;margin-top:6px;}
+.btn-goto{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;font-size:13.5px;font-weight:750;cursor:pointer;margin-top:12px;}
+.btn-goto:active{transform:scale(.98);}
+
+.flags{margin-top:12px;padding-top:12px;border-top:1px dashed var(--critLine);}
+.flags-h{font-size:12px;font-weight:800;color:var(--crit);letter-spacing:.01em;margin-bottom:6px;}
+.flag{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:var(--critTint);border:1px solid var(--critLine);}
+.flag + .flag{margin-top:6px;}
+.flag-ic{flex:0 0 auto;width:20px;height:20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;font-size:13px;line-height:20px;text-align:center;margin-top:1px;}
+.flag-b{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.flag-b b{font-size:13px;font-weight:750;color:#ffe4e6;}
+.flag-b span{font-size:12px;color:#fecdd3;line-height:1.55;}
+
+.ddx{padding:0;overflow:hidden;}
+.ddx summary{list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;}
+.ddx summary::-webkit-details-marker{display:none;}
+.ddx-title{font-size:14px;font-weight:800;line-height:1.45;}
+.ddx-cnt{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--accentInk);background:var(--accentTint);border:1px solid var(--accentLine);padding:3px 8px;border-radius:999px;}
+.ddx[open] summary{border-bottom:1px solid var(--line);}
+.ddx-list{padding:4px 14px 0;}
+.ddx-item{padding:10px 0;border-bottom:1px solid var(--line);}
+.ddx-item:last-child{border-bottom:0;}
+.ddx-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.ddx-top b{font-size:13.5px;font-weight:750;line-height:1.5;}
+.pill{flex:0 0 auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;}
+.pill-strong{color:#fecdd3;background:var(--accentTint);border-color:var(--accentLine);}
+.pill-soft{color:var(--muted);background:var(--fill);}
+.ddx-base{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6;}
+.tiny{padding:4px 14px 14px;font-size:11.5px;color:var(--muted);line-height:1.6;}
+
+.sec-h{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;line-height:1.4;}
+.sec-n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(140deg,#9f1239,#e11d48);}
+.sec-b{margin-top:10px;min-width:0;}
+.subh{font-size:12.5px;font-weight:750;color:var(--muted);margin-top:14px;}
+
+.lin-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+@media (min-width:900px){.lin-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.lin{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0;}
+.lin-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.lin-h h3{font-size:13px;font-weight:800;}
+.lin-en{font-size:10px;font-weight:650;color:var(--accent2);letter-spacing:.03em;}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;flex-wrap:wrap;padding:2px 0;}
+.row-l{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0;flex:1 1 auto;}
+.row-n{font-size:12px;color:var(--text);}
+.row-s{font-size:10.5px;color:var(--muted);font-family:var(--mono);}
+.row-rg{font-size:10px;color:var(--faint);font-family:var(--mono);}
+.row-r{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.row-v{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--text);}
+.badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;}
+.b-ok{color:var(--ok);background:var(--okTint);border-color:var(--okLine);}
+.b-warn{color:var(--warn);background:var(--warnTint);border-color:var(--warnLine);}
+.b-hi{color:var(--hi);background:var(--hiTint);border-color:var(--hiLine);}
+.b-crit{color:#fecdd3;background:var(--accentTint);border-color:var(--accent);}
+.b-muted{color:var(--muted);background:var(--fill);}
+
+.idx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;}
+@media (min-width:520px) and (max-width:899px){.idx-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.idx{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;}
+.idx-ok{border-color:var(--okLine);}
+.idx-warn{border-color:var(--warnLine);}
+.idx-crit{border-color:var(--critLine);}
+.idx-mark{border-color:var(--accentLine);}
+.idx-muted{border-color:var(--line);}
+.idx-n{font-size:11px;color:var(--muted);line-height:1.35;}
+.idx-v{font-family:var(--mono);font-size:16px;font-weight:750;margin-top:1px;color:var(--text);}
+.idx-u{font-size:10px;color:var(--muted);font-weight:500;font-family:var(--mono);}
+.idx-t{font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:1px;}
+.idx-crit .idx-t{color:#fecdd3;}
+
+.blist{display:flex;flex-direction:column;gap:6px;}
+.blist li{position:relative;padding-right:14px;font-size:13px;line-height:1.65;}
+.blist li::before{content:"";position:absolute;right:0;top:.66em;width:5px;height:5px;border-radius:999px;background:var(--accent2);}
+.blist.tight li{font-size:12.5px;line-height:1.6;}
+.none-block,.none{font-size:12.5px;color:var(--muted);line-height:1.6;}
+
+.clist{display:flex;flex-direction:column;gap:6px;}
+.c{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;line-height:1.6;}
+.c-ic{flex:0 0 auto;width:18px;height:18px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:2px;}
+.c-ok .c-ic{color:#052e1e;background:var(--ok);}
+.c-warn{border-color:var(--warnLine);background:var(--warnTint);}
+.c-warn .c-ic{color:#3a2600;background:var(--warn);}
+.c-info .c-ic{color:var(--muted);background:var(--fill);border:1px solid var(--line);}
+
+.wk + .wk{margin-top:12px;}
+.wk h3{font-size:13px;font-weight:800;color:var(--accentInk);margin-bottom:5px;}
+.wk .blist{gap:4px;}
+
+.cases-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px;}
+@media (min-width:900px){.cases-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.case-card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px;min-width:0;}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.case-n{font-size:11.5px;font-weight:750;color:var(--muted);}
+.case-chip{font-size:11px;font-weight:700;color:var(--accentInk);background:var(--accentTint);border:1px solid var(--accentLine);border-radius:999px;padding:3px 9px;}
+.case-title{font-size:14.5px;font-weight:800;margin-top:8px;line-height:1.5;}
+.case-lead{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6;}
+.case-data{direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.7;background:var(--fill);border-radius:10px;padding:8px 10px;margin-top:8px;color:#e4e4e7;overflow-wrap:anywhere;}
+.case-btn{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:12px;background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;font-size:13.5px;font-weight:750;cursor:pointer;transition:transform .12s, filter .15s;}
+.case-btn:active{transform:scale(.98);filter:brightness(1.08);}
+
+.ref-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;}
+@media (min-width:900px){.ref-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}}
+.ref-grid .card{margin:0;}
+.ref-grid .span2{grid-column:1 / -1;}
+.rt{font-size:15px;font-weight:800;margin-bottom:8px;}
+.rtable{width:100%;border-collapse:collapse;font-size:12px;}
+.rtable th,.rtable td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.rtable th{font-size:11px;font-weight:700;color:var(--muted);}
+.rtable tr:last-child td{border-bottom:0;}
+.rtable tbody td:first-child{color:var(--text);font-weight:600;}
+.formula{font-family:var(--mono);font-size:11.5px;line-height:1.8;background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#e4e4e7;white-space:pre-wrap;overflow-wrap:anywhere;}
+.fx{margin-top:10px;}
+.fx-t{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accentInk);line-height:1.6;}
+.fx-d{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px;}
+.sub-t{font-size:12px;font-weight:750;color:var(--text);margin-top:12px;}
+.algo{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.algo-blk{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;}
+.algo-h{font-family:var(--mono);font-size:12px;font-weight:750;color:var(--accentInk);}
+.algo-blk ul{margin-top:4px;display:flex;flex-direction:column;gap:3px;}
+.algo-blk li{font-size:12px;color:var(--text);line-height:1.55;padding-right:12px;position:relative;}
+.algo-blk li::before{content:"";position:absolute;right:0;top:.62em;width:4px;height:4px;border-radius:999px;background:var(--accent2);}
+.pnotes{display:flex;flex-direction:column;gap:5px;margin-top:10px;}
+.pnotes li{font-size:12px;color:var(--muted);line-height:1.65;padding-right:12px;position:relative;}
+.pnotes li::before{content:"";position:absolute;right:0;top:.7em;width:4px;height:4px;border-radius:999px;background:var(--faint);}
+
+.foot{margin-top:18px;padding:14px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;}
+.foot .disc{font-size:11.5px;color:var(--muted);line-height:1.7;}
+.foot .credit{direction:ltr;font-size:12px;color:var(--muted);letter-spacing:.01em;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.2C12 2.2 5.4 9.9 5.4 14.6a6.6 6.6 0 0 0 13.2 0C18.6 9.9 12 2.2 12 2.2z" fill="currentColor"/><path d="M9.4 14.8a2.8 2.8 0 0 0 2.8 2.8" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="top-t">
+      <h1>مفسر CBC</h1>
+      <div class="sub">هماتولوژی · تفسیر شمارش خون و افتراقی</div>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="بخش‌های مفسر CBC">
+    <div class="tabs">
+      <button type="button" class="tab" id="tab-interp" role="tab" aria-selected="true" aria-controls="panel-interp">مفسر سریع</button>
+      <button type="button" class="tab" id="tab-cases" role="tab" aria-selected="false" aria-controls="panel-cases">کیس‌های تمرینی</button>
+      <button type="button" class="tab" id="tab-ref" role="tab" aria-selected="false" aria-controls="panel-ref">راهنمای مرجع</button>
+    </div>
+  </nav>
+
+  <section id="panel-interp" class="panel" role="tabpanel" aria-labelledby="tab-interp">
+    <div class="interp-grid">
+      <div class="interp-in">
+        <div class="card">
+          <h2 class="gh"><span>پروفایل بیمار</span><span class="gh-en ltr">Reference profile</span></h2>
+          <div class="seg" role="group" aria-label="پروفایل بیمار" style="margin-top:8px;">
+            <button type="button" data-profile="male" aria-pressed="true">بزرگسال مرد</button>
+            <button type="button" data-profile="female" aria-pressed="false">بزرگسال زن</button>
+            <button type="button" data-profile="pregnant" aria-pressed="false">باردار</button>
+          </div>
+          <p id="profile-note" class="pnote"></p>
+        </div>
+
+        <div class="card">
+          <h2 class="gh"><span>ردهٔ قرمز</span><span class="gh-en ltr">RBC &amp; Indices</span></h2>
+          <p class="ghint">هموگلوبین، هماتوکریت، شمارش گلبول قرمز و شاخص‌های آن.</p>
+          <div class="grid3">
+            <label class="field"><span class="fname">هموگلوبین</span><span class="fsym ltr">Hb · g/dL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="hb" placeholder="14.0" aria-label="هموگلوبین Hb"></label>
+            <label class="field"><span class="fname">هماتوکریت</span><span class="fsym ltr">Hct · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="hct" placeholder="42" aria-label="هماتوکریت Hct"></label>
+            <label class="field"><span class="fname">گلبول قرمز</span><span class="fsym ltr">RBC · ×10⁶/µL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="rbc" placeholder="4.9" aria-label="شمارش گلبول قرمز RBC"></label>
+            <label class="field"><span class="fname">حجم متوسط گلبول</span><span class="fsym ltr">MCV · fL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mcv" placeholder="90" aria-label="حجم متوسط گلبول MCV"></label>
+            <label class="field"><span class="fname">هموگلوبین سلولی</span><span class="fsym ltr">MCH · pg</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mch" placeholder="30" aria-label="هموگلوبین متوسط سلولی MCH"></label>
+            <label class="field"><span class="fname">غلظت هموگلوبین</span><span class="fsym ltr">MCHC · g/dL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mchc" placeholder="33" aria-label="غلظت متوسط هموگلوبین سلولی MCHC"></label>
+            <label class="field"><span class="fname">پهنای توزیع</span><span class="fsym ltr">RDW-CV · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="rdw" placeholder="13.0" aria-label="پهنای توزیع گلبول قرمز RDW-CV"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="gh"><span>ردهٔ سفید</span><span class="gh-en ltr">WBC &amp; Diff</span></h2>
+          <p class="ghint">درصدهای افتراقی اختیاری‌اند؛ شمارش مطلق فقط با WBC + درصد محاسبه می‌شود.</p>
+          <div class="grid3">
+            <label class="field span3"><span class="fname">شمارش لکوسیت</span><span class="fsym ltr">WBC · ×10³/µL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="wbc" placeholder="7.0" aria-label="شمارش لکوسیت WBC"></label>
+            <label class="field"><span class="fname">نوتروفیل</span><span class="fsym ltr">Neut · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="neut" placeholder="60" aria-label="درصد نوتروفیل"></label>
+            <label class="field"><span class="fname">لنفوسیت</span><span class="fsym ltr">Lymph · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="lymph" placeholder="30" aria-label="درصد لنفوسیت"></label>
+            <label class="field"><span class="fname">مونوسیت</span><span class="fsym ltr">Mono · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mono" placeholder="6" aria-label="درصد مونوسیت"></label>
+            <label class="field"><span class="fname">ائوزینوفیل</span><span class="fsym ltr">Eos · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="eos" placeholder="2" aria-label="درصد ائوزینوفیل"></label>
+            <label class="field"><span class="fname">بازوفیل</span><span class="fsym ltr">Baso · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="baso" placeholder="1" aria-label="درصد بازوفیل"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="gh"><span>پلاکت و رتیکولوسیت</span><span class="gh-en ltr">PLT &amp; Retic</span></h2>
+          <p class="ghint">MPV و Retic% اختیاری‌اند؛ RPI فقط با Retic% + Hct محاسبه می‌شود.</p>
+          <div class="grid3">
+            <label class="field"><span class="fname">پلاکت</span><span class="fsym ltr">PLT · ×10³/µL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="plt" placeholder="250" aria-label="شمارش پلاکت PLT"></label>
+            <label class="field"><span class="fname">حجم متوسط پلاکتی</span><span class="fsym ltr">MPV · fL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mpv" placeholder="9.5" aria-label="حجم متوسط پلاکتی MPV"></label>
+            <label class="field"><span class="fname">رتیکولوسیت</span><span class="fsym ltr">Retic · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="retic" placeholder="1.0" aria-label="درصد رتیکولوسیت"></label>
+          </div>
+          <div class="actions">
+            <button type="button" class="clear" id="clear-btn">پاک کردن مقادیر</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result" class="interp-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="panel-cases" class="panel" role="tabpanel" aria-labelledby="tab-cases" hidden>
+    <div class="card" style="margin-top:4px;">
+      <h2 class="rt" style="margin-bottom:4px;">کیس‌های تمرینی</h2>
+      <p class="ghint">هر کیس یک CBC واقع‌نماست؛ با لمس دکمه، مقادیر در مفسر بارگذاری و نتیجه ساخته می‌شود. اول خودت تفسیر کن، بعد مقایسه کن.</p>
+    </div>
+    <div class="cases-grid" id="cases-list"></div>
+  </section>
+
+  <section id="panel-ref" class="panel" role="tabpanel" aria-labelledby="tab-ref" hidden>
+    <div class="ref-grid">
+      <article class="card">
+        <h2 class="rt">مقادیر مرجع</h2>
+        <table class="rtable ltr" dir="ltr">
+          <thead><tr><th>Parameter</th><th>Adult male</th><th>Adult female</th><th>Pregnant</th></tr></thead>
+          <tbody>
+            <tr><td>Hb (g/dL)</td><td>13.5–17.5</td><td>12.0–15.5</td><td>≥ 11.0 (T1/T3) · ≥ 10.5 (T2)</td></tr>
+            <tr><td>Hct (%)</td><td>41–53</td><td>36–46</td><td>32–45*</td></tr>
+            <tr><td>RBC (×10⁶/µL)</td><td>4.5–5.9</td><td>4.0–5.2</td><td>3.5–5.2*</td></tr>
+            <tr><td>MCV (fL)</td><td>80–100</td><td>80–100</td><td>80–100</td></tr>
+            <tr><td>MCH (pg)</td><td>27–33</td><td>27–33</td><td>27–33</td></tr>
+            <tr><td>MCHC (g/dL)</td><td>32–36</td><td>32–36</td><td>32–36</td></tr>
+            <tr><td>RDW-CV (%)</td><td>11.5–14.5</td><td>11.5–14.5</td><td>11.5–14.5</td></tr>
+            <tr><td>WBC (×10³/µL)</td><td>4.0–11.0</td><td>4.0–11.0</td><td>4.0–11.0</td></tr>
+            <tr><td>PLT (×10³/µL)</td><td>150–450</td><td>150–450</td><td>150–450</td></tr>
+            <tr><td>MPV (fL)</td><td>7.5–11.5</td><td>7.5–11.5</td><td>7.5–11.5</td></tr>
+            <tr><td>Retic (%)</td><td>0.5–2.0</td><td>0.5–2.0</td><td>0.5–2.0</td></tr>
+          </tbody>
+        </table>
+        <ul class="pnotes">
+          <li>بازه‌ها وابسته به آزمایشگاه و آنالایزرند؛ بازهٔ مرجع آزمایشگاه خودت را مبنا بگیر.</li>
+          <li>بارداری: آستانهٔ Hb برای آنمی بر اساس WHO کمتر از 11.0 در سه ماههٔ ۱ و ۳ و کمتر از 10.5 در سه ماههٔ ۲ است. Hct و RBC در بارداری فقط تقریبی‌اند (همودیلوشن فیزیولوژیک) و Hb مبنای اصلی است (*).</li>
+          <li>در این ابزار برای پروفایل باردار آستانهٔ عمومی Hb کمتر از 11.0 اعمال شده است.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="rt">الگوریتم آنمی بر اساس MCV و RDW</h2>
+        <div class="algo">
+          <div class="algo-blk">
+            <div class="algo-h">MCV &lt; 80 fL — میکروسیتیک</div>
+            <ul>
+              <li>RDW بالا + Mentzer &gt; 13 + Green–King &gt; 65 ← به نفع فقر آهن (IDA)</li>
+              <li>RDW نرمال + Mentzer &lt; 13 + Green–King &lt; 65 ← به نفع تالاسمی تریت</li>
+              <li>RDW بالا با Mentzer پایین ← الگوی مختلط (تالاسمی + کمبود آهن)؛ پنل آهن و الکتروفورز Hb</li>
+              <li>سایر: کمخونی بیماری مزمن شدید، سیدروبلاستیک (سرب، الکل، دارو)، HbE/HbC/HbS</li>
+            </ul>
+          </div>
+          <div class="algo-blk">
+            <div class="algo-h">MCV 80–100 fL — نورموسیتیک</div>
+            <ul>
+              <li>RDW بالا: کمبود مختلط یا زودرس، همولیز، خونریزی اخیر</li>
+              <li>RDW نرمال: بیماری مزمن/التهاب، CKD، خونریزی حاد، همولیز، بیماری مغز استخوان</li>
+              <li>RPI ≥ 2: همولیز یا خونریزی · RPI &lt; 2: هیپوپرولیفراتیو (ACD، CKD، آهن زودرس، MDS)</li>
+            </ul>
+          </div>
+          <div class="algo-blk">
+            <div class="algo-h">MCV &gt; 100 fL — ماکروسیتیک</div>
+            <ul>
+              <li>RDW بالا: مگالوبلاستیک (B12/فولات)، دارو، MDS</li>
+              <li>RDW نرمال: الکل/کبد/کمکاریروئیدی/دارو/MDS یا رتیکولوسیتوز</li>
+              <li>RPI ≥ 2: همولیز یا خونریزی · RPI &lt; 2: مگالوبلاستیک/غیرمگالوبلاستیک</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="pnotes">
+          <li>Mentzer و Green–King فقط در میکروسیتوز (MCV &lt; 80) اعتبار دارند و هیچ‌کدام تشخیصی نیستند؛ تأیید با پنل آهن و الکتروفورز Hb.</li>
+          <li>اریتروسیتوز: Hb یا Hct بالای حد بالا؛ افتراق نسبی (کم‌آبی/دیورتیک) از مطلق (هیپوکسی مزمن، سیگار، آپنهٔ خواب، EPO، پلی‌سیتمی ورا) با EPO، JAK2 و SpO2/COHb.</li>
+        </ul>
+      </article>
+
+      <article class="card span2">
+        <h2 class="rt">شاخص‌ها و فرمول‌ها</h2>
+        <div class="formula ltr" dir="ltr">Rule of Three    Hb (g/dL) × 3 ≈ Hct (%)          warn if > 10% off
+MCHC             Hb ÷ Hct × 100             warn if > 5% off entered MCHC
+MCV              Hct ÷ RBC × 10             warn if > 6% off entered MCV
+MCH              Hb ÷ RBC × 10
+Mentzer          MCV ÷ RBC                  ONLY if MCV < 80:  > 13 IDA · < 13 thal trait
+Green &amp; King   (MCV² × RDW) ÷ (100 × Hb)  ONLY if MCV < 80:  < 65 thal trait · > 65 IDA
+NLR              %Neut ÷ %Lymph             supportive, non-specific</div>
+        <div class="formula ltr" dir="ltr" style="margin-top:8px">ANC = WBC (×10³/µL) × %Neut × 10      (cells/µL)
+ALC = WBC × %Lymph × 10   ·   AEC = WBC × %Eos × 10
+AMC = WBC × %Mono × 10    ·   ABC = WBC × %Baso × 10
+
+ANC    Normal ≥ 1500 · Mild 1000–1499 · Moderate 500–999 · Severe < 500
+ALC    Lymphopenia < 1000 · Lymphocytosis > 4000 (CLL if persistent > 5000 in older adults)
+AEC    Eosinophilia > 500 · Hypereosinophilia > 1500
+AMC    Monocytosis > 1000 (borderline 800–1000)
+ABC    Basophilia > 200 (MPN / CML clue)
+
+Corrected Retic % = Retic % × (Hct ÷ 45)
+RPI = Corrected Retic % ÷ maturation factor   (Hct ≥40 → 1.0 · 30–39 → 1.5 · 20–29 → 2.0 · <20 → 2.5)
+RPI < 2 hypoproliferative · 2–3 appropriate response · > 3 brisk
+Retic takes 3–5 days to rise after acute bleeding</div>
+        <ul class="pnotes">
+          <li>NLR شاخصی حمایتی و غیراختصاصی است؛ برای آن تشخیص قطعی نده.</li>
+          <li>RPI فقط وقتی محاسبه می‌شود که Retic % و Hct هر دو وارد شده باشند.</li>
+          <li>واحد WBC در فرمول‌های بالا ×10³/µL است؛ حاصل در cells/µL است.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="rt">درجه‌بندی ANC و عامل بلوغ RPI</h2>
+        <table class="rtable ltr" dir="ltr">
+          <thead><tr><th>ANC grade</th><th>ANC (cells/µL)</th></tr></thead>
+          <tbody>
+            <tr><td>Normal</td><td>≥ 1500</td></tr>
+            <tr><td>Mild neutropenia</td><td>1000–1499</td></tr>
+            <tr><td>Moderate neutropenia</td><td>500–999</td></tr>
+            <tr><td>Severe neutropenia</td><td>&lt; 500 (febrile neutropenia risk)</td></tr>
+          </tbody>
+        </table>
+        <table class="rtable ltr" dir="ltr" style="margin-top:12px">
+          <thead><tr><th>Hct (%) — Retic maturation factor</th><th>Factor</th></tr></thead>
+          <tbody>
+            <tr><td>Hct ≥ 40</td><td>1.0</td></tr>
+            <tr><td>Hct 30–39</td><td>1.5</td></tr>
+            <tr><td>Hct 20–29</td><td>2.0</td></tr>
+            <tr><td>Hct &lt; 20</td><td>2.5</td></tr>
+          </tbody>
+        </table>
+        <ul class="pnotes">
+          <li>RPI کمتر از 2: پاسخ هیپوپرولیفراتیو/نامناسب. RPI بین 2 تا 3: پاسخ مناسب (همولیز یا خونریزی). بیشتر از 3: پاسخ تشدیدشده.</li>
+          <li>در خونریزی حاد، رتیکولوسیت تا ۳ تا ۵ روز بالا نمی‌آید؛ RPI اولیه ممکن است گمراه‌کننده باشد.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="rt">پرچم‌های خطر بحرانی</h2>
+        <table class="rtable ltr" dir="ltr">
+          <thead><tr><th>Finding</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Hb &lt; 7.0 g/dL</td><td>Severe anemia — urgent transfusion/bleeding assessment</td></tr>
+            <tr><td>PLT &lt; 20 ×10³/µL</td><td>Spontaneous bleeding risk — urgent assessment</td></tr>
+            <tr><td>PLT &lt; 50 ×10³/µL</td><td>Bleeding risk with invasive procedures</td></tr>
+            <tr><td>ANC &lt; 500/µL</td><td>Severe neutropenia — febrile neutropenia / sepsis risk</td></tr>
+            <tr><td>WBC &gt; 50 ×10³/µL</td><td>Hyperleukocytosis — urgent PBS for leukemia/leukemoid reaction; leukostasis risk</td></tr>
+            <tr><td>WBC &lt; 1.5 ×10³/µL</td><td>Severe leukopenia</td></tr>
+            <tr><td>Pancytopenia</td><td>All three lines low — urgent PBS and hematology</td></tr>
+            <tr><td>MCHC &gt; 36.5 g/dL</td><td>Hereditary spherocytosis, cold agglutinin, hemolysis / lipemia sample</td></tr>
+            <tr><td>PLT &gt; 1000 ×10³/µL</td><td>Severe thrombocytosis — MPN evaluation; thrombosis and bleeding risk</td></tr>
+          </tbody>
+        </table>
+        <ul class="pnotes"><li>این آستانه‌ها راهنمای اقدام فوری‌اند، نه تشخیص؛ با بالین تطبیق بده و پروتکل مرکز خودت را مبنا بگیر.</li></ul>
+      </article>
+
+      <article class="card span2">
+        <h2 class="rt">نکات لام خون محیطی (PBS)</h2>
+        <table class="rtable ltr" dir="ltr">
+          <thead><tr><th>Smear finding</th><th>Consider</th></tr></thead>
+          <tbody>
+            <tr><td>Microcytes, hypochromia, pencil cells</td><td>Iron deficiency, thalassemia trait</td></tr>
+            <tr><td>Target cells</td><td>Thalassemia, liver disease, HbC</td></tr>
+            <tr><td>Schistocytes</td><td>TMA (TTP/HUS/DIC), mechanical hemolysis</td></tr>
+            <tr><td>Spherocytes</td><td>Hereditary spherocytosis, AIHA</td></tr>
+            <tr><td>Bite cells / Heinz bodies</td><td>G6PD deficiency</td></tr>
+            <tr><td>Basophilic stippling</td><td>Lead poisoning, thalassemia</td></tr>
+            <tr><td>Blasts</td><td>Acute leukemia</td></tr>
+            <tr><td>Smudge cells</td><td>CLL</td></tr>
+            <tr><td>Hypersegmented neutrophils, oval macrocytes</td><td>Megaloblastic anemia (B12/folate)</td></tr>
+            <tr><td>Teardrop cells (dacrocytes)</td><td>Myelofibrosis, marrow infiltration</td></tr>
+            <tr><td>Left shift, toxic granulation, Döhle bodies</td><td>Infection / inflammation</td></tr>
+            <tr><td>Platelet clumps</td><td>Pseudothrombocytopenia (EDTA)</td></tr>
+            <tr><td>Rouleaux</td><td>Myeloma, hyperproteinemia</td></tr>
+          </tbody>
+        </table>
+        <ul class="pnotes">
+          <li>لام خون محیطی (PBS) گام بعدی هر الگوی غیرطبیعی CBC است؛ اول کلامپ پلاکتی (سودوترومبوسیتوپنی) و بلست‌ها را رد کن.</li>
+          <li>در لوکوسیتوز شدید یا وجود بلست، افتراق خودکار قابل اعتماد نیست — شمارش دستی و در صورت لزوم فلوسیتومتری.</li>
+        </ul>
+      </article>
+
+      <article class="card span2">
+        <h2 class="rt">محدودیت‌ها، سلب مسئولیت و منابع</h2>
+        <ul class="pnotes">
+          <li>این ابزار آموزشی و پشتیبان تصمیم است، نه تشخیص؛ هیچ‌گاه جای ارزیابی بالینی، قضاوت پزشک/پرستار، لام خون محیطی یا تأیید آزمایشگاه را نمی‌گیرد.</li>
+          <li>مقادیر مرجع و پاسخ دستگاه‌ها بین آزمایشگاه‌ها متفاوت است؛ بازهٔ خود آزمایشگاه را مبنا بگیر.</li>
+          <li>افتراق خودکار در لوکوسیتوز شدید، حضور بلست‌ها یا نمونهٔ نامناسب قابل اعتماد نیست؛ شمارش دستی لام و در صورت لزوم فلوسیتومتری لازم است.</li>
+          <li>شاخص‌های Mentzer و Green–King و RPI فقط کمکی‌اند؛ تشخیص فقر آهن/تالاسمی با پنل آهن، فریتین و الکتروفورز Hb و تشخیص همولیز با LDH، هاپتوگلوبین، کومبس و لام است.</li>
+          <li>عدد را همیشه با روند قبلی و شرح‌حال بیمار بسنج؛ یک CBC تک‌باره هرگز کل تصویر را نمی‌دهد.</li>
+        </ul>
+        <div class="sub-t">منابع برای مطالعهٔ بیشتر</div>
+        <ul class="pnotes">
+          <li>WHO. Guideline on haemoglobin cutoffs to define anaemia in individuals and populations. 2024 — آستانه‌های آنمی و بارداری.</li>
+          <li>Mentzer WC. Differentiation of microcytic from other kinds of anemia. Lancet. 1973 — شاخص Mentzer.</li>
+          <li>Green R, King R. A new red cell discriminant incorporating volume dispersion for differentiating iron deficiency anemia from thalassemia minor. Blood Cells. 1989 — شاخص Green &amp; King.</li>
+          <li>Bain BJ. Blood Cells: A Practical Guide, 6th ed. Wiley-Blackwell, 2021 — مورفولوژی لام و نکات افتراقی.</li>
+          <li>Kaushansky K, et al. Williams Hematology, 10th ed. McGraw-Hill, 2021 · Greer JP, et al. Wintrobe's Clinical Hematology, 15th ed. 2023 — مرجع کلی هماتولوژی.</li>
+          <li>مشخصات منابع به‌صورت نویسنده/عنوان/سال آمده و هیچ DOI یا لینک جعلی ساخته نشده است.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="disc">این صفحه یک ابزار آموزشی است و جایگزین قضاوت بالینی، ارزیابی بیمار یا لام خون محیطی (PBS) نیست. تفسیر نهایی با پزشک/پرستار و آزمایشگاه است.</p>
+    <div class="credit ltr" dir="ltr">© 2026 Mohammad Lakpourian</div>
+  </footer>
+</div>
+
+<script>
+/*
+ * CBC & Hematologic Differential Interpreter — clinical engine.
+ * No dependencies, no network. Pure functions + teaching cases.
+ * Values are parsed only when present; empty fields stay null and are never treated as 0.
+ */
+(function (root) {
+  'use strict';
+
+  var KEYS = ['hb','hct','rbc','mcv','mch','mchc','rdw','wbc','neut','lymph','mono','eos','baso','plt','mpv','retic'];
+  var DIFF_KEYS = ['neut','lymph','mono','eos','baso'];
+
+  var META = {
+    hb:    { fa: 'هموگلوبین',        sym: 'Hb',     unit: 'g/dL' },
+    hct:   { fa: 'هماتوکریت',        sym: 'Hct',    unit: '%' },
+    rbc:   { fa: 'گلبول قرمز',       sym: 'RBC',    unit: '×10⁶/µL' },
+    mcv:   { fa: 'حجم متوسط گلبول',  sym: 'MCV',    unit: 'fL' },
+    mch:   { fa: 'هموگلوبین سلولی',  sym: 'MCH',    unit: 'pg' },
+    mchc:  { fa: 'غلظت هموگلوبین',   sym: 'MCHC',   unit: 'g/dL' },
+    rdw:   { fa: 'پهنای توزیع',      sym: 'RDW-CV', unit: '%' },
+    wbc:   { fa: 'شمارش لکوسیت',     sym: 'WBC',    unit: '×10³/µL' },
+    neut:  { fa: 'نوتروفیل',         sym: 'Neut',   unit: '%' },
+    lymph: { fa: 'لنفوسیت',          sym: 'Lymph',  unit: '%' },
+    mono:  { fa: 'مونوسیت',          sym: 'Mono',   unit: '%' },
+    eos:   { fa: 'ائوزینوفیل',       sym: 'Eos',    unit: '%' },
+    baso:  { fa: 'بازوفیل',          sym: 'Baso',   unit: '%' },
+    plt:   { fa: 'پلاکت',            sym: 'PLT',    unit: '×10³/µL' },
+    mpv:   { fa: 'حجم متوسط پلاکتی', sym: 'MPV',    unit: 'fL' },
+    retic: { fa: 'رتیکولوسیت',       sym: 'Retic',  unit: '%' }
+  };
+
+  var PROFILES = {
+    male:     { fa: 'بزرگسال مرد', hb: [13.5, 17.5], hct: [41, 53], rbc: [4.5, 5.9] },
+    female:   { fa: 'بزرگسال زن',  hb: [12.0, 15.5], hct: [36, 46], rbc: [4.0, 5.2] },
+    pregnant: { fa: 'باردار',      hb: [11.0, 15.5], hct: [32, 45], rbc: [3.5, 5.2], approx: ['hct', 'rbc'] }
+  };
+
+  var SHARED_RANGES = {
+    mcv: [80, 100], mch: [27, 33], mchc: [32, 36], rdw: [11.5, 14.5],
+    wbc: [4.0, 11.0], plt: [150, 450], mpv: [7.5, 11.5], retic: [0.5, 2.0]
+  };
+
+  var CLASS_FA = {
+    microcytic: 'میکروسیتیک (< 80 fL)',
+    normocytic: 'نورموسیتیک (80–100 fL)',
+    macrocytic: 'ماکروسیتیک (> 100 fL)'
+  };
+  var CLASS_SHORT = { microcytic: 'میکروسیتیک', normocytic: 'نورموسیتیک', macrocytic: 'ماکروسیتیک' };
+  var SEV_FA = { mild: 'خفیف', moderate: 'متوسط', severe: 'شدید' };
+
+  function rangeFor(key, profile) {
+    var P = PROFILES[profile] || PROFILES.male;
+    if (key === 'hb' || key === 'hct' || key === 'rbc') return P[key];
+    return SHARED_RANGES[key] || null;
+  }
+
+  /* Persian/Arabic digits and Persian/Arabic comma → ASCII decimal number.
+     Whitespace-only or non-numeric text → null (never 0). Negative → null. */
+  function num(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var s = String(v).trim();
+    if (!s) return null;
+    s = s
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 1776); })
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 1632); })
+      .replace(/[\u066B\u066C\u060C,\u060C\u066A%]/g, function (c) {
+        return (c === '\u066A' || c === '%') ? '' : '.';
+      });
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    var x = parseFloat(s);
+    return isFinite(x) ? x : null;
+  }
+
+  function rnd(x, d) {
+    var f = Math.pow(10, d === undefined ? 1 : d);
+    return Math.round(x * f) / f;
+  }
+  function fx(x, d) {
+    if (x === null || x === undefined || !isFinite(x)) return '—';
+    var dd = d === undefined ? 1 : d;
+    return rnd(x, dd).toFixed(dd);
+  }
+  function numStr(x) {
+    if (x === null || x === undefined || !isFinite(x)) return '—';
+    return String(Math.round(x * 100) / 100);
+  }
+  function statusOf(x, rg) {
+    if (x === null || !rg) return null;
+    if (x < rg[0]) return 'low';
+    if (x > rg[1]) return 'high';
+    return 'normal';
+  }
+
+  function compute(raw) {
+    raw = raw || {};
+    var profile = PROFILES[raw.profile] ? raw.profile : 'male';
+    var P = PROFILES[profile];
+
+    /* ---------- 1. parse ---------- */
+    var v = {}, rawS = {}, invalid = [], missing = [];
+    KEYS.forEach(function (k) {
+      var rv = raw[k];
+      var s = (rv === null || rv === undefined) ? '' : String(rv).trim();
+      rawS[k] = s;
+      if (s === '') { v[k] = null; missing.push(k); return; }
+      var x = num(s);
+      if (x === null) { invalid.push(k); v[k] = null; } else { v[k] = x; }
+    });
+
+    var hasData = false;
+    KEYS.forEach(function (k) { if (v[k] !== null) hasData = true; });
+
+    var ranges = {}, status = {};
+    KEYS.forEach(function (k) {
+      ranges[k] = rangeFor(k, profile);
+      status[k] = statusOf(v[k], ranges[k]);
+    });
+
+    /* ---------- 2. derived values ---------- */
+    var mcvCalc = (v.hct !== null && v.rbc !== null && v.rbc > 0) ? (v.hct / v.rbc) * 10 : null;
+    var mchcCalc = (v.hb !== null && v.hct !== null && v.hct > 0) ? (v.hb / v.hct) * 100 : null;
+    var mchCalc = (v.hb !== null && v.rbc !== null && v.rbc > 0) ? (v.hb / v.rbc) * 10 : null;
+    var mcvEff = v.mcv !== null ? v.mcv : mcvCalc;
+    var mcvSrc = v.mcv !== null ? 'entered' : (mcvCalc !== null ? 'calculated' : null);
+    var mcvClass = mcvEff === null ? null : (mcvEff < 80 ? 'microcytic' : (mcvEff > 100 ? 'macrocytic' : 'normocytic'));
+    var rdwHigh = v.rdw !== null ? (v.rdw > 14.5) : null;
+    var mchcEval = v.mchc !== null ? v.mchc : mchcCalc;
+
+    /* ---------- 3. Mentzer (strictly only when MCV < 80) ---------- */
+    var mentzer = { value: null, applicable: false, tag: 'نیازمند MCV و RBC', tone: 'muted', basis: null };
+    if (mcvEff !== null && v.rbc !== null && v.rbc > 0) {
+      mentzer.basis = mcvSrc;
+      if (mcvEff < 80) {
+        mentzer.value = mcvEff / v.rbc;
+        mentzer.applicable = true;
+        if (mentzer.value > 13) { mentzer.tag = 'به نفع فقر آهن (> 13)'; mentzer.tone = 'mark'; }
+        else if (mentzer.value < 13) { mentzer.tag = 'به نفع تالاسمی تریت (< 13)'; mentzer.tone = 'mark'; }
+        else { mentzer.tag = 'مرزی (= 13)'; mentzer.tone = 'warn'; }
+      } else {
+        mentzer.tag = 'فقط در MCV < 80';
+        mentzer.tone = 'muted';
+      }
+    }
+
+    /* ---------- 4. Green & King (only when MCV < 80) ---------- */
+    var greenKing = { value: null, applicable: false, tag: 'نیازمند MCV، RDW و Hb', tone: 'muted' };
+    if (mcvEff !== null && v.rdw !== null && v.hb !== null && v.hb > 0) {
+      if (mcvEff < 80) {
+        greenKing.value = (mcvEff * mcvEff * v.rdw) / (100 * v.hb);
+        greenKing.applicable = true;
+        if (greenKing.value < 65) { greenKing.tag = 'به نفع تالاسمی تریت (< 65)'; greenKing.tone = 'mark'; }
+        else if (greenKing.value > 65) { greenKing.tag = 'به نفع فقر آهن (> 65)'; greenKing.tone = 'mark'; }
+        else { greenKing.tag = 'مرزی (= 65)'; greenKing.tone = 'warn'; }
+      } else {
+        greenKing.tag = 'فقط در MCV < 80';
+        greenKing.tone = 'muted';
+      }
+    }
+
+    /* ---------- 5. absolute counts ---------- */
+    function absFrom(pct) {
+      return v.wbc * 1000 * (pct / 100);
+    }
+    var anc = null;
+    if (v.wbc !== null && v.neut !== null) {
+      var aVal = absFrom(v.neut);
+      var aGrade = aVal < 500 ? 'severe' : (aVal < 1000 ? 'moderate' : (aVal < 1500 ? 'mild' : (aVal <= 8000 ? 'normal' : 'high')));
+      var aTags = {
+        severe: 'نوتروپنی شدید (< 500)',
+        moderate: 'نوتروپنی متوسط (500–999)',
+        mild: 'نوتروپنی خفیف (1000–1499)',
+        normal: 'نرمال (≥ 1500)',
+        high: 'نوتروفیلی (> 8000)'
+      };
+      anc = {
+        value: aVal, grade: aGrade, tag: aTags[aGrade],
+        tone: aGrade === 'normal' ? 'ok' : ((aGrade === 'severe' || aGrade === 'moderate') ? 'crit' : 'warn')
+      };
+    }
+    var alc = null;
+    if (v.wbc !== null && v.lymph !== null) {
+      var lVal = absFrom(v.lymph);
+      var lFlag = lVal < 1000 ? 'low' : (lVal > 4000 ? 'high' : 'normal');
+      alc = {
+        value: lVal, flag: lFlag,
+        tag: lFlag === 'low' ? 'لنفوپنی (< 1000)' : (lFlag === 'high' ? 'لنفوسیتوز (> 4000)' : 'نرمال (1000–4000)'),
+        tone: lFlag === 'normal' ? 'ok' : 'warn',
+        cll: lVal > 5000
+      };
+    }
+    var aec = null;
+    if (v.wbc !== null && v.eos !== null) {
+      var eVal = absFrom(v.eos);
+      var eFlag = eVal > 1500 ? 'hyper' : (eVal > 500 ? 'eos' : 'normal');
+      aec = {
+        value: eVal, flag: eFlag,
+        tag: eFlag === 'hyper' ? 'هیپرائوزینوفیلی (> 1500)' : (eFlag === 'eos' ? 'ائوزینوفیلی (> 500)' : 'نرمال (≤ 500)'),
+        tone: eFlag === 'normal' ? 'ok' : (eFlag === 'hyper' ? 'crit' : 'warn')
+      };
+    }
+    var amc = null;
+    if (v.wbc !== null && v.mono !== null) {
+      var mVal = absFrom(v.mono);
+      var mFlag = mVal > 1000 ? 'high' : (mVal >= 800 ? 'borderline' : 'normal');
+      amc = {
+        value: mVal, flag: mFlag,
+        tag: mFlag === 'high' ? 'مونوسیتوز (> 1000)' : (mFlag === 'borderline' ? 'مرزی (800–1000)' : 'نرمال (< 800)'),
+        tone: mFlag === 'normal' ? 'ok' : 'warn'
+      };
+    }
+    var abc = null;
+    if (v.wbc !== null && v.baso !== null) {
+      var bVal = absFrom(v.baso);
+      var bFlag = bVal > 200 ? 'high' : 'normal';
+      abc = {
+        value: bVal, flag: bFlag,
+        tag: bFlag === 'high' ? 'بازوفیلی (> 200)' : 'نرمال (≤ 200)',
+        tone: bFlag === 'normal' ? 'ok' : 'warn'
+      };
+    }
+    var nlr = null;
+    if (v.neut !== null && v.lymph !== null && v.lymph > 0) {
+      var nVal = v.neut / v.lymph;
+      var nFlag = nVal < 1 ? 'low' : (nVal <= 3 ? 'normal' : (nVal <= 10 ? 'high' : 'vhigh'));
+      nlr = {
+        value: nVal, flag: nFlag,
+        tag: nFlag === 'low' ? 'پایین (< 1)' : (nFlag === 'normal' ? 'طبیعی (1–3)' : (nFlag === 'high' ? 'بالا (> 3)' : 'بسیار بالا (> 10)')),
+        tone: nFlag === 'normal' ? 'ok' : 'warn'
+      };
+    }
+
+    /* ---------- 6. corrected reticulocyte & RPI ---------- */
+    var ret = { retic: v.retic, corrected: null, factor: null, rpi: null, tag: null, tone: 'muted' };
+    if (v.retic !== null && v.hct !== null) {
+      ret.corrected = v.retic * (v.hct / 45);
+      ret.factor = v.hct >= 40 ? 1.0 : (v.hct >= 30 ? 1.5 : (v.hct >= 20 ? 2.0 : 2.5));
+      ret.rpi = ret.corrected / ret.factor;
+      if (ret.rpi < 2) { ret.tag = 'هیپوپرولیفراتیو (< 2)'; ret.tone = 'warn'; }
+      else if (ret.rpi <= 3) { ret.tag = 'پاسخ مناسب مغز استخوان (2–3)'; ret.tone = 'ok'; }
+      else { ret.tag = 'پاسخ تشدیدشده (> 3)'; ret.tone = 'mark'; }
+    }
+
+    /* ---------- 7. lineage flags ---------- */
+    var anLow = (v.hb !== null && v.hb < P.hb[0]) || (v.hb === null && v.hct !== null && v.hct < P.hct[0]);
+    var erythroPresent = (v.hb !== null && v.hb > P.hb[1]) || (v.hct !== null && v.hct > P.hct[1]);
+    var wbcLow = v.wbc !== null && v.wbc < 4.0;
+    var wbcHigh = v.wbc !== null && v.wbc > 11.0;
+    var wbcHyper = v.wbc !== null && v.wbc > 50;
+    var wbcSevLow = v.wbc !== null && v.wbc < 1.5;
+    var pltLow = v.plt !== null && v.plt < 150;
+    var pltHigh = v.plt !== null && v.plt > 450;
+    var pltSevLow = v.plt !== null && v.plt < 20;
+    var pltLowProc = v.plt !== null && v.plt < 50;
+    var pltSevHigh = v.plt !== null && v.plt > 1000;
+
+    var lowLines = [];
+    if (anLow) lowLines.push('rbc');
+    if (wbcLow) lowLines.push('wbc');
+    if (pltLow) lowLines.push('plt');
+    var pancytopenia = lowLines.length === 3;
+    var bicytopenia = lowLines.length === 2;
+    var isolatedThrombo = pltLow && v.hb !== null && status.hb === 'normal' && v.wbc !== null && status.wbc === 'normal';
+
+    /* ---------- 8. critical red flags ---------- */
+    var flags = [];
+    if (v.hb !== null && v.hb < 7.0) {
+      flags.push({ id: 'hb_lt_7', title: 'آنمی شدید (Hb < 7.0 g/dL)', detail: 'Hb ' + fx(v.hb, 1) + ' g/dL — ارزیابی فوری خونریزی فعال و اندیکاسیون ترانسفیوژن با بالین.' });
+    }
+    if (v.plt !== null && v.plt < 20) {
+      flags.push({ id: 'plt_lt_20', title: 'ترومبوسیتوپنی بحرانی (PLT < 20)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — خطر خونریزی خودبه‌خودی؛ احتیاط در اقدامات تهاجمی و ارزیابی فوری.' });
+    } else if (v.plt !== null && v.plt < 50) {
+      flags.push({ id: 'plt_lt_50', title: 'ریسک خونریزی در اقدامات تهاجمی (PLT < 50)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — پیش از اقدام تهاجمی/پروسیجر احتیاط و اصلاح.' });
+    }
+    if (anc && anc.value < 500) {
+      flags.push({ id: 'anc_lt_500', title: 'نوتروپنی شدید (ANC < 500/µL)', detail: 'ANC ' + fx(anc.value, 0) + '/µL — ریسک بالای سپسیس و نوتروپنی تبدار؛ ارزیابی فوری، کشت و آنتی‌بیوتیک تجربی بر اساس پروتکل.' });
+    }
+    if (v.wbc !== null && v.wbc > 50) {
+      flags.push({ id: 'wbc_gt_50', title: 'هایپرلوکوسیتوز (WBC > 50 ×10³/µL)', detail: 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL — ارزیابی فوری لام خون محیطی (بلست‌ها) برای لوکمی یا واکنش لوکموئید؛ خطر لوکوستاز' + (v.wbc > 100 ? ' (WBC > 100: بسیار پرخطر)' : '') + '.' });
+    }
+    if (v.wbc !== null && v.wbc < 1.5) {
+      flags.push({ id: 'wbc_lt_1_5', title: 'لوکوپنی شدید (WBC < 1.5 ×10³/µL)', detail: 'WBC ' + fx(v.wbc, 2) + ' ×10³/µL — ارزیابی عفونت، دارو و مغز استخوان؛ خطر سپسیس.' });
+    }
+    if (pancytopenia) {
+      flags.push({ id: 'pancytopenia', title: 'پانسیتوپنی', detail: 'کاهش هم‌زمان هر سه رده — ارزیابی فوری لام خون محیطی (PBS) و مشاورهٔ هماتولوژی.' });
+    }
+    if (mchcEval !== null && mchcEval > 36.5) {
+      flags.push({ id: 'mchc_gt_36_5', title: 'MCHC بالا (MCHC > 36.5 g/dL)', detail: 'MCHC ' + fx(mchcEval, 1) + ' g/dL' + (v.mchc === null ? ' (محاسبه‌شده از Hb و Hct)' : '') + ' — شک به اسفروسیتوز ارثی، آگلوتینین سرد، همولیز یا لیپمی نمونه.' });
+    }
+    if (v.plt !== null && v.plt > 1000) {
+      flags.push({ id: 'plt_gt_1000', title: 'ترومبوسیتوز شدید (PLT > 1000 ×10³/µL)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — ارزیابی MPN (JAK2/CALR/MPL)، خطر ترومبوز و خونریزی (vWD کسب‌شده).' });
+    }
+
+    /* ---------- 9. anemia pattern ---------- */
+    var anemia = {
+      present: anLow, severity: null, mcv: mcvEff, mcvSource: mcvSrc, mcvClass: mcvClass,
+      rdwHigh: rdwHigh, patternId: null, headline: null, lines: []
+    };
+    if (anLow && v.hb !== null) anemia.severity = v.hb < 7 ? 'severe' : (v.hb < 10 ? 'moderate' : 'mild');
+
+    if (anLow) {
+      if (v.hb !== null) {
+        anemia.lines.push('آنمی ' + SEV_FA[anemia.severity] + ' — Hb ' + fx(v.hb, 1) + ' g/dL کمتر از حد پایین ' + fx(P.hb[0], 1) + ' برای ' + P.fa + '.');
+      } else {
+        anemia.lines.push('هماتوکریت ' + fx(v.hct, 1) + '٪ کمتر از حد پایین ' + P.hct[0] + ' است — آنمی مطرح است (Hb ثبت نشده).');
+      }
+      if (profile === 'pregnant') {
+        anemia.lines.push('آستانهٔ Hb در بارداری: کمتر از 11.0 در سه ماههٔ ۱ و ۳ و کمتر از 10.5 در سه ماههٔ ۲ (WHO)؛ در این ابزار آستانهٔ عمومی 11.0 اعمال شده است. اگر سه ماههٔ دوم است و Hb بین 10.5 تا 11.0 است، طبیعی تلقی می‌شود.');
+      }
+    }
+
+    if (anLow && mcvEff !== null) {
+      anemia.lines.push('MCV ' + fx(mcvEff, 1) + ' fL' + (mcvSrc === 'calculated' ? ' (محاسبه‌شده از Hct/RBC)' : '') + ' ← ' + CLASS_FA[mcvClass] + '.');
+      if (v.rdw !== null) {
+        anemia.lines.push('RDW-CV ' + fx(v.rdw, 1) + '٪ — ' + (rdwHigh ? 'بالا (آنیزوسیتوز)' : 'نرمال') + '.');
+      }
+      if (mcvClass === 'microcytic') {
+        var mtag = mentzer.applicable ? (mentzer.value > 13 ? 'ida' : (mentzer.value < 13 ? 'thal' : 'border')) : null;
+        if (rdwHigh === true && mtag === 'ida') { anemia.patternId = 'ida_like'; anemia.headline = 'آنمی میکروسیتیک با RDW بالا — الگوی فقر آهن'; }
+        else if (rdwHigh === false && mtag === 'thal') { anemia.patternId = 'thal_like'; anemia.headline = 'آنمی میکروسیتیک با RDW نرمال — الگوی تالاسمی مینور'; }
+        else if (rdwHigh === true && mtag === 'thal') { anemia.patternId = 'micro_mixed'; anemia.headline = 'آنمی میکروسیتیک — الگوی مختلط (تالاسمی + کمبود آهن)'; }
+        else if (rdwHigh === false && mtag === 'ida') { anemia.patternId = 'ida_rdwnormal'; anemia.headline = 'آنمی میکروسیتیک با RDW نرمال — فقر آهن یا تالاسمی'; }
+        else if (mtag === 'border') { anemia.patternId = 'micro_borderline'; anemia.headline = 'آنمی میکروسیتیک — شاخص Mentzer مرزی'; }
+        else if (rdwHigh === true) { anemia.patternId = 'micro_rdw_high'; anemia.headline = 'آنمی میکروسیتیک با RDW بالا — فقر آهن مطرح است'; }
+        else if (rdwHigh === false) { anemia.patternId = 'micro_rdw_normal'; anemia.headline = 'آنمی میکروسیتیک با RDW نرمال — تالاسمی تریت مطرح است'; }
+        else { anemia.patternId = 'micro_only'; anemia.headline = 'آنمی میکروسیتیک'; }
+      } else if (mcvClass === 'normocytic') {
+        if (ret.rpi !== null && ret.rpi >= 2) { anemia.patternId = 'normo_hyper'; anemia.headline = 'آنمی نورموسیتیک با پاسخ رتیکولوسیتی مناسب (همولیز یا خونریزی)'; }
+        else if (ret.rpi !== null) { anemia.patternId = 'normo_hypo'; anemia.headline = 'آنمی نورموسیتیک هیپوپرولیفراتیو (RPI < 2)'; }
+        else if (rdwHigh === true) { anemia.patternId = 'normo_rdw_high'; anemia.headline = 'آنمی نورموسیتیک با RDW بالا'; }
+        else { anemia.patternId = 'normo_unclassified'; anemia.headline = 'آنمی نورموسیتیک'; }
+      } else {
+        if (ret.rpi !== null && ret.rpi >= 2) { anemia.patternId = 'macro_hyper'; anemia.headline = 'آنمی ماکروسیتیک با رتیکولوسیتوز (همولیز یا خونریزی)'; }
+        else if (rdwHigh === true) { anemia.patternId = 'macro_megaloblastic'; anemia.headline = 'آنمی ماکروسیتیک با RDW بالا — الگوی مگالوبلاستیک'; }
+        else if (rdwHigh === false) { anemia.patternId = 'macro_nonmegaloblastic'; anemia.headline = 'آنمی ماکروسیتیک با RDW نرمال — غیرمگالوبلاستیک'; }
+        else { anemia.patternId = 'macro_only'; anemia.headline = 'آنمی ماکروسیتیک'; }
+      }
+
+      if (mcvClass === 'microcytic' && rdwHigh !== null) {
+        anemia.lines.push(rdwHigh ? 'RDW بالا در میکروسیتوز بیشتر به نفع فقر آهن است تا تالاسمی تریت.' : 'RDW نرمال در میکروسیتوز بیشتر به نفع تالاسمی تریت است (فقر آهن زودرس را رد نمی‌کند).');
+      } else if (mcvClass === 'normocytic' && rdwHigh === true) {
+        anemia.lines.push('RDW بالا در آنمی نورموسیتیک: کمبود مختلط یا زودرس، همولیز یا خونریزی اخیر را در نظر بگیر.');
+      } else if (mcvClass === 'macrocytic' && rdwHigh !== null) {
+        anemia.lines.push(rdwHigh ? 'RDW بالا در ماکروسیتوز با الگوی مگالوبلاستیک (B12/فولات) سازگار است.' : 'RDW نرمال در ماکروسیتوز بیشتر غیرمگالوبلاستیک را مطرح می‌کند (الکل، کبد، کم‌کاری‌تیروئیدی، دارو، MDS، رتیکولوسیتوز).');
+      }
+
+      if (mentzer.value !== null) {
+        var mv = mentzer.value;
+        anemia.lines.push('Mentzer = MCV ÷ RBC = ' + fx(mcvEff, 1) + ' ÷ ' + numStr(v.rbc) + ' = ' + fx(mv, 1) + ' → ' + (mv > 13 ? 'بالای 13: به نفع فقر آهن (IDA)' : (mv < 13 ? 'کمتر از 13: به نفع تالاسمی تریت' : 'مرزی (13)')) + '. شاخص کمکی است، نه تشخیصی؛ با پنل آهن و الکتروفورز Hb تأیید کن.');
+      } else if (mcvEff >= 80) {
+        anemia.lines.push('Mentzer قابل تفسیر نیست: فقط در میکروسیتوز (MCV < 80 fL) اعتبار دارد (MCV ' + fx(mcvEff, 1) + ' fL).');
+      }
+      if (greenKing.value !== null) {
+        anemia.lines.push('Green & King = (MCV² × RDW) ÷ (100 × Hb) = ' + fx(greenKing.value, 1) + ' → ' + (greenKing.value < 65 ? 'کمتر از 65: به نفع تالاسمی تریت' : (greenKing.value > 65 ? 'بالای 65: به نفع فقر آهن' : 'مرزی (65)')) + ' (کمکی).');
+      } else if (mcvEff >= 80 && v.rdw !== null && v.hb !== null) {
+        anemia.lines.push('Green & King هم فقط در میکروسیتوز (MCV < 80) محاسبه و تفسیر می‌شود.');
+      }
+
+      if (ret.rpi !== null) {
+        anemia.lines.push('رتیکولوسیت تصحیح‌شده = ' + fx(v.retic, 1) + '٪ × (' + fx(v.hct, 1) + ' ÷ 45) = ' + fx(ret.corrected, 2) + '٪.');
+        anemia.lines.push('RPI = ' + fx(ret.corrected, 2) + ' ÷ ' + fx(ret.factor, 1) + ' (عامل بلوغ برای Hct ' + fx(v.hct, 1) + '٪) = ' + fx(ret.rpi, 2) + ' → ' + ret.tag + '.');
+        if (ret.rpi < 2) anemia.lines.push('RPI < 2: پاسخ مغز استخوان هیپوپرولیفراتیو/نامناسب — کم‌خونی بیماری مزمن، کمبود آهن، CKD، علل مگالوبلاستیک یا بیماری مغز استخوان.');
+        else anemia.lines.push('RPI ≥ 2: پاسخ مناسب مغز استخوان — همولیز، خونریزی یا مرحلهٔ بازیابی؛ با LDH/هاپتوگلوبین/بیلی‌روبین و لام بررسی کن.');
+      } else if (v.retic !== null && v.hct === null) {
+        anemia.lines.push('رتیکولوسیت ثبت شده، ولی برای تصحیح و محاسبهٔ RPI به Hct نیاز است.');
+      } else if (anLow) {
+        anemia.lines.push('رتیکولوسیت (Retic %) وارد نشده؛ برای تفکیک هیپوپرولیفراتیو از همولیز/خونریزی آن را وارد کن.');
+      }
+      if (anLow) anemia.lines.push('نکته: در خونریزی حاد، رتیکولوسیت تا ۳ تا ۵ روز بالا نمی‌آید.');
+
+      var CLOSING = {
+        ida_like: 'الگوی شاخص کمخونی فقر آهن (IDA)؛ تأیید با فریتین/پنل آهن و بررسی منبع خونریزی.',
+        thal_like: 'الگوی شاخص تالاسمی مینور (صفت)؛ تأیید با الکتروفورز Hb (HbA2) و فریتین طبیعی.',
+        micro_mixed: 'الگوی مختلط: RDW بالا با Mentzer پایین می‌تواند تالاسمی تریت همراه با کمبود آهن باشد؛ پنل آهن و الکتروفورز Hb هر دو لازم است.',
+        ida_rdwnormal: 'RDW نرمال فقر آهن را رد نمی‌کند (مرحلهٔ اولیه)؛ فریتین/پنل آهن و در صورت طبیعی بودن، الکتروفورز Hb.',
+        micro_borderline: 'شاخص Mentzer مرزی است؛ ترکیب RDW، پنل آهن و الکتروفورز Hb برای افتراق لازم است.',
+        micro_rdw_high: 'RDW بالا در میکروسیتوز به نفع فقر آهن است؛ فریتین/پنل آهن.',
+        micro_rdw_normal: 'RDW نرمال در میکروسیتوز به نفع تالاسمی تریت است؛ فریتین و الکتروفورز Hb.',
+        micro_only: 'برای افتراق دقیق‌تر، RDW و شمارش RBC را وارد کن.',
+        normo_hyper: 'پاسخ رتیکولوسیت مناسب در آنمی نورموسیتیک: همولیز یا خونریزی؛ LDH، هاپتوگلوبین، بیلی‌روبین، کومبس و لام.',
+        normo_hypo: 'پاسخ هیپوپرولیفراتیو: کم‌خونی بیماری مزمن/التهاب، CKD، فقر آهن زودرس، بیماری مغز استخوان یا علل متابولیک.',
+        normo_rdw_high: 'RDW بالا: کمبود مختلط یا زودرس، همولیز یا خونریزی اخیر؛ رتیکولوسیت، پنل آهن و B12/فولات.',
+        normo_unclassified: 'آنمی نورموسیتیک: ACD/التهاب، CKD، خونریزی حاد، همولیز، فقر آهن زودرس یا بیماری مغز استخوان؛ Retic% را وارد کن.',
+        macro_hyper: 'ماکروسیتوز با رتیکولوسیتوز: همولیز یا خونریزی؛ آنمی مگالوبلاستیک را هم به عنوان علت همزمان در نظر بگیر.',
+        macro_megaloblastic: 'الگوی مگالوبلاستیک: کمبود B12 یا فولات؛ تأیید با B12، فولات و MMA/هموسیستئین.',
+        macro_nonmegaloblastic: 'ماکروسیتوز غیرمگالوبلاستیک: الکل، بیماری کبدی، کم‌کاری‌تیروئیدی، دارو یا MDS؛ رتیکولوسیتوز را با Retic% رد کن.',
+        macro_only: 'برای تفکیک مگالوبلاستیک از غیرمگالوبلاستیک، RDW و Retic% را وارد کن.'
+      };
+      if (anemia.patternId && CLOSING[anemia.patternId]) anemia.lines.push(CLOSING[anemia.patternId]);
+    } else if (hasData) {
+      if (v.hb !== null && status.hb === 'normal') {
+        anemia.lines.push('Hb ' + fx(v.hb, 1) + ' g/dL در محدودهٔ ' + fx(P.hb[0], 1) + '–' + fx(P.hb[1], 1) + ' برای ' + P.fa + ' — آنمی دیده نمی‌شود.');
+      }
+      if (mcvClass === 'microcytic' && !erythroPresent) {
+        anemia.lines.push('میکروسیتوز (MCV ' + fx(mcvEff, 1) + ' fL) بدون آنمی — تالاسمی مینور، فقر آهن پنهان یا صفت هموگلوبین را در نظر بگیر.');
+        if (mentzer.value !== null) anemia.lines.push('Mentzer = ' + fx(mentzer.value, 1) + ' → ' + mentzer.tag + ' (فقط کمکی؛ در نبود آنمی ارزش افتراقی محدود است).');
+      }
+      if (mcvClass === 'macrocytic' && !erythroPresent) {
+        anemia.lines.push('ماکروسیتوز بدون آنمی (MCV ' + fx(mcvEff, 1) + ' fL) — بررسی B12/فولات، TSH، کبد، الکل و داروها.');
+      }
+    }
+
+    if (anLow && !anemia.headline) anemia.headline = 'آنمی (MCV نامشخص)';
+
+    /* ---------- 10. erythrocytosis ---------- */
+    var erythrocytosis = { present: erythroPresent, lines: [] };
+    if (erythroPresent) {
+      var eh = [];
+      if (v.hb !== null) eh.push('Hb ' + fx(v.hb, 1) + ' g/dL');
+      if (v.hct !== null) eh.push('Hct ' + fx(v.hct, 1) + '٪');
+      erythrocytosis.lines.push('اریتروسیتوز — ' + eh.join(' و ') + ' بالاتر از حد بالای ' + P.fa + '.');
+      erythrocytosis.lines.push('افتراق مطلق از نسبی: کم‌آبی، دیورتیک یا استرس/انقباض (نسبی) در برابر هیپوکسی مزمن (COPD، آپنهٔ خواب، سیگار، ارتفاع)، EPO یا تومور و پلی‌سیتمی ورا.');
+      if (wbcHigh || pltHigh) {
+        erythrocytosis.lines.push('همراهی لکوسیتوز/ترومبوسیتوز: پلی‌سیتمی ورا (JAK2 V617F) و MPN را در نظر بگیر.');
+      } else {
+        erythrocytosis.lines.push('در صورت پایدار بودن: EPO سرم و JAK2 V617F؛ SpO2 و COHb (سیگار) و بررسی آپنهٔ خواب.');
+      }
+    }
+
+    /* ---------- 11. WBC ---------- */
+    var wbc = { present: v.wbc !== null, lines: [] };
+    var diffEntered = 0;
+    DIFF_KEYS.forEach(function (k) { if (v[k] !== null) diffEntered++; });
+    if (v.wbc !== null) {
+      if (wbcHigh) {
+        wbc.lines.push('WBC ' + fx(v.wbc, 1) + ' ×10³/µL — لوکوسیتوز (> 11.0).');
+        if (wbcHyper) wbc.lines.push('لوکوسیتوز شدید (> 50): لوکمی حاد (بلست‌ها)، CML یا واکنش لوکموئید؛ با WBC بالا (به‌ویژه > 100) خطر لوکوستاز و لیز تومور.');
+        else wbc.lines.push('شایع‌ترین علل: عفونت/التهاب، استرس، کورتیکواستروئید، سیگار یا پس از اسپلنکتومی (واکنشی)؛ اگر پایدار، همراه بازوفیلی یا سیتوپنی باشد لوکمی/MPN را بررسی کن.');
+      } else if (wbcLow) {
+        wbc.lines.push('WBC ' + fx(v.wbc, 2) + ' ×10³/µL — لوکوپنی (< 4.0).');
+        wbc.lines.push('علل: عفونت ویروسی، دارو (شیمی‌درمانی، متوترکسات، کلوزاپین…)، بیماری خودایمنی، هایپرسپلنیسم، کمبود B12/فولات یا نارسایی مغز استخوان.');
+      } else {
+        wbc.lines.push('WBC ' + fx(v.wbc, 1) + ' ×10³/µL — در محدودهٔ 4.0–11.0.');
+      }
+      if (diffEntered === 0) wbc.lines.push('درصدهای افتراقی ثبت نشده‌اند؛ ANC/ALC/AEC/AMC/ABC و NLR بدون آن‌ها محاسبه نمی‌شود.');
+    }
+    if (anc) {
+      if (anc.grade === 'severe') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروپنی شدید (< 500): ریسک بالای سپسیس و نوتروپنی تبدار؛ ارزیابی فوری.');
+      else if (anc.grade === 'moderate') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروپنی متوسط (500–999)؛ بازبینی داروها، ارزیابی عفونت و در صورت پایدار بودن مغز استخوان.');
+      else if (anc.grade === 'mild') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروپنی خفیف (1000–1499)؛ عفونت ویروسی، دارو یا خودایمنی را در نظر بگیر.');
+      else if (anc.grade === 'high') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروفیلی (> 8000)؛ شاخص التهاب/عفونت/استرس (یا کورتیکواستروئید).');
+      else wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL — نرمال (≥ 1500).');
+    }
+    if (alc) {
+      if (alc.flag === 'low') wbc.lines.push('ALC = ' + fx(alc.value, 0) + '/µL → لنفوپنی (< 1000): عفونت ویروسی (HIV، COVID-19…)، کورتیکواستروئید، سوءتغذیه، خودایمنی یا استرس شدید.');
+      else if (alc.flag === 'high') wbc.lines.push('ALC = ' + fx(alc.value, 0) + '/µL → لنفوسیتوز (> 4000): عفونت ویروسی (EBV، CMV، هپاتیت، سیاه‌سرفه)، استرس/فیزیولوژیک؛ اگر > 5000 و پایدار در بزرگسال، CLL و فلوسیتومتری را در نظر بگیر.');
+      else wbc.lines.push('ALC = ' + fx(alc.value, 0) + '/µL — نرمال (1000–4000).');
+    }
+    if (aec) {
+      if (aec.flag === 'hyper') wbc.lines.push('AEC = ' + fx(aec.value, 0) + '/µL → هیپرائوزینوفیلی (> 1500): ارزیابی درگیری ارگانی و علل ثانویه/اولیه (انگل، دارو، EGPA، HES، بدخیمی).');
+      else if (aec.flag === 'eos') wbc.lines.push('AEC = ' + fx(aec.value, 0) + '/µL → ائوزینوفیلی (> 500): آلرژی، دارو، انگل، آسم ائوزینوفیلیک، EGPA یا نارسایی آدرنال.');
+      else wbc.lines.push('AEC = ' + fx(aec.value, 0) + '/µL — نرمال (≤ 500).');
+    }
+    if (amc) {
+      if (amc.flag === 'high') wbc.lines.push('AMC = ' + fx(amc.value, 0) + '/µL → مونوسیتوز (> 1000): عفونت مزمن (TB، اندوکاردیت)، خودایمنی، بدخیمی/CMML یا دورهٔ بازیابی مغز استخوان.');
+      else if (amc.flag === 'borderline') wbc.lines.push('AMC = ' + fx(amc.value, 0) + '/µL — مرزی (800–1000)؛ با بالین تفسیر کن.');
+      else wbc.lines.push('AMC = ' + fx(amc.value, 0) + '/µL — نرمال.');
+    }
+    if (abc) {
+      if (abc.flag === 'high') wbc.lines.push('ABC = ' + fx(abc.value, 0) + '/µL → بازوفیلی (> 200): MPN به‌ویژه CML را در نظر بگیر (BCR-ABL)؛ آلرژی و کم‌کاری‌تیروئیدی هم مطرح است.');
+      else wbc.lines.push('ABC = ' + fx(abc.value, 0) + '/µL — نرمال (≤ 200).');
+    }
+    if (nlr) {
+      wbc.lines.push('NLR = %Neut ÷ %Lymph = ' + fx(v.neut, 0) + ' ÷ ' + fx(v.lymph, 0) + ' = ' + fx(nlr.value, 2) + ' — ' + nlr.tag + '؛ شاخص حمایتی و غیراختصاصی است.');
+    }
+    if (wbcHyper) {
+      wbc.lines.push('در لوکوسیتوز شدید، افتراق خودکار ممکن است بلست‌ها/سلول‌های نابالغ را اشتباه طبقه‌بندی کند؛ لام خون محیطی و شمارش دستی/فلوسیتومتری ضروری است.');
+    }
+
+    /* ---------- 12. platelets ---------- */
+    var platelets = { present: v.plt !== null, lines: [] };
+    if (v.plt !== null) {
+      if (pltLow) {
+        platelets.lines.push('PLT ' + fx(v.plt, 0) + ' ×10³/µL — ترومبوسیتوپنی (< 150).');
+        if (v.plt < 20) platelets.lines.push('PLT < 20: خطر خونریزی خودبه‌خودی — ارزیابی فوری.');
+        else if (v.plt < 50) platelets.lines.push('PLT 20–50: ریسک خونریزی در اقدامات تهاجمی.');
+        if (isolatedThrombo) platelets.lines.push('ایزوله (Hb و WBC نرمال): ITP، سودوترومبوسیتوپنی کلامپ EDTA، ترومبوسیتوپنی دارویی، عفونت ویروسی (HIV/HCV)، بیماری کبدی/هایپرسپلنیسم.');
+        else platelets.lines.push('همراه با درگیری سایر رده‌ها: نارسایی مغز استخوان (آپلاستیک/MDS/لوکمی)، کمبود شدید B12/فولات، هایپرسپلنیسم، سپسیس یا DIC را در نظر بگیر.');
+        platelets.lines.push('اول سودوترومبوسیتوپنی EDTA را با بازبینی لام (کلامپ پلاکتی) و تکرار نمونه در لولهٔ سیترات رد کن.');
+        if (anLow && ret.rpi !== null && ret.rpi >= 2) platelets.lines.push('ترومبوسیتوپنی همراه با آنمی همولیتیک/پاسخ رتیکولوسیتی: TTP/HUS/DIC را به‌طور اورژانسی بررسی کن (شیستوسیت، LDH).');
+      } else if (pltHigh) {
+        platelets.lines.push('PLT ' + fx(v.plt, 0) + ' ×10³/µL — ترومبوسیتوز (> 450).');
+        if (anLow && mcvClass === 'microcytic') platelets.lines.push('همراه با آنمی میکروسیتیک: کمبود آهن و ترومبوسیتوز واکنشی شایع است.');
+        else platelets.lines.push('واکنشی (عفونت، التهاب، خونریزی، پس از اسپلنکتومی، بدخیمی) در برابر اولیه (ET/PV/PMF/CML).');
+        if (pltSevHigh) platelets.lines.push('PLT > 1000: ترومبوسیتوز شدید — ارزیابی MPN (JAK2/CALR/MPL)؛ خطر ترومبوز و خونریزی (vWD کسب‌شده).');
+        else platelets.lines.push('اگر پایدار: پنل آهن و CRP/ESR؛ سپس در صورت صلاح‌دید JAK2/CALR/MPL.');
+      } else {
+        platelets.lines.push('PLT ' + fx(v.plt, 0) + ' ×10³/µL — در محدودهٔ 150–450.');
+      }
+      if (v.mpv !== null) {
+        if (pltLow) {
+          if (v.mpv > 11.5) platelets.lines.push('MPV ' + fx(v.mpv, 1) + ' fL (بالا) همراه ترومبوسیتوپنی → الگوی تخریب محیطی مثل ITP (کمکی و وابسته به آنالایزر).');
+          else platelets.lines.push('MPV ' + fx(v.mpv, 1) + ' fL — MPV طبیعی/پایین در ترومبوسیتوپنی بیشتر کاهش تولید مغز استخوان را مطرح می‌کند (کمکی).');
+        } else if (pltHigh) {
+          platelets.lines.push('MPV ' + fx(v.mpv, 1) + ' fL — در ترومبوسیتوز واکنشی معمولاً طبیعی/پایین؛ یافتهٔ MPV به‌تنهایی اختصاصی نیست.');
+        } else {
+          platelets.lines.push('MPV ' + fx(v.mpv, 1) + ' fL — ' + (status.mpv === 'normal' ? 'در محدودهٔ نرمال' : (status.mpv === 'high' ? 'بالاتر از نرمال' : 'پایین‌تر از نرمال')) + '؛ تفسیر روتین MPV محدود و وابسته به آنالایزر است.');
+        }
+      }
+    }
+
+    /* ---------- 13. consistency & pre-analytical ---------- */
+    var cons = [];
+    function addC(id, level, text) { cons.push({ id: id, level: level, text: text }); }
+    invalid.forEach(function (k) {
+      addC('invalid_' + k, 'warn', 'مقدار «' + rawS[k] + '» برای ' + META[k].fa + ' عدد معتبر نیست و نادیده گرفته شد.');
+    });
+    if (v.hb !== null && v.hct !== null) {
+      var expHb = v.hct / 3;
+      var dev3 = ((v.hb - expHb) / expHb) * 100;
+      if (Math.abs(dev3) > 10) {
+        var why3 = 'خطای اندازه‌گیری/نمونه، میکروسیتوز شدید، هموگلوبینوپاتی یا همولیز را بررسی کن.';
+        if (mchcEval !== null && mchcEval > 36.5) why3 = 'این انحراف با MCHC بالا سازگار است (اسفروسیتوز/همولیز)؛ خطای نمونه را هم بررسی کن.';
+        else if (mcvClass === 'microcytic') why3 = 'در میکروسیتوز شدید Hb نسبت به Hct کمتر می‌شود؛ خطای اندازه‌گیری/نمونه را هم بررسی کن.';
+        addC('rule3', 'warn', 'قاعدهٔ سه‌گانه: Hb ' + fx(v.hb, 1) + ' در برابر Hct ÷ 3 = ' + fx(expHb, 1) + ' (اختلاف ' + fx(Math.abs(dev3), 1) + '٪ بیشتر از ۱۰٪). ' + why3);
+      } else {
+        addC('rule3', 'ok', 'قاعدهٔ سه‌گانه: Hb ' + fx(v.hb, 1) + ' ≈ Hct ÷ 3 = ' + fx(expHb, 1) + ' (اختلاف ' + fx(Math.abs(dev3), 1) + '٪) — سازگار.');
+      }
+      if (v.wbc !== null && v.wbc > 50) addC('rule3_leuk', 'info', 'با WBC > 50 ×10³/µL، قاعدهٔ سه‌گانه (Hb ≈ Hct/3) قابل اعتماد نیست؛ MCV/MCHC محاسبه‌شده را هم با احتیاط ببین.');
+    }
+    if (v.mchc !== null && mchcCalc !== null) {
+      var devc = ((v.mchc - mchcCalc) / mchcCalc) * 100;
+      if (Math.abs(devc) > 5) addC('mchc_check', 'warn', 'MCHC ثبت‌شده ' + fx(v.mchc, 1) + ' با محاسبهٔ Hb ÷ Hct × 100 = ' + fx(mchcCalc, 1) + ' اختلاف ' + fx(Math.abs(devc), 1) + '٪ دارد (> ۵٪) — مقدار را بازبینی کن یا به همولیز/لیپمی/آگلوتینین سرد شک کن.');
+      else addC('mchc_check', 'ok', 'MCHC ثبت‌شده با Hb ÷ Hct × 100 (' + fx(mchcCalc, 1) + ') هماهنگ است (اختلاف ' + fx(Math.abs(devc), 1) + '٪).');
+    } else if (v.mchc === null && mchcCalc !== null) {
+      addC('mchc_calc', 'info', 'MCHC محاسبه‌شده از Hb و Hct = ' + fx(mchcCalc, 1) + ' g/dL.');
+    }
+    if (v.mcv !== null && mcvCalc !== null) {
+      var devm = ((v.mcv - mcvCalc) / mcvCalc) * 100;
+      if (Math.abs(devm) > 6) addC('mcv_check', 'warn', 'MCV ثبت‌شده ' + fx(v.mcv, 1) + ' با محاسبهٔ Hct ÷ RBC × 10 = ' + fx(mcvCalc, 1) + ' اختلاف ' + fx(Math.abs(devm), 1) + '٪ دارد (> ۶٪) — بازبینی کن.');
+      else addC('mcv_check', 'ok', 'MCV ثبت‌شده با Hct ÷ RBC × 10 (' + fx(mcvCalc, 1) + ') هماهنگ است (اختلاف ' + fx(Math.abs(devm), 1) + '٪).');
+    } else if (v.mcv === null && mcvCalc !== null) {
+      addC('mcv_calc', 'info', 'MCV محاسبه‌شده از Hct و RBC = ' + fx(mcvCalc, 1) + ' fL.');
+    }
+    if (diffEntered >= 2) {
+      var dsum = 0;
+      DIFF_KEYS.forEach(function (k) { if (v[k] !== null) dsum += v[k]; });
+      if (dsum < 96 || dsum > 104) {
+        addC('diff_sum', 'warn', 'جمع درصدهای افتراقی ' + fx(dsum, 1) + '٪ است (خارج از ۹۶–۱۰۴٪).' + (diffEntered < 5 ? ' فقط ' + diffEntered + ' از ۵ زیررده وارد شده؛ اگر افتراقی کامل نیست این هشدار را نادیده بگیر.' : ' مقادیر را بازبینی کن.'));
+      } else {
+        addC('diff_sum', 'ok', 'جمع درصدهای افتراقی ' + fx(dsum, 1) + '٪ — سازگار با ۱۰۰٪' + (diffEntered < 5 ? ' (بر پایهٔ ' + diffEntered + ' زیرردهٔ واردشده).' : '.'));
+      }
+    }
+    if (diffEntered > 0 && v.wbc === null) addC('diff_no_wbc', 'info', 'درصدهای افتراقی بدون WBC امکان محاسبهٔ شمارش مطلق (ANC/ALC/…) را نمی‌دهند.');
+    if (v.retic !== null && v.hct === null) addC('retic_no_hct', 'info', 'برای رتیکولوسیت تصحیح‌شده و RPI، Hct لازم است.');
+    if (anLow && mcvEff === null) addC('anemia_no_mcv', 'info', 'برای طبقه‌بندی آنمی، MCV یا Hct + RBC را وارد کن.');
+    if (anLow && v.retic === null) addC('anemia_no_retic', 'info', 'رتیکولوسیت (Retic %) وارد نشده؛ RPI محاسبه نمی‌شود.');
+
+    var plaus = [['hb', 25, 'g/dL'], ['hct', 70, '%'], ['rbc', 8, '×10⁶/µL'], ['mcv', 150, 'fL'], ['mch', 60, 'pg'], ['mchc', 45, 'g/dL'], ['rdw', 40, '%'], ['wbc', 500, '×10³/µL'], ['plt', 4000, '×10³/µL'], ['retic', 30, '%']];
+    plaus.forEach(function (p) {
+      if (v[p[0]] !== null && v[p[0]] > p[1]) {
+        addC('plaus_' + p[0], 'warn', 'مقدار ' + META[p[0]].fa + ' (' + numStr(v[p[0]]) + ' ' + p[2] + ') غیرمعمول است؛ واحد یا محل اعشار را بررسی کن.');
+      }
+    });
+    DIFF_KEYS.forEach(function (k) {
+      if (v[k] !== null && (v[k] < 0 || v[k] > 100)) {
+        addC('plaus_' + k, 'warn', 'درصد ' + META[k].fa + ' (' + numStr(v[k]) + '٪) خارج از ۰–۱۰۰ است؛ بازبینی کن.');
+      }
+    });
+    if (mchcEval !== null && mchcEval > 36.5) {
+      addC('pre_mchc', 'info', 'MCHC بالا: نمونهٔ همولیز/لیپمی، آگلوتینین سرد (MCV کاذب بالا و RBC کاذب پایین) یا اسفروسیتوز را در نظر بگیر.');
+    }
+    if (hasData) addC('pre_general', 'info', 'همولیز، لیپمی، تأخیر آنالیز، تورنیکهٔ طولانی و کلامپ EDTA می‌توانند نتیجهٔ خودکار را تغییر دهند.');
+
+    /* ---------- 14. differential diagnosis (only active patterns) ---------- */
+    var ddx = [];
+    function addD(id, title, rank, basis) {
+      for (var i = 0; i < ddx.length; i++) {
+        if (ddx[i].id === id) {
+          if (rank === 'likely' && ddx[i].rank !== 'likely') ddx[i].rank = 'likely';
+          if (basis && ddx[i].basis.indexOf(basis) === -1) ddx[i].basis = ddx[i].basis ? (ddx[i].basis + ' · ' + basis) : basis;
+          return;
+        }
+      }
+      ddx.push({ id: id, title: title, rank: rank, basis: basis || '' });
+    }
+    function microBasis() {
+      var b = [];
+      if (mcvEff !== null) b.push('MCV ' + fx(mcvEff, 1) + ' fL');
+      if (v.rdw !== null) b.push('RDW ' + fx(v.rdw, 1) + '٪' + (rdwHigh ? ' بالا' : ' نرمال'));
+      if (mentzer.value !== null) b.push('Mentzer ' + fx(mentzer.value, 1));
+      if (greenKing.value !== null) b.push('Green–King ' + fx(greenKing.value, 1));
+      if (v.rbc !== null) b.push('RBC ' + numStr(v.rbc));
+      if (v.hb !== null) b.push('Hb ' + fx(v.hb, 1));
+      return b.join(' · ');
+    }
+    var isMicro = mcvClass === 'microcytic';
+    var isNormo = mcvClass === 'normocytic';
+    var isMacro = mcvClass === 'macrocytic';
+
+    if (anLow && isMicro) {
+      var mb = microBasis();
+      var favorsIda = (mentzer.applicable && mentzer.value > 13) || (greenKing.applicable && greenKing.value > 65) || (!mentzer.applicable && v.rbc === null && rdwHigh === true);
+      var favorsThal = (mentzer.applicable && mentzer.value < 13) || (greenKing.applicable && greenKing.value < 65) || (!mentzer.applicable && v.rbc === null && rdwHigh === false);
+      addD('ida', 'کمخونی فقر آهن (IDA)', favorsIda ? 'likely' : 'consider', mb);
+      addD('thal', 'تالاسمی مینور (صفت بتا/آلفا)', favorsThal ? 'likely' : 'consider', mb);
+      addD('acd', 'کمخونی بیماری مزمن/التهاب (میکروسیتوز در موارد شدید)', 'consider', 'RDW معمولاً نرمال؛ CRP/ESR و فریتین');
+      addD('sideroblastic', 'کمخونی سیدروبلاستیک (سرب، الکل، دارو، مادرزادی)', 'consider', 'RDW بالا و آنمی مقاوم');
+      addD('hbvar', 'هموگلوبینوپاتی ساختاری (HbE، HbC، HbS)', 'consider', 'الکتروفورز Hb');
+    }
+    if (anLow && isNormo) {
+      if (ret.rpi !== null && ret.rpi >= 2) {
+        addD('hemolysis', 'آنمی همولیتیک', 'likely', 'RPI ' + fx(ret.rpi, 2) + ' (≥ 2)' + (v.rdw !== null ? ' · RDW ' + fx(v.rdw, 1) + '٪' : ''));
+        addD('blood_loss', 'خونریزی حاد', 'likely', 'پاسخ رتیکولوسیتی مناسب');
+        addD('ida_early', 'کمبود آهن/مغذی زودرس', 'consider', 'کمبود مختلط؟');
+      } else if (ret.rpi !== null) {
+        addD('acd', 'کمخونی بیماری مزمن/التهاب', 'likely', 'RPI ' + fx(ret.rpi, 2) + ' (< 2) · هیپوپرولیفراتیو');
+        addD('blood_loss', 'خونریزی حاد (رتیکولوسیت تا ۳–۵ روز بالا نمی‌رود)', 'consider', 'RPI اولیه پایین');
+        addD('ida_early', 'فقر آهن زودرس', 'consider', 'پنل آهن');
+        addD('ckd', 'بیماری کلیوی مزمن', 'consider', 'کراتینین/eGFR و EPO');
+        addD('marrow', 'بیماری مغز استخوان (MDS/آپلاستیک/انفیلتراسیون)', 'consider', 'PBS و بیوپسی در صورت پایدار بودن');
+      } else {
+        addD('acd', 'کمخونی بیماری مزمن/التهاب', 'likely', 'Retic% وارد نشده؛ شایع‌ترین علت آنمی نورموسیتیک');
+        addD('blood_loss', 'خونریزی حاد', 'consider', 'رتیکولوسیت تا ۳–۵ روز بالا نمی‌رود');
+        addD('hemolysis', 'همولیز', 'consider', 'LDH، هاپتوگلوبین، بیلی‌روبین، کومبس');
+        addD('ida_early', 'فقر آهن زودرس', 'consider', 'پنل آهن');
+        addD('ckd', 'بیماری کلیوی مزمن', 'consider', 'کراتینین/eGFR');
+        addD('marrow', 'بیماری مغز استخوان (MDS/آپلاستیک)', 'consider', 'PBS و بیوپسی در صورت پایدار بودن');
+      }
+      if (rdwHigh === true) addD('mixed_def', 'کمبود مختلط (آهن + B12/فولات) یا همولیز/خونریزی اخیر', 'consider', 'RDW ' + fx(v.rdw, 1) + '٪ بالا');
+    }
+    if (anLow && isMacro) {
+      if (ret.rpi !== null && ret.rpi >= 2) {
+        addD('hemolysis', 'رتیکولوسیتوز — همولیز یا خونریزی حاد', 'likely', 'RPI ' + fx(ret.rpi, 2) + ' · MCV ' + fx(mcvEff, 1));
+        addD('megaloblastic', 'کمبود B12/فولات (مگالوبلاستیک)', 'consider', 'B12، فولات، MMA');
+      } else {
+        addD('megaloblastic', 'کمبود B12 یا فولات (آنمی مگالوبلاستیک)', (rdwHigh === true || rdwHigh === null) ? 'likely' : 'consider', 'MCV ' + fx(mcvEff, 1) + (v.rdw !== null ? ' · RDW ' + fx(v.rdw, 1) + '٪' : ''));
+        addD('nonmegaloblastic', 'ماکروسیتوز غیرمگالوبلاستیک (الکل، بیماری کبدی، کم‌کاری‌تیروئیدی، دارو)', 'consider', 'TSH، آزمون‌های کبدی، شرح دارو/الکل');
+        addD('mds', 'سندرم میلودیسپلاستیک (MDS)', 'consider', 'PBS و مغز استخوان در سالمند/پایدار');
+        addD('hemolysis', 'رتیکولوسیتوز (همولیز/خونریزی)', 'consider', 'Retic% را وارد کن');
+      }
+    }
+    if (erythroPresent) {
+      addD('ery_relative', 'اریتروسیتوز نسبی (کم‌آبی، دیورتیک، استرس/انقباض)', 'consider', 'Hb/Hct بالا با RBC نسبتاً طبیعی');
+      addD('ery_secondary', 'اریتروسیتوز ثانویه (هیپوکسی مزمن، سیگار، آپنهٔ خواب، ارتفاع، EPO)', 'consider', 'SpO2/ABG، COHb، EPO');
+      addD('ery_pv', 'پلی‌سیتمی ورا (JAK2 V617F) / MPN', (wbcHigh || pltHigh) ? 'likely' : 'consider', 'EPO پایین، JAK2 V617F');
+    }
+    if (pancytopenia) {
+      if (isMacro) addD('megaloblastic', 'کمبود شدید B12/فولات (مگالوبلاستیک)', 'likely', 'پانسیتوپنی ماکروسیتیک');
+      addD('aplastic', 'آنمی آپلاستیک', 'consider', 'رتیکولوسیت پایین' + (ret.rpi !== null ? ' · RPI ' + fx(ret.rpi, 2) : ''));
+      addD('mds', 'سندرم میلودیسپلاستیک (MDS)', 'consider', 'PBS، بلست، کاریوتیپ');
+      addD('acute_leukemia', 'لوکمی حاد', 'consider', 'PBS برای بلست/فلوسیتومتری');
+      addD('hypersplenism', 'هایپرسپلنیسم', 'consider', 'سونوگرافی شکم');
+      addD('infiltration', 'انفیلتراسیون مغز استخوان/بدخیمی', 'consider', 'LDH، کلسیم، تصویربرداری');
+      addD('sepsis_drugs', 'سپسیس، دارو/شیمی‌درمانی، توکسین', 'consider', 'شرح دارو، کشت');
+    } else if (bicytopenia) {
+      addD('marrow', 'بیماری مغز استخوان (MDS، آپلاستیک، انفیلتراسیون)', 'consider', 'درگیری دو رده');
+      addD('megaloblastic', 'کمبود شدید B12/فولات', 'consider', 'به‌ویژه با MCV بالا');
+      addD('hypersplenism', 'هایپرسپلنیسم/بیماری کبدی', 'consider', 'سونوگرافی شکم');
+    }
+    if (wbcHigh) {
+      if (wbcHyper) {
+        addD('acute_leukemia', 'لوکمی حاد (بلست‌ها)', 'likely', 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL' + (anLow ? ' · با آنمی' : '') + (pltLow ? ' · ترومبوسیتوپنی' : ''));
+        addD('cml', 'لوسمی میلوئید مزمن (CML) یا MPN', 'consider', 'بازوفیلی / BCR-ABL');
+        addD('leukemoid', 'واکنش لوکموئید (عفونت شدید، التهاب)', 'consider', 'بدون بلست، LAP بالا');
+        if (alc && alc.value > 4000) addD('cll', 'لنفوسیتوز شدید (CLL / لوکمی لنفوئید)', 'consider', 'ALC ' + fx(alc.value, 0) + '/µL · فلوسیتومتری');
+      } else {
+        addD('reactive', 'لوکوسیتوز واکنشی (عفونت، التهاب، استرس، کورتیکواستروئید، سیگار)', 'likely', 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL');
+        addD('cml', 'CML/MPN — به‌ویژه با بازوفیلی یا پایدار بودن', 'consider', 'BCR-ABL، JAK2');
+        addD('leukemia', 'لوکمی', 'consider', 'PBS در صورت بلست/سیتوپنی');
+      }
+    }
+    if ((wbcLow || (anc && anc.grade === 'severe')) && !pancytopenia) {
+      if (anc && (anc.grade === 'severe' || anc.grade === 'moderate')) {
+        addD('neutropenia_drug', 'نوتروپنی ناشی از دارو/شیمی‌درمانی', 'likely', 'ANC ' + fx(anc.value, 0) + '/µL · بازبینی داروها');
+      }
+      addD('viral', 'عفونت ویروسی (HIV، HCV، EBV، پاروویروس)', 'consider', 'به‌ویژه با لنفوپنی');
+      addD('neutropenia_auto', 'نوتروپنی خودایمنی', 'consider', 'ANA، سابقهٔ خودایمنی');
+      addD('drug', 'دارو/توکسین', 'consider', 'شیمی‌درمانی، متوترکسات، کلوزاپین، آنتی‌بیوتیک');
+      addD('marrow2', 'نارسایی مغز استخوان (آپلاستیک/MDS/لوکمی)', 'consider', 'در صورت پانسیتوپنی');
+      addD('nutrition', 'کمبود B12/فولات/مس', 'consider', 'با ماکروسیتوز یا نوروپاتی');
+    }
+    if (!wbcHyper && alc) {
+      if (alc.flag === 'high') {
+        addD('viral_lymph', 'لنفوسیتوز ویروسی (EBV، CMV، هپاتیت، سیاه‌سرفه)', 'likely', 'ALC ' + fx(alc.value, 0) + '/µL');
+        if (alc.cll) addD('cll', 'لنفوسیتوز پایدار > 5000 (CLL/لنفوما)', 'consider', 'فلوسیتومتری');
+      }
+      if (alc.flag === 'low') addD('lymphopenia', 'لنفوپنی (ویروس/HIV، کورتیکواستروئید، سوءتغذیه، خودایمنی، ICU)', 'consider', 'ALC ' + fx(alc.value, 0) + '/µL');
+    }
+    if (!wbcHyper && aec && aec.flag !== 'normal') {
+      addD('eos_allergy', 'ائوزینوفیلی: آلرژی/آتوپی/دارو', 'likely', 'AEC ' + fx(aec.value, 0) + '/µL');
+      addD('eos_parasite', 'عفونت انگلی', 'consider', 'آزمایش مدفوع');
+      addD('eos_egpa', 'EGPA/واسکولیت ائوزینوفیلیک', 'consider', 'درگیری ریه/سینوس/عصب');
+      if (aec.flag === 'hyper') addD('hes', 'هیپرائوزینوفیلی اولیه/سندرم هیپرائوزینوفیلیک', 'consider', 'AEC > 1500 · ارزیابی ارگان');
+    }
+    if (!wbcHyper && amc && (amc.flag === 'high' || amc.flag === 'borderline')) {
+      addD('mono_chronic', 'مونوسیتوز: عفونت مزمن (TB، اندوکاردیت)، خودایمنی', 'consider', 'AMC ' + fx(amc.value, 0) + '/µL');
+      if (amc.flag === 'high') addD('cmml', 'CMML/بدخیمی میلوئید', 'consider', 'مونوسیت پایدار > 1000');
+    }
+    if (!wbcHyper && abc && abc.flag === 'high') {
+      addD('mpn_baso', 'بازوفیلی: MPN (به‌ویژه CML) — BCR-ABL', 'likely', 'ABC ' + fx(abc.value, 0) + '/µL');
+      addD('baso_allergy', 'آلرژی/کم‌کاری‌تیروئیدی', 'consider', '');
+    }
+    if (pltLow) {
+      if (isolatedThrombo) {
+        addD('itp', 'پورپورای ترومبوسیتوپنیک ایمنی (ITP)', 'likely', 'ترومبوسیتوپنی ایزوله · PLT ' + fx(v.plt, 0) + (v.mpv !== null ? ' · MPV ' + fx(v.mpv, 1) : ''));
+        addD('pseudo', 'سودوترومبوسیتوپنی (کلامپ EDTA)', 'consider', 'بازبینی لام و تکرار در لولهٔ سیترات');
+        addD('ditp', 'ترومبوسیتوپنی دارویی', 'consider', 'بازبینی داروها');
+        addD('viral_plt', 'عفونت ویروسی (HIV، HCV، EBV)', 'consider', 'سیرولوژی');
+        addD('liver', 'بیماری کبدی/هایپرسپلنیسم', 'consider', 'LFT، سونوگرافی');
+        addD('hit', 'ترومبوسیتوپنی ناشی از هپارین (HIT)', 'consider', 'در صورت مواجههٔ هپارین ۵–۱۰ روز اخیر');
+        if (v.plt < 50) addD('ttp', 'میکروآنژیوپاتی ترومبوتیک (TTP/HUS/DIC)', 'consider', 'اگر همولیز/شیستوسیت دارد');
+      } else if (!pancytopenia && !wbcHigh) {
+        addD('itp', 'ITP', 'consider', 'ترومبوسیتوپنی بدون علل دیگر');
+        addD('pseudo', 'سودوترومبوسیتوپنی (کلامپ EDTA)', 'consider', 'بازبینی لام');
+        addD('ditp', 'ترومبوسیتوپنی دارویی', 'consider', 'بازبینی داروها');
+        addD('viral_plt', 'عفونت ویروسی (HIV، HCV، EBV)', 'consider', 'سیرولوژی');
+        addD('liver', 'بیماری کبدی/هایپرسپلنیسم', 'consider', 'LFT، سونوگرافی');
+        if (v.plt < 50) addD('ttp', 'میکروآنژیوپاتی ترومبوتیک (TTP/HUS/DIC)', 'consider', 'اگر همولیز/شیستوسیت دارد');
+      } else if ((anLow && ret.rpi !== null && ret.rpi >= 2) || (mchcEval !== null && mchcEval > 36.5)) {
+        addD('ttp', 'میکروآنژیوپاتی ترومبوتیک (TTP/HUS/DIC) همراه با همولیز', 'consider', 'شیستوسیت، LDH، ADAMTS13');
+      }
+    }
+    if (pltHigh) {
+      addD('thrombo_reactive', 'ترومبوسیتوز واکنشی (عفونت، التهاب، خونریزی، پس از اسپلنکتومی، بدخیمی)', 'likely', 'PLT ' + fx(v.plt, 0));
+      if (anLow && isMicro) addD('thrombo_ida', 'کمبود آهن (ترومبوسیتوز واکنشی به کمبود آهن)', 'likely', 'MCV ' + fx(mcvEff, 1));
+      addD('thrombo_mpn', 'ترومبوسیتوز اولیه — MPN (ET، PV، PMF، CML)', pltSevHigh ? 'likely' : 'consider', 'JAK2 V617F / CALR / MPL؛ پایدار > 450');
+      if (abc && abc.flag === 'high') addD('cml', 'CML (BCR-ABL)', 'consider', 'بازوفیلی همراه');
+    }
+    if (mchcEval !== null && mchcEval > 36.5) {
+      addD('spherocytosis', 'اسفروسیتوز ارثی', 'consider', 'MCHC ' + fx(mchcEval, 1) + ' · اسفروسیت در لام، کومبس منفی');
+      addD('aiha', 'همولیز ایمنی (AIHA)', 'consider', 'کومبس مستقیم مثبت');
+      addD('cold_agglutinin', 'آگلوتینین سرد', 'consider', 'کلامپینگ در لام، MCV بالا و RBC پایین کاذب');
+      addD('lipemia_artifact', 'خطای نمونه (لیپمی/همولیز)', 'consider', 'بازبینی/تکرار نمونه');
+    }
+    var ddxSorted = ddx.filter(function (d) { return d.rank === 'likely'; }).concat(ddx.filter(function (d) { return d.rank !== 'likely'; }));
+
+    /* ---------- 15. workup ---------- */
+    var workup = [];
+    var wIds = {};
+    function addW(id, title, items) {
+      if (wIds[id]) return;
+      wIds[id] = true;
+      workup.push({ id: id, title: title, items: items });
+    }
+    if (hasData) {
+      addW('basic', 'گام اول (همهٔ موارد)', [
+        'تکرار CBC و مرور لام خون محیطی (PBS) با شمارش دستی افتراقی',
+        'تطبیق با علائم، داروها، سابقهٔ خونریزی/رژیم غذایی و بیماری زمینه‌ای'
+      ]);
+    }
+    if (anLow && (isMicro || (isNormo && (ret.rpi === null || ret.rpi < 2)))) {
+      addW('iron', 'بررسی کمبود آهن', [
+        'فریتین، آهن سرم، TIBC، اشباع ترانسفرین',
+        'CRP/ESR (فریتین در التهاب کاذب بالا می‌رود)',
+        'ارزیابی منبع خونریزی (خون مخفی مدفوع، اندوسکوپی/کولونوسکوپی در اندیکاسیون)'
+      ]);
+      if (isNormo) addW('chronic', 'بررسی علل مزمن/کلیوی/متابولیک', ['کراتینین/eGFR و CRP/ESR', 'TSH', 'B12 و فولات در صورت شک بالینی']);
+    }
+    if (anLow && isMicro) {
+      addW('hbelectro', 'ارزیابی تالاسمی/هموگلوبینوپاتی', [
+        'الکتروفورز Hb و HbA2 (به‌ویژه اگر فریتین طبیعی یا Mentzer پایین / RDW نرمال)',
+        'فریتین برای رد کمبود آهن همزمان'
+      ]);
+    }
+    if ((anLow && ret.rpi !== null && ret.rpi >= 2) || (mchcEval !== null && mchcEval > 36.5)) {
+      addW('hemolysis', 'بررسی همولیز', [
+        'رتیکولوسیت، LDH، هاپتوگلوبین، بیلی‌روبین توتال/غیرمستقیم',
+        'کومبس مستقیم (Direct Coombs)',
+        'لام خون محیطی: شیستوسیت، اسفروسیت، bite cells',
+        'G6PD در صورت مطرح بودن (پیش از ترانسفیوژن)'
+      ]);
+    }
+    if (anLow && isMacro && !(ret.rpi !== null && ret.rpi >= 2)) {
+      addW('b12folate', 'بررسی مگالوبلاستیک و ماکروسیتوز', [
+        'B12 سرم و فولات؛ در مقادیر مرزی: متیل‌مالونیک اسید (MMA) و هموسیستئین',
+        'TSH و آزمون‌های عملکرد کبد',
+        'شرح مصرف الکل/دارو (متوترکسات، هیدروکسی‌اوره، متفورمین، مهارکنندهٔ پمپ پروتون)',
+        'لام خون: ماکرووالوسیت، نوتروفیل هایپرسگمانته'
+      ]);
+    }
+    if (pancytopenia) {
+      addW('pancytopenia', 'ارزیابی پانسیتوپنی', [
+        'لام خون محیطی و شمارش رتیکولوسیت',
+        'مشاوره/ارجاع هماتولوژی و آسپیراسیون/بیوپسی مغز استخوان',
+        'B12، فولات، HIV، HCV، EBV، پاروویروس B19',
+        'بررسی دارو/توکسین، ANA، سونوگرافی شکم (طحال)، LDH و کلسیم'
+      ]);
+    }
+    if (wbcHyper) {
+      addW('hyperleuk', 'ارزیابی هایپرلوکوسیتوز', [
+        'لام خون محیطی فوری (بلست، شمارش دستی افتراقی)',
+        'LDH، اسید اوریک، پتاسیم، کلسیم، فسفات، کراتینین (خطر لیز تومور)',
+        'فلوسیتومتری و مشاورهٔ فوری هماتولوژی',
+        'BCR-ABL در صورت گرانولوسیتوز/بازوفیلی؛ ارزیابی لوکوستاز'
+      ]);
+    } else if (wbcHigh) {
+      addW('leukocytosis', 'ارزیابی لوکوسیتوز', [
+        'لام خون محیطی و شمارش دستی افتراقی',
+        'CRP/ESR و کشت در صورت تب/عفونت',
+        'BCR-ABL/JAK2 در صورت بازوفیلی یا پایدار بودن'
+      ]);
+    }
+    if ((anc && anc.value < 1500) || wbcLow) {
+      addW('neutropenia', 'ارزیابی نوتروپنی/لوکوپنی', [
+        'بازبینی داروها (شیمی‌درمانی، متوترکسات، کلوزاپین، آنتی‌بیوتیک، تیروئید…)',
+        'کشت خون و ارزیابی سپسیس در صورت تب (نوتروپنی تبدار)',
+        'HIV، HBV/HCV، EBV؛ ANA و ویتامین B12/فولات',
+        'تکرار CBC + لام؛ در نوتروپنی شدید/پایدار: ارزیابی مغز استخوان'
+      ]);
+    }
+    if (!wbcHyper && alc && alc.value > 4000) {
+      addW('lymphocytosis', 'ارزیابی لنفوسیتوز', [
+        'لام خون محیطی (اسمج‌سل، بلست)',
+        'فلوسیتومتری در صورت پایدار بودن > 5000 یا بزرگسال مسن',
+        'سیرولوژی EBV/CMV/HIV/HCV'
+      ]);
+    }
+    if (!wbcHyper && aec && aec.value > 500) {
+      addW('eos', 'ارزیابی ائوزینوفیلی', [
+        'تکرار CBC افتراقی',
+        'شرح آلرژی/دارو؛ آزمایش انگل مدفوع؛ IgE',
+        'در > 1500: ارزیابی درگیری ارگان (قلب، ریه، عصب) و هماتولوژی'
+      ]);
+    }
+    if (!wbcHyper && ((amc && amc.value > 800) || (abc && abc.value > 200))) {
+      addW('mono_baso', 'ارزیابی مونوسیتوز/بازوفیلی', [
+        'لام خون محیطی',
+        'در بازوفیلی: BCR-ABL (CML) و پنل MPN (JAK2/CALR/MPL)',
+        'در مونوسیتوز پایدار: ارزیابی عفونت مزمن (TB، اندوکاردیت) و CMML/بدخیمی'
+      ]);
+    }
+    if (pltLow && (isolatedThrombo || (!pancytopenia && !wbcHigh))) {
+      addW('thrombocytopenia', 'ارزیابی ترومبوسیتوپنی', [
+        'لام خون محیطی و بازبینی کلامپ پلاکتی',
+        'تکرار CBC با لولهٔ سیترات در صورت شک به کلامپ EDTA',
+        'PT/PTT/فیبرینوژن/D-dimer اگر DIC مطرح است',
+        'HIV، HCV، آزمون کبدی و بازبینی داروها',
+        'در شک به TTP: LDH، شیستوسیت، ADAMTS13 — اورژانس',
+        'anti-PF4 در صورت مواجهه با هپارین و افت ۵–۱۰ روزه'
+      ]);
+    }
+    if (pltHigh) {
+      addW('thrombocytosis', 'ارزیابی ترومبوسیتوز', [
+        'پنل آهن (فریتین) و CRP/ESR',
+        'لام خون محیطی',
+        'در پایدار یا > 1000: JAK2 V617F، CALR، MPL، BCR-ABL و ارجاع هماتولوژی',
+        'در > 1000: ارزیابی خونریزی/ترومبوز و vWD کسب‌شده'
+      ]);
+    }
+    if (erythroPresent) {
+      addW('erythrocytosis', 'ارزیابی اریتروسیتوز', [
+        'EPO سرم',
+        'JAK2 V617F (به‌ویژه اگر EPO پایین)',
+        'SpO2/ABG، COHb (سیگار)، بررسی آپنهٔ خواب',
+        'ارزیابی کم‌آبی/دیورتیک (نسبی) و سونوگرافی شکم (EPO-سکرتوری/طحال)'
+      ]);
+    }
+    if (mchcEval !== null && mchcEval > 36.5) {
+      addW('mchc_high', 'ارزیابی MCHC بالا', [
+        'اسفروسیت در لام؛ کومبس مستقیم، LDH، هاپتوگلوبین، بیلی‌روبین',
+        'آگلوتینین سرد و بازبینی نمونه (همولیز/لیپمی)'
+      ]);
+    }
+
+    /* ---------- 16. summary rows & index tiles ---------- */
+    function row(k) {
+      var x = v[k], st = status[k], tone = 'muted', text = 'ثبت نشده';
+      if (x !== null) {
+        if (DIFF_KEYS.indexOf(k) !== -1) { tone = 'muted'; text = ''; }
+        else if (st === 'normal') { tone = 'ok'; text = 'نرمال'; }
+        else if (st === 'low') { tone = 'warn'; text = 'پایین'; }
+        else if (st === 'high') { tone = 'hi'; text = 'بالا'; }
+        if (k === 'hb' && x < 7) { tone = 'crit'; text = 'بحرانی · پایین'; }
+        if (k === 'wbc' && (x < 1.5 || x > 50)) { tone = 'crit'; text = x > 50 ? 'بحرانی · بالا' : 'بحرانی · پایین'; }
+        if (k === 'plt' && (x < 20 || x > 1000)) { tone = 'crit'; text = x > 1000 ? 'بحرانی · بالا' : 'بحرانی · پایین'; }
+        if (k === 'mchc' && x > 36.5) { tone = 'crit'; text = 'بحرانی · بالا'; }
+      }
+      return {
+        key: k, fa: META[k].fa, sym: META[k].sym, unit: META[k].unit,
+        value: x, display: x === null ? '—' : numStr(x), range: ranges[k],
+        status: st, tone: tone, badge: text
+      };
+    }
+    function mkRows(list) {
+      return list.filter(function (k) { return v[k] !== null; }).map(row);
+    }
+    var rows = {
+      rbc: mkRows(['hb', 'hct', 'rbc', 'mcv', 'mch', 'mchc', 'rdw', 'retic']),
+      wbc: mkRows(['wbc', 'neut', 'lymph', 'mono', 'eos', 'baso']),
+      plt: mkRows(['plt', 'mpv'])
+    };
+
+    var indexList = [];
+    function addIdx(name, display, unit, tag, tone) {
+      indexList.push({ name: name, display: display, unit: unit || '', tag: tag, tone: tone });
+    }
+    if (anc) addIdx('ANC — نوتروفیل مطلق', fx(anc.value, 0), '/µL', anc.tag, anc.tone);
+    if (alc) addIdx('ALC — لنفوسیت مطلق', fx(alc.value, 0), '/µL', alc.tag, alc.tone);
+    if (aec) addIdx('AEC — ائوزینوفیل مطلق', fx(aec.value, 0), '/µL', aec.tag, aec.tone);
+    if (amc) addIdx('AMC — مونوسیت مطلق', fx(amc.value, 0), '/µL', amc.tag, amc.tone);
+    if (abc) addIdx('ABC — بازوفیل مطلق', fx(abc.value, 0), '/µL', abc.tag, abc.tone);
+    if (nlr) addIdx('NLR — نوتروفیل به لنفوسیت', fx(nlr.value, 2), '', nlr.tag, nlr.tone);
+    if (mentzer.value !== null) addIdx('Mentzer — MCV ÷ RBC', fx(mentzer.value, 1), '', mentzer.tag, mentzer.tone);
+    else if (mentzer.basis !== null && mcvEff !== null && mcvEff >= 80) addIdx('Mentzer — MCV ÷ RBC', '—', '', 'فقط در MCV < 80', 'muted');
+    if (greenKing.value !== null) addIdx('Green & King', fx(greenKing.value, 1), '', greenKing.tag, greenKing.tone);
+    else if (mcvEff !== null && mcvEff >= 80 && v.rdw !== null && v.hb !== null) addIdx('Green & King', '—', '', 'فقط در MCV < 80', 'muted');
+    if (ret.corrected !== null) addIdx('رتیکولوسیت تصحیح‌شده', fx(ret.corrected, 2), '%', 'Retic × Hct ÷ 45', 'muted');
+    if (ret.rpi !== null) addIdx('RPI — شاخص تولید رتیکولوسیت', fx(ret.rpi, 2), '', anLow ? ret.tag : 'فقط در آنمی تفسیر می‌شود', anLow ? ret.tone : 'muted');
+
+    /* ---------- 17. pattern summary ---------- */
+    var patterns = {
+      anemia: anLow, anemiaClass: anemia.patternId, mcvClass: mcvClass, rdwHigh: rdwHigh,
+      anemiaSeverity: anemia.severity,
+      erythrocytosis: erythroPresent,
+      leukocytosis: wbcHigh, leukopenia: wbcLow, hyperleukocytosis: wbcHyper, severeLeukopenia: wbcSevLow,
+      neutropeniaSevere: !!(anc && anc.grade === 'severe'),
+      neutropeniaModerate: !!(anc && anc.grade === 'moderate'),
+      neutropeniaMild: !!(anc && anc.grade === 'mild'),
+      neutrophilia: !!(anc && anc.grade === 'high'),
+      lymphopenia: !!(alc && alc.flag === 'low'),
+      lymphocytosis: !!(alc && alc.flag === 'high'),
+      eosinophilia: !!(aec && aec.flag === 'eos'),
+      hypereosinophilia: !!(aec && aec.flag === 'hyper'),
+      monocytosis: !!(amc && amc.flag === 'high'),
+      monocytosisBorderline: !!(amc && amc.flag === 'borderline'),
+      basophilia: !!(abc && abc.flag === 'high'),
+      thrombocytopenia: pltLow, severeThrombocytopenia: pltSevLow,
+      thrombocytopeniaProcedureRisk: pltLowProc, thrombocytosis: pltHigh, severeThrombocytosis: pltSevHigh,
+      pancytopenia: pancytopenia, bicytopenia: bicytopenia, bicytopeniaLines: lowLines.slice(),
+      isolatedThrombocytopenia: isolatedThrombo,
+      hypoproliferative: ret.rpi !== null && ret.rpi < 2,
+      hyperproliferative: ret.rpi !== null && ret.rpi >= 2,
+      mchcHigh: mchcEval !== null && mchcEval > 36.5,
+      hasData: hasData, anyAbnormal: false
+    };
+    var abnormalCount = 0;
+    KEYS.forEach(function (k) { if (status[k] === 'low' || status[k] === 'high') abnormalCount++; });
+    if (flags.length || patterns.neutropeniaSevere || patterns.neutropeniaModerate || patterns.neutropeniaMild ||
+        patterns.lymphopenia || patterns.lymphocytosis || patterns.eosinophilia || patterns.hypereosinophilia ||
+        patterns.monocytosis || patterns.basophilia || patterns.mchcHigh) abnormalCount++;
+    patterns.anyAbnormal = abnormalCount > 0;
+
+    /* ---------- 18. overall banner ---------- */
+    var overall = { level: 'empty', title: '', sub: '', chips: [] };
+    if (!hasData) {
+      if (invalid.length) {
+        overall.level = 'abnormal';
+        overall.title = 'ورودی نامعتبر';
+        overall.sub = 'مقدار واردشده عدد معتبر نیست؛ اعداد را بررسی کن.';
+      }
+    } else {
+      var chips = [];
+      function chip(text, tone) { chips.push({ text: text, tone: tone || 'warn' }); }
+      var title = null;
+      if (wbcHyper) title = 'هایپرلوکوسیتوز شدید';
+      else if (pancytopenia) title = 'پانسیتوپنی' + (mcvClass ? ' ' + CLASS_SHORT[mcvClass] : '');
+      else if (pltSevLow && isolatedThrombo) title = 'ترومبوسیتوپنی شدید ایزوله';
+      else if (anc && anc.grade === 'severe') title = 'نوتروپنی شدید (ANC < 500)';
+      else if (anc && anc.grade === 'moderate') title = 'نوتروپنی متوسط';
+      else if (v.hb !== null && v.hb < 7) title = 'آنمی شدید';
+      else if (anLow) title = anemia.headline;
+      else if (erythroPresent) title = 'اریتروسیتوز';
+      else if (wbcHigh) title = 'لوکوسیتوز';
+      else if (wbcLow) title = 'لوکوپنی';
+      else if (anc && anc.grade === 'mild') title = 'نوتروپنی خفیف';
+      else if (pltLow) title = 'ترومبوسیتوپنی';
+      else if (pltHigh) title = 'ترومبوسیتوز';
+      else if (patterns.anyAbnormal) title = 'یافتهٔ غیرطبیعی در شمارش';
+      else title = 'الگوی CBC در محدوده‌های مرجع';
+      overall.title = title;
+
+      if (anLow && title !== anemia.headline) {
+        chip('آنمی' + (mcvClass ? ' ' + CLASS_SHORT[mcvClass] : ''), anemia.severity === 'severe' ? 'crit' : 'warn');
+      }
+      if (erythroPresent && title !== 'اریتروسیتوز') chip('اریتروسیتوز', 'warn');
+      if (wbcHyper && title !== 'هایپرلوکوسیتوز شدید') chip('هایپرلوکوسیتوز', 'crit');
+      if (wbcHigh && !wbcHyper && title !== 'لوکوسیتوز') chip('لوکوسیتوز', 'warn');
+      if (wbcLow && title !== 'لوکوپنی') chip('لوکوپنی', 'warn');
+      if (anc && anc.grade === 'severe' && title !== 'نوتروپنی شدید (ANC < 500)') chip('نوتروپنی شدید', 'crit');
+      if (anc && anc.grade === 'moderate' && title !== 'نوتروپنی متوسط') chip('نوتروپنی متوسط', 'crit');
+      if (anc && anc.grade === 'mild' && title !== 'نوتروپنی خفیف') chip('نوتروپنی خفیف', 'warn');
+      if (anc && anc.grade === 'high') chip('نوتروفیلی', 'warn');
+      if (alc && alc.flag === 'low') chip('لنفوپنی', 'warn');
+      if (alc && alc.flag === 'high') chip('لنفوسیتوز', 'warn');
+      if (aec && aec.flag !== 'normal') chip(aec.flag === 'hyper' ? 'هیپرائوزینوفیلی' : 'ائوزینوفیلی', aec.flag === 'hyper' ? 'crit' : 'warn');
+      if (amc && amc.flag === 'high') chip('مونوسیتوز', 'warn');
+      if (abc && abc.flag === 'high') chip('بازوفیلی', 'warn');
+      if (pltLow && title.indexOf('ترومبوسیتوپنی') === -1) chip('ترومبوسیتوپنی', pltSevLow ? 'crit' : 'warn');
+      if (pltHigh && title !== 'ترومبوسیتوز') chip('ترومبوسیتوز', pltSevHigh ? 'crit' : 'warn');
+      if (bicytopenia && !pancytopenia) chip('بایسیتوپنی', 'warn');
+      if (pancytopenia && title.indexOf('پانسیتوپنی') === -1) chip('پانسیتوپنی', 'crit');
+      if (patterns.mchcHigh) chip('MCHC بالا', 'crit');
+
+      overall.chips = chips;
+      if (flags.length) overall.level = 'critical';
+      else if (patterns.anyAbnormal || invalid.length) overall.level = 'abnormal';
+      else overall.level = 'normal';
+
+      if (flags.length) overall.sub = 'هشدار قرمز فعال است — جزئیات در کادر بالا و بخش آزمایش‌های تکمیلی.';
+      else if (overall.level === 'normal') overall.sub = 'همهٔ مقادیر واردشده در محدودهٔ مرجع ' + P.fa + ' هستند.';
+      else overall.sub = '';
+    }
+
+    return {
+      profile: profile, profileFa: P.fa,
+      empty: !hasData && invalid.length === 0,
+      hasData: hasData, invalid: invalid, missing: missing,
+      v: v, ranges: ranges, status: status, rows: rows,
+      idx: {
+        mcvCalc: mcvCalc, mchcCalc: mchcCalc, mchCalc: mchCalc,
+        mentzer: mentzer, greenKing: greenKing,
+        anc: anc, alc: alc, aec: aec, amc: amc, abc: abc, nlr: nlr,
+        retic: ret
+      },
+      ret: ret,
+      indexList: indexList,
+      flags: flags,
+      patterns: patterns,
+      anemia: anemia,
+      erythrocytosis: erythrocytosis,
+      wbc: wbc,
+      platelets: platelets,
+      consistency: cons,
+      ddx: ddxSorted,
+      workup: workup,
+      overall: overall
+    };
+  }
+
+  /* ---------- 8 realistic teaching cases ---------- */
+  var CASES = [
+    {
+      id: 1, chip: 'آنمی فقر آهن',
+      title: 'کیس ۱ — آنمی فقر آهن (IDA)',
+      lead: 'زن ۳۴ ساله با خستگی، رنگ‌پریدگی، ریزش مو و پیکا (خوردن یخ)؛ بدون خونریزی واضح.',
+      dataLtr: 'Hb 8.6 · Hct 28.4 · RBC 4.05 · MCV 70.1 · MCH 21.2 · MCHC 30.3 · RDW 17.8 | WBC 6.8 · N 58 · L 30 · M 8 · E 3 · B 1 | PLT 410 · MPV 9.2 | Retic 1.0',
+      inputs: { profile: 'female', hb: '8.6', hct: '28.4', rbc: '4.05', mcv: '70.1', mch: '21.2', mchc: '30.3', rdw: '17.8', wbc: '6.8', neut: '58', lymph: '30', mono: '8', eos: '3', baso: '1', plt: '410', mpv: '9.2', retic: '1.0' },
+      expect: { patternId: 'ida_like', mentzerAbove: 13, gkAbove: 65, rpiBelow: 2, flags: [] }
+    },
+    {
+      id: 2, chip: 'تالاسمی مینور',
+      title: 'کیس ۲ — تالاسمی مینور (صفت بتا)',
+      lead: 'مرد ۲۶ ساله در معاینهٔ استخدامی؛ سابقهٔ آنمی خفیف در خانواده، بدون علامت.',
+      dataLtr: 'Hb 11.8 · Hct 36.2 · RBC 6.10 · MCV 59.3 · MCH 19.3 · MCHC 32.6 · RDW 12.6 | WBC 6.2 · N 60 · L 32 · M 5 · E 2 · B 1 | PLT 265 · MPV 8.8 | Retic 1.2',
+      inputs: { profile: 'male', hb: '11.8', hct: '36.2', rbc: '6.10', mcv: '59.3', mch: '19.3', mchc: '32.6', rdw: '12.6', wbc: '6.2', neut: '60', lymph: '32', mono: '5', eos: '2', baso: '1', plt: '265', mpv: '8.8', retic: '1.2' },
+      expect: { patternId: 'thal_like', mentzerBelow: 13, gkBelow: 65, rpiBelow: 2, flags: [] }
+    },
+    {
+      id: 3, chip: 'آنمی مگالوبلاستیک',
+      title: 'کیس ۳ — آنمی مگالوبلاستیک (کمبود B12/فولات)',
+      lead: 'زن ۵۸ ساله با ضعف پیشرونده، زبان صاف و گزگز انتهاها؛ رژیم گیاهی سخت‌گیرانه.',
+      dataLtr: 'Hb 8.9 · Hct 26.8 · RBC 2.28 · MCV 117.5 · MCH 39.0 · MCHC 33.2 · RDW 16.9 | WBC 3.4 · N 42 · L 50 · M 5 · E 2.5 · B 0.5 | PLT 98 · MPV 10.4 | Retic 0.8',
+      inputs: { profile: 'female', hb: '8.9', hct: '26.8', rbc: '2.28', mcv: '117.5', mch: '39.0', mchc: '33.2', rdw: '16.9', wbc: '3.4', neut: '42', lymph: '50', mono: '5', eos: '2.5', baso: '0.5', plt: '98', mpv: '10.4', retic: '0.8' },
+      expect: { patternId: 'macro_megaloblastic', mentzerSuppressed: true, pancytopenia: true, flagsInclude: ['pancytopenia'], ancGrade: 'mild', rpiBelow: 2 }
+    },
+    {
+      id: 4, chip: 'پانسیتوپنی / MDS',
+      title: 'کیس ۴ — پانسیتوپنی: شک به آپلاستیک یا MDS',
+      lead: 'مرد ۶۸ ساله با خستگی، تنگی نفس در فعالیت و پتشی‌های اندام؛ طحال لمس نمی‌شود.',
+      dataLtr: 'Hb 7.4 · Hct 22.1 · RBC 2.45 · MCV 90.2 · MCH 30.2 · MCHC 33.5 · RDW 14.9 | WBC 2.1 · N 28 · L 62 · M 6 · E 3 · B 1 | PLT 38 · MPV 8.2 | Retic 0.4',
+      inputs: { profile: 'male', hb: '7.4', hct: '22.1', rbc: '2.45', mcv: '90.2', mch: '30.2', mchc: '33.5', rdw: '14.9', wbc: '2.1', neut: '28', lymph: '62', mono: '6', eos: '3', baso: '1', plt: '38', mpv: '8.2', retic: '0.4' },
+      expect: { patternId: 'normo_hypo', pancytopenia: true, flagsInclude: ['pancytopenia', 'plt_lt_50'], ancGrade: 'moderate', rpiBelow: 2 }
+    },
+    {
+      id: 5, chip: 'لوکمی حاد / هایپرلوکوسیتوز',
+      title: 'کیس ۵ — هایپرلوکوسیتوز: لوکمی حاد یا واکنش لوکموئید؟',
+      lead: 'مرد ۵۲ ساله با تب، ضعف شدید و کبودی‌های جدید؛ غدد لنفاوی کوچک گردنی.',
+      dataLtr: 'Hb 8.1 · Hct 24.3 · RBC 2.72 · MCV 89.3 · MCH 29.8 · MCHC 33.3 · RDW 15.6 | WBC 68.4 · N 12 · L 78 · M 6 · E 2 · B 2 | PLT 42 · MPV 9.0 | Retic 0.9',
+      inputs: { profile: 'male', hb: '8.1', hct: '24.3', rbc: '2.72', mcv: '89.3', mch: '29.8', mchc: '33.3', rdw: '15.6', wbc: '68.4', neut: '12', lymph: '78', mono: '6', eos: '2', baso: '2', plt: '42', mpv: '9.0', retic: '0.9' },
+      expect: { patternId: 'normo_hypo', flagsInclude: ['wbc_gt_50', 'plt_lt_50'], hyperleukocytosis: true, bicytopenia: true, ancGrade: 'high', rpiBelow: 2 }
+    },
+    {
+      id: 6, chip: 'نوتروپنی شدید',
+      title: 'کیس ۶ — نوتروپنی شدید در بیمار تحت شیمی‌درمانی',
+      lead: 'زن ۴۷ ساله، ۱۰ روز پس از شیمی‌درمانی؛ امروز تب 38.4 و گلودرد.',
+      dataLtr: 'Hb 12.4 · Hct 37.2 · RBC 4.32 · MCV 86.1 · MCH 28.7 · MCHC 33.3 · RDW 13.2 | WBC 1.2 · N 20 · L 68 · M 8 · E 3 · B 1 | PLT 165 · MPV 9.1 | Retic 1.5',
+      inputs: { profile: 'female', hb: '12.4', hct: '37.2', rbc: '4.32', mcv: '86.1', mch: '28.7', mchc: '33.3', rdw: '13.2', wbc: '1.2', neut: '20', lymph: '68', mono: '8', eos: '3', baso: '1', plt: '165', mpv: '9.1', retic: '1.5' },
+      expect: { anemia: false, flagsInclude: ['anc_lt_500', 'wbc_lt_1_5'], ancGrade: 'severe', lymphopenia: true }
+    },
+    {
+      id: 7, chip: 'ترومبوسیتوپنی ایزوله',
+      title: 'کیس ۷ — ترومبوسیتوپنی ایزوله: ITP یا سودوترومبوسیتوپنی؟',
+      lead: 'زن ۲۴ ساله با پتشی و اکیموز منتشر روی ساق‌ها؛ اخیراً سرماخوردگی داشته؛ بدون خونریزی مخاطی شدید.',
+      dataLtr: 'Hb 13.2 · Hct 39.8 · RBC 4.55 · MCV 87.5 · MCH 29.0 · MCHC 33.2 · RDW 12.9 | WBC 7.4 · N 64 · L 28 · M 5 · E 2.5 · B 0.5 | PLT 14 · MPV 12.8 | Retic 1.3',
+      inputs: { profile: 'female', hb: '13.2', hct: '39.8', rbc: '4.55', mcv: '87.5', mch: '29.0', mchc: '33.2', rdw: '12.9', wbc: '7.4', neut: '64', lymph: '28', mono: '5', eos: '2.5', baso: '0.5', plt: '14', mpv: '12.8', retic: '1.3' },
+      expect: { anemia: false, flagsInclude: ['plt_lt_20'], isolatedThrombocytopenia: true }
+    },
+    {
+      id: 8, chip: 'آنمی همولیتیک حاد',
+      title: 'کیس ۸ — آنمی همولیتیک حاد',
+      lead: 'مرد ۳۰ ساله با یرقان، ادرار تیره و تنگی نفس از دیروز؛ طحال لمس می‌شود؛ سابقهٔ مصرف باقلا؟',
+      dataLtr: 'Hb 7.8 · Hct 21.2 · RBC 2.10 · MCV 101.0 · MCH 37.1 · MCHC 36.8 · RDW 16.4 | WBC 12.4 · N 78 · L 14 · M 5 · E 2 · B 1 | PLT 215 · MPV 9.4 | Retic 9.5',
+      inputs: { profile: 'male', hb: '7.8', hct: '21.2', rbc: '2.10', mcv: '101.0', mch: '37.1', mchc: '36.8', rdw: '16.4', wbc: '12.4', neut: '78', lymph: '14', mono: '5', eos: '2', baso: '1', plt: '215', mpv: '9.4', retic: '9.5' },
+      expect: { patternId: 'macro_hyper', flagsInclude: ['mchc_gt_36_5'], rpiAtLeast: 2, rule3Warn: true }
+    }
+  ];
+
+  root.CBC = {
+    num: num,
+    compute: compute,
+    CASES: CASES,
+    PROFILES: PROFILES,
+    SHARED_RANGES: SHARED_RANGES,
+    META: META,
+    rangeFor: rangeFor
+  };
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+</script>
+<script>
+(function () {
+  'use strict';
+  var CBC = window.CBC;
+  var doc = document;
+  function qs(sel, root) { return (root || doc).querySelector(sel); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+
+  var FIELD_KEYS = ['hb','hct','rbc','mcv','mch','mchc','rdw','wbc','neut','lymph','mono','eos','baso','plt','mpv','retic'];
+  var DIFF_KEYS = ['neut','lymph','mono','eos','baso'];
+  var TABS = ['interp', 'cases', 'ref'];
+  var K_TAB = 'cbc.tab';
+  var K_PROFILE = 'cbc.profile';
+  function kF(k) { return 'cbc.f.' + k; }
+
+  function sGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function sSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function sDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- bidi isolation for Persian text that carries Latin/number tokens ---------- */
+  var ISO_RE = /[A-Za-z0-9\u00D7][A-Za-z0-9\u00D7\u2070-\u209F\u00B0\u00B1.%/\u2212\u2013\u2014><=\u2265\u2264+\-]*(?:\s?(?:mmHg|mmol\/L|g\/dL|cells\/µL|\/µL))?/g;
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function isoHtml(text) {
+    var out = '', last = 0, m;
+    ISO_RE.lastIndex = 0;
+    while ((m = ISO_RE.exec(text))) {
+      var tok = m[0], tail = '';
+      while (/[.,;:]$/.test(tok)) { tail = tok.slice(-1) + tail; tok = tok.slice(0, -1); }
+      out += esc(text.slice(last, m.index));
+      if (tok) out += '<bdi class="ltr">' + esc(tok) + '</bdi>';
+      out += esc(tail);
+      last = m.index + m[0].length;
+    }
+    out += esc(text.slice(last));
+    return out;
+  }
+  function isoNode(el) {
+    if (!el) return;
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i], p = node.parentNode;
+      if (!p) continue;
+      if (p.nodeType === 1 && p.closest && p.closest('.ltr, [dir="ltr"], script, style, textarea')) continue;
+      var t = node.nodeValue;
+      if (!t || !/[A-Za-z0-9]/.test(t)) continue;
+      var html = isoHtml(t);
+      if (html !== esc(t)) {
+        var tmp = doc.createElement('span');
+        tmp.innerHTML = html;
+        while (tmp.firstChild) p.insertBefore(tmp.firstChild, node);
+        p.removeChild(node);
+      }
+    }
+  }
+  function faDigits(n) {
+    var d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return String(n).replace(/\d/g, function (c) { return d[Number(c)]; });
+  }
+
+  /* ---------- state ---------- */
+  var currentProfile = 'male';
+  var resultEl = null;
+  var ddxOpen = true;
+
+  var PROFILE_NOTE = {
+    male: 'محدودهٔ مرجع بزرگسال مرد: Hb 13.5–17.5 g/dL · Hct 41–53٪ · RBC 4.5–5.9 ×10⁶/µL',
+    female: 'محدودهٔ مرجع بزرگسال زن: Hb 12.0–15.5 g/dL · Hct 36–46٪ · RBC 4.0–5.2 ×10⁶/µL',
+    pregnant: 'آستانهٔ Hb آنمی در بارداری: کمتر از 11.0 در سه ماههٔ ۱ و ۳ و کمتر از 10.5 در سه ماههٔ ۲ (WHO). بازهٔ Hct و RBC فقط تقریبی است (همودیلوشن فیزیولوژیک).'
+  };
+
+  function fieldEl(k) { return qs('input[data-k="' + k + '"]'); }
+  function readInputs() {
+    var raw = { profile: currentProfile };
+    FIELD_KEYS.forEach(function (k) { var el = fieldEl(k); raw[k] = el ? el.value : ''; });
+    return raw;
+  }
+  function setProfile(p, save) {
+    if (p !== 'female' && p !== 'pregnant') p = 'male';
+    currentProfile = p;
+    qsa('[data-profile]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-profile') === currentProfile ? 'true' : 'false');
+    });
+    var note = qs('#profile-note');
+    if (note) { note.innerHTML = esc(PROFILE_NOTE[currentProfile]); isoNode(note); }
+    if (save) sSet(K_PROFILE, currentProfile);
+  }
+  function switchTab(name, save) {
+    if (TABS.indexOf(name) === -1) name = 'interp';
+    TABS.forEach(function (t) {
+      qs('#tab-' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
+      qs('#panel-' + t).hidden = t !== name;
+    });
+    if (save !== false) ssSet(K_TAB, name);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function scrollToResult() {
+    if (!resultEl) return;
+    window.requestAnimationFrame(function () {
+      try { resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { try { resultEl.scrollIntoView(); } catch (e2) {} }
+    });
+  }
+
+  /* ---------- render ---------- */
+  function sectionHtml(num, title, inner) {
+    return '<section class="card sec"><h2 class="sec-h"><span class="sec-n">' + num + '</span><span>' + title + '</span></h2><div class="sec-b">' + inner + '</div></section>';
+  }
+  function ulHtml(lines, cls) {
+    var h = '<ul class="' + (cls || 'blist') + '">';
+    lines.forEach(function (l) { h += '<li>' + esc(l) + '</li>'; });
+    return h + '</ul>';
+  }
+
+  function heroHtml(res) {
+    if (res.empty) {
+      return '<section class="hero hero-empty"><h2 class="hero-t">آمادهٔ تفسیر</h2>' +
+        '<p>مقادیر CBC را در فرم وارد کن تا الگو، شاخص‌ها، هشدارهای قرمز و آزمایش‌های تکمیلی هم‌زمان ساخته شود. برای دیدن نمونه، یک کیس تمرینی را باز کن.</p>' +
+        '<button type="button" class="btn-goto" id="goto-cases">رفتن به کیس‌های تمرینی</button></section>';
+    }
+    var lv = res.overall.level;
+    var h = '<section class="hero hero-' + lv + '">';
+    h += '<h2 class="hero-t">' + esc(res.overall.title) + '</h2>';
+    if (res.overall.sub) h += '<p class="hero-s">' + esc(res.overall.sub) + '</p>';
+    if (res.overall.chips && res.overall.chips.length) {
+      h += '<div class="hero-chips">';
+      res.overall.chips.forEach(function (c) {
+        h += '<span class="hchip hchip-' + c.tone + '">' + esc(c.text) + '</span>';
+      });
+      h += '</div>';
+    }
+    if (res.flags.length) {
+      h += '<div class="flags"><div class="flags-h">هشدارهای قرمز</div><ul>';
+      res.flags.forEach(function (f) {
+        h += '<li class="flag"><span class="flag-ic" aria-hidden="true">!</span><div class="flag-b"><b>' + esc(f.title) + '</b><span>' + esc(f.detail) + '</span></div></li>';
+      });
+      h += '</ul></div>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  function ddxHtml(res) {
+    if (!res.ddx.length) return '';
+    var h = '<details id="ddx-card" class="card ddx"' + (ddxOpen ? ' open' : '') + '>';
+    h += '<summary><span class="ddx-title">تشخیص‌های افتراقی احتمالی جهت بررسی بالینی</span><span class="ddx-cnt">' + faDigits(res.ddx.length) + ' مورد</span></summary>';
+    h += '<ol class="ddx-list">';
+    res.ddx.forEach(function (d) {
+      h += '<li class="ddx-item"><div class="ddx-top"><b>' + esc(d.title) + '</b><span class="pill pill-' + (d.rank === 'likely' ? 'strong' : 'soft') + '">' + (d.rank === 'likely' ? 'محتمل‌تر' : 'در افتراقی') + '</span></div>';
+      if (d.basis) h += '<p class="ddx-base">' + esc(d.basis) + '</p>';
+      h += '</li>';
+    });
+    h += '</ol><p class="tiny">این فهرست فقط الگوهای فعال CBC را نشان می‌دهد و تشخیص نیست؛ با بالین، لام خون محیطی و آزمایش‌های تکمیلی تأیید کن.</p></details>';
+    return h;
+  }
+
+  var LIN_GROUPS = {
+    rbc: { fa: 'ردهٔ قرمز', en: 'RBC' },
+    wbc: { fa: 'ردهٔ سفید', en: 'WBC' },
+    plt: { fa: 'پلاکت‌ها', en: 'PLT' }
+  };
+
+  function sec1Html(res) {
+    var h = '<div class="lin-grid">';
+    ['rbc', 'wbc', 'plt'].forEach(function (grp) {
+      var info = LIN_GROUPS[grp];
+      h += '<article class="lin"><header class="lin-h"><h3>' + info.fa + '</h3><span class="lin-en ltr">' + info.en + '</span></header>';
+      if (!res.rows[grp].length) {
+        h += '<p class="none">مقداری ثبت نشده</p>';
+      } else {
+        res.rows[grp].forEach(function (r) {
+          h += '<div class="row"><div class="row-l"><span class="row-n">' + esc(r.fa) + '</span><bdi class="ltr row-s">' + esc(r.sym) + '</bdi>';
+          if (r.range) h += '<span class="row-rg ltr">' + esc(r.range[0]) + '–' + esc(r.range[1]) + '</span>';
+          h += '</div><div class="row-r"><bdi class="ltr row-v">' + esc(r.display) + '</bdi>';
+          if (r.badge) h += '<span class="badge b-' + r.tone + '">' + esc(r.badge) + '</span>';
+          h += '</div></div>';
+        });
+      }
+      h += '</article>';
+    });
+    h += '</div>';
+    if (res.indexList.length) {
+      h += '<h3 class="subh">شاخص‌های محاسبه‌شده</h3><div class="idx-grid">';
+      res.indexList.forEach(function (it) {
+        h += '<div class="idx idx-' + it.tone + '"><div class="idx-n">' + esc(it.name) + '</div><div class="idx-v ltr">' + esc(it.display) + (it.unit ? ' <span class="idx-u">' + esc(it.unit) + '</span>' : '') + '</div><div class="idx-t">' + esc(it.tag) + '</div></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<p class="none-block" style="margin-top:10px;">هنوز شاخصی برای محاسبه وجود ندارد؛ با واردکردن WBC + درصدهای افتراقی یا MCV/RBC و Retic + Hct محاسبات ظاهر می‌شود.</p>';
+    }
+    return sectionHtml('۱', 'خلاصهٔ وضعیت سه‌رده', h);
+  }
+
+  function sec2Html(res) {
+    var all = res.anemia.lines.concat(res.erythrocytosis.lines);
+    if (!all.length) return sectionHtml('۲', 'الگوی آنمی و اریتروسیتوز', '<p class="none-block">برای ارزیابی الگوی آنمی یا اریتروسیتوز، حداقل Hb یا Hct را وارد کن.</p>');
+    return sectionHtml('۲', 'الگوی آنمی و اریتروسیتوز', ulHtml(all));
+  }
+  function sec3Html(res) {
+    if (!res.wbc.lines.length) return sectionHtml('۳', 'الگوی گلبول‌های سفید (WBC و افتراقی)', '<p class="none-block">برای ارزیابی WBC، مقدار آن (و برای شمارش مطلق، درصدهای افتراقی) را وارد کن.</p>');
+    return sectionHtml('۳', 'الگوی گلبول‌های سفید (WBC و افتراقی)', ulHtml(res.wbc.lines));
+  }
+  function sec4Html(res) {
+    if (!res.platelets.lines.length) return sectionHtml('۴', 'الگوی پلاکتی (PLT و MPV)', '<p class="none-block">برای ارزیابی پلاکت، مقدار PLT (و در صورت موجود بودن MPV) را وارد کن.</p>');
+    return sectionHtml('۴', 'الگوی پلاکتی (PLT و MPV)', ulHtml(res.platelets.lines));
+  }
+  function sec5Html(res) {
+    if (!res.consistency.length) return sectionHtml('۵', 'بررسی سازگاری و خطاهای احتمالی نمونه', '<p class="none-block">برای بررسی سازگاری و خطاهای نمونه، مقادیر را وارد کن.</p>');
+    var h = '<ul class="clist">';
+    res.consistency.forEach(function (c) {
+      var ic = c.level === 'ok' ? '✓' : (c.level === 'warn' ? '!' : 'i');
+      h += '<li class="c c-' + c.level + '"><span class="c-ic" aria-hidden="true">' + ic + '</span><span>' + esc(c.text) + '</span></li>';
+    });
+    h += '</ul>';
+    return sectionHtml('۵', 'بررسی سازگاری و خطاهای احتمالی نمونه', h);
+  }
+  function sec6Html(res) {
+    if (!res.workup.length) return sectionHtml('۶', 'آزمایش‌های تکمیلی پیشنهادی', '<p class="none-block">مقادیری برای پیشنهاد آزمایش تکمیلی وارد نشده است.</p>');
+    var h = '';
+    res.workup.forEach(function (g) {
+      h += '<div class="wk"><h3>' + esc(g.title) + '</h3>' + ulHtml(g.items, 'blist tight') + '</div>';
+    });
+    return sectionHtml('۶', 'آزمایش‌های تکمیلی پیشنهادی', h);
+  }
+
+  function render(res) {
+    if (!resultEl) return;
+    var html = heroHtml(res);
+    if (!res.empty) {
+      html += ddxHtml(res) + sec1Html(res) + sec2Html(res) + sec3Html(res) + sec4Html(res) + sec5Html(res) + sec6Html(res);
+    }
+    resultEl.innerHTML = html;
+    isoNode(resultEl);
+    var det = qs('#ddx-card');
+    if (det) det.addEventListener('toggle', function () { ddxOpen = det.open; });
+  }
+  function compute() {
+    render(CBC.compute(readInputs()));
+  }
+
+  /* ---------- cases ---------- */
+  function buildCases() {
+    var wrap = qs('#cases-list');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    CBC.CASES.forEach(function (c) {
+      var card = doc.createElement('article');
+      card.className = 'case-card';
+      var html = '<div class="case-head"><span class="case-n">کیس ' + faDigits(c.id) + '</span><span class="case-chip">' + esc(c.chip) + '</span></div>';
+      html += '<h3 class="case-title">' + esc(c.title) + '</h3>';
+      html += '<p class="case-lead">' + esc(c.lead) + '</p>';
+      html += '<div class="case-data ltr" dir="ltr">' + esc(c.dataLtr) + '</div>';
+      html += '<button type="button" class="case-btn" data-case="' + c.id + '">بارگذاری در مفسر و تفسیر</button>';
+      card.innerHTML = html;
+      wrap.appendChild(card);
+    });
+  }
+  function applyCase(c) {
+    setProfile(c.inputs.profile || 'male', true);
+    FIELD_KEYS.forEach(function (k) {
+      var val = (c.inputs[k] === undefined || c.inputs[k] === null) ? '' : String(c.inputs[k]);
+      var inp = fieldEl(k);
+      if (!inp) return;
+      inp.value = val;
+      inp.classList.remove('bad');
+      if (val === '') sDel(kF(k)); else sSet(kF(k), val);
+    });
+    compute();
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    resultEl = qs('#result');
+    var sp = sGet(K_PROFILE);
+    currentProfile = (sp === 'female' || sp === 'pregnant') ? sp : 'male';
+
+    FIELD_KEYS.forEach(function (k) {
+      var v = sGet(kF(k));
+      if (v !== null && v !== '') {
+        var inp = fieldEl(k);
+        if (!inp) return;
+        inp.value = v;
+        inp.classList.toggle('bad', CBC.num(v) === null);
+      }
+    });
+
+    qsa('[data-profile]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-profile');
+        if (p === currentProfile) return;
+        setProfile(p, true);
+        compute();
+      });
+    });
+    FIELD_KEYS.forEach(function (k) {
+      var inp = fieldEl(k);
+      if (!inp) return;
+      inp.addEventListener('input', function () {
+        var val = inp.value.trim();
+        inp.classList.toggle('bad', val !== '' && CBC.num(val) === null);
+        if (val === '') sDel(kF(k)); else sSet(kF(k), inp.value);
+        compute();
+      });
+    });
+    var clearBtn = qs('#clear-btn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        FIELD_KEYS.forEach(function (k) {
+          var inp = fieldEl(k);
+          if (!inp) return;
+          inp.value = '';
+          inp.classList.remove('bad');
+          sDel(kF(k));
+        });
+        compute();
+      });
+    }
+    TABS.forEach(function (t) {
+      var tb = qs('#tab-' + t);
+      if (tb) tb.addEventListener('click', function () { switchTab(t); });
+    });
+    if (resultEl) {
+      resultEl.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.id === 'goto-cases') switchTab('cases');
+      });
+    }
+    var casesList = qs('#cases-list');
+    if (casesList) {
+      casesList.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== casesList) {
+          if (t.getAttribute && t.getAttribute('data-case')) {
+            var id = Number(t.getAttribute('data-case'));
+            var found = null;
+            CBC.CASES.forEach(function (x) { if (x.id === id) found = x; });
+            if (found) {
+              applyCase(found);
+              switchTab('interp');
+              scrollToResult();
+            }
+            return;
+          }
+          t = t.parentNode;
+        }
+      });
+    }
+
+    setProfile(currentProfile, false);
+    isoNode(qs('#panel-ref'));
+    qsa('.p-iso').forEach(isoNode);
+    buildCases();
+    switchTab(ssGet(K_TAB) || 'interp', false);
+    compute();
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
