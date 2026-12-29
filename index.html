@@ -85,6 +85,12 @@ ul,ol{padding:0;list-style:none;}
 .seg button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;padding:0 2px;transition:transform .12s, background-color .15s, color .15s;}
 .seg button[aria-pressed="true"]{background:var(--accentTint);color:#fecdd3;box-shadow:inset 0 0 0 1px var(--accentLine);}
 .seg button:active{transform:scale(.97);}
+.seg.tri{margin-top:8px;}
+.tri-l{font-size:11.5px;font-weight:650;color:var(--muted);margin-top:8px;}
+.chk{display:flex;align-items:flex-start;gap:9px;min-height:44px;margin-top:8px;padding:9px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-size:12px;line-height:1.55;color:var(--text);}
+.chk input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);}
+.chk span{min-width:0;}
+.chk .chk-en{display:block;font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
 .pnote{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px;}
 
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;align-items:end;margin-top:10px;}
@@ -276,6 +282,14 @@ ul,ol{padding:0;list-style:none;}
             <button type="button" data-profile="female" aria-pressed="false">بزرگسال زن</button>
             <button type="button" data-profile="pregnant" aria-pressed="false">باردار</button>
           </div>
+          <div id="tri-wrap" hidden>
+            <p class="tri-l">سه‌ماههٔ بارداری (آستانهٔ Hb آنمی را تعیین می‌کند)</p>
+            <div class="seg tri" role="group" aria-label="سه‌ماهه بارداری">
+              <button type="button" data-trimester="T1" aria-pressed="true">T1 · سه‌ماهه اول</button>
+              <button type="button" data-trimester="T2" aria-pressed="false">T2 · سه‌ماهه دوم</button>
+              <button type="button" data-trimester="T3" aria-pressed="false">T3 · سه‌ماهه سوم</button>
+            </div>
+          </div>
           <p id="profile-note" class="pnote"></p>
         </div>
 
@@ -295,7 +309,7 @@ ul,ol{padding:0;list-style:none;}
 
         <div class="card">
           <h2 class="gh"><span>ردهٔ سفید</span><span class="gh-en ltr">WBC &amp; Diff</span></h2>
-          <p class="ghint">درصدهای افتراقی اختیاری‌اند؛ شمارش مطلق فقط با WBC + درصد محاسبه می‌شود.</p>
+          <p class="ghint">درصدهای افتراقی اختیاری‌اند؛ شمارش مطلق فقط با WBC + درصد محاسبه می‌شود. Bands و IG درصدی اختیاری‌اند (IG در جمع افتراقی افزوده نمی‌شود تا شمارش مضاعف نشود).</p>
           <div class="grid3">
             <label class="field span3"><span class="fname">شمارش لکوسیت</span><span class="fsym ltr">WBC · ×10³/µL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="wbc" placeholder="7.0" aria-label="شمارش لکوسیت WBC"></label>
             <label class="field"><span class="fname">نوتروفیل</span><span class="fsym ltr">Neut · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="neut" placeholder="60" aria-label="درصد نوتروفیل"></label>
@@ -303,17 +317,23 @@ ul,ol{padding:0;list-style:none;}
             <label class="field"><span class="fname">مونوسیت</span><span class="fsym ltr">Mono · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mono" placeholder="6" aria-label="درصد مونوسیت"></label>
             <label class="field"><span class="fname">ائوزینوفیل</span><span class="fsym ltr">Eos · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="eos" placeholder="2" aria-label="درصد ائوزینوفیل"></label>
             <label class="field"><span class="fname">بازوفیل</span><span class="fsym ltr">Baso · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="baso" placeholder="1" aria-label="درصد بازوفیل"></label>
+            <label class="field"><span class="fname">باند نوتروفیل</span><span class="fsym ltr">Bands · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="bands" placeholder="0" aria-label="درصد باند نوتروفیل Bands"></label>
+            <label class="field"><span class="fname">گرانولوسیت نابالغ</span><span class="fsym ltr">IG · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="ig" placeholder="0" aria-label="درصد گرانولوسیت نابالغ IG"></label>
           </div>
+          <label class="chk"><input type="checkbox" id="sym-chk"><span>علائم مشکوک به لوکوستاز / بدحالی حاد (تنگی نفس، تغییر هوشیاری، تاری دید، پریاپیسم) — ارجاع فوری را مستقل از تعداد WBC فعال می‌کند.<span class="chk-en ltr">Leukostasis symptoms / acute illness</span></span></label>
         </div>
 
         <div class="card">
           <h2 class="gh"><span>پلاکت و رتیکولوسیت</span><span class="gh-en ltr">PLT &amp; Retic</span></h2>
-          <p class="ghint">MPV و Retic% اختیاری‌اند؛ RPI فقط با Retic% + Hct محاسبه می‌شود.</p>
+          <p class="ghint">MPV، Retic%، Ret-He و NRBC اختیاری‌اند؛ RPI با Retic% + Hct و ARC با Retic% + RBC محاسبه می‌شود.</p>
           <div class="grid3">
             <label class="field"><span class="fname">پلاکت</span><span class="fsym ltr">PLT · ×10³/µL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="plt" placeholder="250" aria-label="شمارش پلاکت PLT"></label>
             <label class="field"><span class="fname">حجم متوسط پلاکتی</span><span class="fsym ltr">MPV · fL</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="mpv" placeholder="9.5" aria-label="حجم متوسط پلاکتی MPV"></label>
             <label class="field"><span class="fname">رتیکولوسیت</span><span class="fsym ltr">Retic · %</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="retic" placeholder="1.0" aria-label="درصد رتیکولوسیت"></label>
+            <label class="field"><span class="fname">هموگلوبین معادل رتیکولوسیت</span><span class="fsym ltr">Ret-He · pg</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="rethe" placeholder="32" aria-label="Ret-He رتیکولوسیت هموگلوبین معادل pg"></label>
+            <label class="field"><span class="fname">گلبول قرمز هسته‌دار</span><span class="fsym ltr">NRBC / 100 WBC</span><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="nrbc" placeholder="0" aria-label="NRBC به ازای ۱۰۰ گلبول سفید"></label>
           </div>
+          <label class="chk"><input type="checkbox" id="clump-chk"><span>مشکوک به کلامپ پلاکتی / عدم همخوانی پلاکت با شرح‌حال — بازبینی لام و تکرار با لولهٔ جایگزین (سیترات/درآبی) پیش از اقدام تهاجمی.<span class="chk-en ltr">Suspected platelet clumping / pseudothrombocytopenia</span></span></label>
           <div class="actions">
             <button type="button" class="clear" id="clear-btn">پاک کردن مقادیر</button>
           </div>
@@ -350,12 +370,15 @@ ul,ol{padding:0;list-style:none;}
             <tr><td>PLT (×10³/µL)</td><td>150–450</td><td>150–450</td><td>150–450</td></tr>
             <tr><td>MPV (fL)</td><td>7.5–11.5</td><td>7.5–11.5</td><td>7.5–11.5</td></tr>
             <tr><td>Retic (%)</td><td>0.5–2.0</td><td>0.5–2.0</td><td>0.5–2.0</td></tr>
+            <tr><td>ARC (×10⁹/L)</td><td>25–100</td><td>25–100</td><td>25–100</td></tr>
+            <tr><td>Ret-He (pg)</td><td>≥ 28–30</td><td>≥ 28–30</td><td>≥ 28–30</td></tr>
           </tbody>
         </table>
         <ul class="pnotes">
           <li>بازه‌ها وابسته به آزمایشگاه و آنالایزرند؛ بازهٔ مرجع آزمایشگاه خودت را مبنا بگیر.</li>
           <li>بارداری: آستانهٔ Hb برای آنمی بر اساس WHO کمتر از 11.0 در سه ماههٔ ۱ و ۳ و کمتر از 10.5 در سه ماههٔ ۲ است. Hct و RBC در بارداری فقط تقریبی‌اند (همودیلوشن فیزیولوژیک) و Hb مبنای اصلی است (*).</li>
-          <li>در این ابزار برای پروفایل باردار آستانهٔ عمومی Hb کمتر از 11.0 اعمال شده است.</li>
+          <li>در این ابزار با انتخاب پروفایل «باردار»، سه‌ماههٔ بارداری (T1/T2/T3) انتخاب می‌شود و همان آستانهٔ Hb در تشخیص آنمی، پانسیتوپنی/بایسیتوپنی و هشدارها اعمال می‌گردد.</li>
+          <li>Ret-He کمتر از 28 pg نشانهٔ کمبود عملکردی/مطلق آهن در اریتروپویز است (کمک‌کننده در CKD، التهاب/ACD و آنمی مختلط)؛ ولی تالاسمی تریت هم می‌تواند Ret-He را پایین بیاورد.</li>
         </ul>
       </article>
 
@@ -369,12 +392,13 @@ ul,ol{padding:0;list-style:none;}
               <li>RDW نرمال + Mentzer &lt; 13 + Green–King &lt; 65 ← به نفع تالاسمی تریت</li>
               <li>RDW بالا با Mentzer پایین ← الگوی مختلط (تالاسمی + کمبود آهن)؛ پنل آهن و الکتروفورز Hb</li>
               <li>سایر: کمخونی بیماری مزمن شدید، سیدروبلاستیک (سرب، الکل، دارو)، HbE/HbC/HbS</li>
+              <li>در آنمی مختلط (مثل IDA + تالاسمی تریت) Mentzer و Green–King کمتر قابل اعتماد و بالقوه گمراه‌کننده‌اند؛ کمبود آهن هم‌زمان می‌تواند HbA2 را کاذب طبیعی/پایین کند — ابتدا آهن را جبران کن و در صورت شک الکتروفورز Hb را تکرار کن.</li>
             </ul>
           </div>
           <div class="algo-blk">
             <div class="algo-h">MCV 80–100 fL — نورموسیتیک</div>
             <ul>
-              <li>RDW بالا: کمبود مختلط یا زودرس، همولیز، خونریزی اخیر</li>
+              <li>RDW بالا (به‌ویژه markedly high): کمبود مختلط یا زودرس — از جمله IDA + کمبود B12/فولات که با MCV نورموسیتیک و RDW به‌شدت بالا تظاهر می‌کند — همولیز، خونریزی اخیر</li>
               <li>RDW نرمال: بیماری مزمن/التهاب، CKD، خونریزی حاد، همولیز، بیماری مغز استخوان</li>
               <li>RPI ≥ 2: همولیز یا خونریزی · RPI &lt; 2: هیپوپرولیفراتیو (ACD، CKD، آهن زودرس، MDS)</li>
             </ul>
@@ -389,7 +413,7 @@ ul,ol{padding:0;list-style:none;}
           </div>
         </div>
         <ul class="pnotes">
-          <li>Mentzer و Green–King فقط در میکروسیتوز (MCV &lt; 80) اعتبار دارند و هیچ‌کدام تشخیصی نیستند؛ تأیید با پنل آهن و الکتروفورز Hb.</li>
+          <li>Mentzer و Green–King فقط در میکروسیتوز (MCV &lt; 80) اعتبار دارند و هیچ‌کدام تشخیصی نیستند؛ در آنمی مختلط کمتر قابل اعتماد و بالقوه گمراه‌کننده‌اند؛ تأیید با پنل آهن و الکتروفورز Hb (پس از جبران آهن در صورت شک به IDA + تالاسمی تریت).</li>
           <li>اریتروسیتوز: Hb یا Hct بالای حد بالا؛ افتراق نسبی (کم‌آبی/دیورتیک) از مطلق (هیپوکسی مزمن، سیگار، آپنهٔ خواب، EPO، پلی‌سیتمی ورا) با EPO، JAK2 و SpO2/COHb.</li>
         </ul>
       </article>
@@ -402,8 +426,15 @@ MCV              Hct ÷ RBC × 10             warn if > 6% off entered MCV
 MCH              Hb ÷ RBC × 10
 Mentzer          MCV ÷ RBC                  ONLY if MCV < 80:  > 13 IDA · < 13 thal trait
 Green &amp; King   (MCV² × RDW) ÷ (100 × Hb)  ONLY if MCV < 80:  < 65 thal trait · > 65 IDA
-NLR              %Neut ÷ %Lymph             supportive, non-specific</div>
+NLR              total %Neut (+ bands if present) ÷ %Lymph   supportive, non-specific</div>
         <div class="formula ltr" dir="ltr" style="margin-top:8px">ANC = WBC (×10³/µL) × %Neut × 10      (cells/µL)
+ANC with bands = WBC × 1000 × ((%Neut + %Bands) / 100)
+ARC = Retic% × RBC (×10⁶/µL) × 10      (×10⁹/L; ≈ ×1000 /µL; ref 25–100)
+Corrected WBC (if NRBC uncorrected) = WBC × 100 ÷ (100 + NRBC / 100 WBC)
+Ret-He < 28 pg → functional/absolute iron-restricted erythropoiesis (thal trait can also lower)
+WBC 50–100 = Marked Leukocytosis (PBS; NOT hyperleukocytosis) · WBC > 100 = Hyperleukocytosis
+Leukostasis is a CLINICAL diagnosis (symptoms), never diagnosed from WBC count alone
+Platelet transfusion is decided by bleeding/context/etiology/procedure — never by count alone
 ALC = WBC × %Lymph × 10   ·   AEC = WBC × %Eos × 10
 AMC = WBC × %Mono × 10    ·   ABC = WBC × %Baso × 10
 
@@ -459,14 +490,19 @@ Retic takes 3–5 days to rise after acute bleeding</div>
             <tr><td>PLT &lt; 20 ×10³/µL</td><td>Spontaneous bleeding risk — urgent assessment</td></tr>
             <tr><td>PLT &lt; 50 ×10³/µL</td><td>Bleeding risk with invasive procedures</td></tr>
             <tr><td>ANC &lt; 500/µL</td><td>Severe neutropenia — febrile neutropenia / sepsis risk</td></tr>
-            <tr><td>WBC &gt; 50 ×10³/µL</td><td>Hyperleukocytosis — urgent PBS for leukemia/leukemoid reaction; leukostasis risk</td></tr>
+            <tr><td>WBC 50–100 ×10³/µL</td><td>Marked leukocytosis — urgent investigation + PBS (NOT hyperleukocytosis); do not diagnose leukostasis from count alone</td></tr>
+            <tr><td>WBC &gt; 100 ×10³/µL</td><td>Hyperleukocytosis — emergent hematology/oncology; TLS/DIC risk; evaluate for symptomatic leukostasis</td></tr>
             <tr><td>WBC &lt; 1.5 ×10³/µL</td><td>Severe leukopenia</td></tr>
             <tr><td>Pancytopenia</td><td>All three lines low — urgent PBS and hematology</td></tr>
             <tr><td>MCHC &gt; 36.5 g/dL</td><td>Hereditary spherocytosis, cold agglutinin, hemolysis / lipemia sample</td></tr>
             <tr><td>PLT &gt; 1000 ×10³/µL</td><td>Severe thrombocytosis — MPN evaluation; thrombosis and bleeding risk</td></tr>
           </tbody>
         </table>
-        <ul class="pnotes"><li>این آستانه‌ها راهنمای اقدام فوری‌اند، نه تشخیص؛ با بالین تطبیق بده و پروتکل مرکز خودت را مبنا بگیر.</li></ul>
+        <ul class="pnotes">
+          <li>این آستانه‌ها راهنمای اقدام فوری‌اند، نه تشخیص؛ با بالین تطبیق بده و پروتکل مرکز خودت را مبنا بگیر.</li>
+          <li>لوکوستاز تشخیص بالینی بر پایهٔ علائم (تنگی نفس، تغییر هوشیاری، تاری دید، پریاپیسم) است، نه عدد WBC؛ علامت‌دار بودن بیمار فوریت را مستقل از مقدار WBC بالا می‌برد.</li>
+          <li>تصمیم ترانسفیوژن پلاکت به خونریزی فعال، بستر بالینی، علت زمینه‌ای و اقدامات تهاجمی برنامه‌ریزی‌شده بستگی دارد؛ هرگز فقط بر اساس شمارش پلاکت توصیهٔ خودکار ترانسفیوژن نکن.</li>
+        </ul>
       </article>
 
       <article class="card span2">
@@ -501,7 +537,9 @@ Retic takes 3–5 days to rise after acute bleeding</div>
           <li>این ابزار آموزشی و پشتیبان تصمیم است، نه تشخیص؛ هیچ‌گاه جای ارزیابی بالینی، قضاوت پزشک/پرستار، لام خون محیطی یا تأیید آزمایشگاه را نمی‌گیرد.</li>
           <li>مقادیر مرجع و پاسخ دستگاه‌ها بین آزمایشگاه‌ها متفاوت است؛ بازهٔ خود آزمایشگاه را مبنا بگیر.</li>
           <li>افتراق خودکار در لوکوسیتوز شدید، حضور بلست‌ها یا نمونهٔ نامناسب قابل اعتماد نیست؛ شمارش دستی لام و در صورت لزوم فلوسیتومتری لازم است.</li>
-          <li>شاخص‌های Mentzer و Green–King و RPI فقط کمکی‌اند؛ تشخیص فقر آهن/تالاسمی با پنل آهن، فریتین و الکتروفورز Hb و تشخیص همولیز با LDH، هاپتوگلوبین، کومبس و لام است.</li>
+          <li>شاخص‌های Mentzer و Green–King و RPI فقط کمکی‌اند (در آنمی مختلط Mentzer/Green–King بالقوه گمراه‌کننده‌اند)؛ تشخیص فقر آهن/تالاسمی با پنل آهن، فریتین و الکتروفورز Hb (پس از جبران آهن در صورت شک) و تشخیص همولیز با LDH، هاپتوگلوبین، کومبس و لام است.</li>
+          <li>NRBC بالا در بالغ غیرطبیعی است و در صورت عدم تصحیح می‌تواند WBC خودکار را کاذب بالا ببرد؛ IG% ممکن است در برخی آنالایزرها داخل نوتروفیل یا جدا گزارش شود و در جمع افتراقی این ابزار افزوده نمی‌شود.</li>
+          <li>در ترومبوسیتوپنی، پیش از هر اقدام تهاجمی یا ترانسفیوژن، کلامپ پلاکتی/سودوترومبوسیتوپنی EDTA را با لام و تکرار CBC در لولهٔ سیترات سدیم/درآبی یا هپارین/MgSO₄ (طبق پروتکل آزمایشگاه) رد کن.</li>
           <li>عدد را همیشه با روند قبلی و شرح‌حال بیمار بسنج؛ یک CBC تک‌باره هرگز کل تصویر را نمی‌دهد.</li>
         </ul>
         <div class="sub-t">منابع برای مطالعهٔ بیشتر</div>
@@ -532,8 +570,12 @@ Retic takes 3–5 days to rise after acute bleeding</div>
 (function (root) {
   'use strict';
 
-  var KEYS = ['hb','hct','rbc','mcv','mch','mchc','rdw','wbc','neut','lymph','mono','eos','baso','plt','mpv','retic'];
+  var KEYS = ['hb','hct','rbc','mcv','mch','mchc','rdw','wbc','neut','lymph','mono','eos','baso','bands','ig','plt','mpv','retic','rethe','nrbc'];
   var DIFF_KEYS = ['neut','lymph','mono','eos','baso'];
+  var PCT_KEYS = DIFF_KEYS.concat(['bands','ig']);
+  var TRIMESTERS = ['T1', 'T2', 'T3'];
+  var TRIMESTER_HB = { T1: 11.0, T2: 10.5, T3: 11.0 };
+  var TRIMESTER_FA = { T1: 'سه‌ماهه اول', T2: 'سه‌ماهه دوم', T3: 'سه‌ماهه سوم' };
 
   var META = {
     hb:    { fa: 'هموگلوبین',        sym: 'Hb',     unit: 'g/dL' },
@@ -549,9 +591,13 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     mono:  { fa: 'مونوسیت',          sym: 'Mono',   unit: '%' },
     eos:   { fa: 'ائوزینوفیل',       sym: 'Eos',    unit: '%' },
     baso:  { fa: 'بازوفیل',          sym: 'Baso',   unit: '%' },
+    bands: { fa: 'باند نوتروفیل',    sym: 'Bands',  unit: '%' },
+    ig:    { fa: 'گرانولوسیت نابالغ', sym: 'IG',    unit: '%' },
     plt:   { fa: 'پلاکت',            sym: 'PLT',    unit: '×10³/µL' },
     mpv:   { fa: 'حجم متوسط پلاکتی', sym: 'MPV',    unit: 'fL' },
-    retic: { fa: 'رتیکولوسیت',       sym: 'Retic',  unit: '%' }
+    retic: { fa: 'رتیکولوسیت',       sym: 'Retic',  unit: '%' },
+    rethe: { fa: 'Ret-He',           sym: 'Ret-He', unit: 'pg' },
+    nrbc:  { fa: 'NRBC',             sym: 'NRBC',   unit: '/100 WBC' }
   };
 
   var PROFILES = {
@@ -562,7 +608,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
 
   var SHARED_RANGES = {
     mcv: [80, 100], mch: [27, 33], mchc: [32, 36], rdw: [11.5, 14.5],
-    wbc: [4.0, 11.0], plt: [150, 450], mpv: [7.5, 11.5], retic: [0.5, 2.0]
+    wbc: [4.0, 11.0], plt: [150, 450], mpv: [7.5, 11.5], retic: [0.5, 2.0],
+    rethe: [28, 60]
   };
 
   var CLASS_FA = {
@@ -573,8 +620,12 @@ Retic takes 3–5 days to rise after acute bleeding</div>
   var CLASS_SHORT = { microcytic: 'میکروسیتیک', normocytic: 'نورموسیتیک', macrocytic: 'ماکروسیتیک' };
   var SEV_FA = { mild: 'خفیف', moderate: 'متوسط', severe: 'شدید' };
 
-  function rangeFor(key, profile) {
+  function normTrimester(t) {
+    return (t === 'T2' || t === 'T3') ? t : 'T1';
+  }
+  function rangeFor(key, profile, trimester) {
     var P = PROFILES[profile] || PROFILES.male;
+    if (profile === 'pregnant' && key === 'hb') return [TRIMESTER_HB[normTrimester(trimester)], P.hb[1]];
     if (key === 'hb' || key === 'hct' || key === 'rbc') return P[key];
     return SHARED_RANGES[key] || null;
   }
@@ -621,6 +672,12 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     raw = raw || {};
     var profile = PROFILES[raw.profile] ? raw.profile : 'male';
     var P = PROFILES[profile];
+    var trimester = profile === 'pregnant' ? normTrimester(raw.trimester) : null;
+    var trimesterFa = trimester ? TRIMESTER_FA[trimester] : null;
+    function truthy(x) { return x === true || x === 1 || x === '1' || x === 'true' || x === 'on' || x === 'yes'; }
+    var symptoms = truthy(raw.symptoms);
+    var clump = truthy(raw.clump);
+    var profileFa = P.fa + (trimester ? ' · ' + trimesterFa : '');
 
     /* ---------- 1. parse ---------- */
     var v = {}, rawS = {}, invalid = [], missing = [];
@@ -635,12 +692,14 @@ Retic takes 3–5 days to rise after acute bleeding</div>
 
     var hasData = false;
     KEYS.forEach(function (k) { if (v[k] !== null) hasData = true; });
+    if (symptoms || clump) hasData = true;
 
     var ranges = {}, status = {};
     KEYS.forEach(function (k) {
-      ranges[k] = rangeFor(k, profile);
+      ranges[k] = rangeFor(k, profile, trimester);
       status[k] = statusOf(v[k], ranges[k]);
     });
+    var hbLo = ranges.hb[0], hbHi = ranges.hb[1];
 
     /* ---------- 2. derived values ---------- */
     var mcvCalc = (v.hct !== null && v.rbc !== null && v.rbc > 0) ? (v.hct / v.rbc) * 10 : null;
@@ -688,8 +747,10 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       return v.wbc * 1000 * (pct / 100);
     }
     var anc = null;
+    var bandsInAnc = v.bands !== null && v.neut !== null;
+    var totalNeutPct = v.neut !== null ? (v.neut + (v.bands !== null ? v.bands : 0)) : null;
     if (v.wbc !== null && v.neut !== null) {
-      var aVal = absFrom(v.neut);
+      var aVal = absFrom(totalNeutPct);
       var aGrade = aVal < 500 ? 'severe' : (aVal < 1000 ? 'moderate' : (aVal < 1500 ? 'mild' : (aVal <= 8000 ? 'normal' : 'high')));
       var aTags = {
         severe: 'نوتروپنی شدید (< 500)',
@@ -699,7 +760,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         high: 'نوتروفیلی (> 8000)'
       };
       anc = {
-        value: aVal, grade: aGrade, tag: aTags[aGrade],
+        value: aVal, grade: aGrade, tag: aTags[aGrade] + (bandsInAnc ? ' · شامل باندها' : ''),
+        pct: totalNeutPct, bandsIncluded: bandsInAnc,
         tone: aGrade === 'normal' ? 'ok' : ((aGrade === 'severe' || aGrade === 'moderate') ? 'crit' : 'warn')
       };
     }
@@ -745,18 +807,21 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       };
     }
     var nlr = null;
-    if (v.neut !== null && v.lymph !== null && v.lymph > 0) {
-      var nVal = v.neut / v.lymph;
+    if (totalNeutPct !== null && v.lymph !== null && v.lymph > 0) {
+      var nVal = totalNeutPct / v.lymph;
       var nFlag = nVal < 1 ? 'low' : (nVal <= 3 ? 'normal' : (nVal <= 10 ? 'high' : 'vhigh'));
       nlr = {
-        value: nVal, flag: nFlag,
-        tag: nFlag === 'low' ? 'پایین (< 1)' : (nFlag === 'normal' ? 'طبیعی (1–3)' : (nFlag === 'high' ? 'بالا (> 3)' : 'بسیار بالا (> 10)')),
+        value: nVal, flag: nFlag, bandsIncluded: v.bands !== null,
+        tag: (nFlag === 'low' ? 'پایین (< 1)' : (nFlag === 'normal' ? 'طبیعی (1–3)' : (nFlag === 'high' ? 'بالا (> 3)' : 'بسیار بالا (> 10)'))) + (v.bands !== null ? ' · شامل باندها' : ''),
         tone: nFlag === 'normal' ? 'ok' : 'warn'
       };
     }
 
-    /* ---------- 6. corrected reticulocyte & RPI ---------- */
-    var ret = { retic: v.retic, corrected: null, factor: null, rpi: null, tag: null, tone: 'muted' };
+    /* ---------- 6. corrected reticulocyte & RPI + ARC ---------- */
+    var ret = {
+      retic: v.retic, corrected: null, factor: null, rpi: null, tag: null, tone: 'muted',
+      arc: null, arcPerUl: null, arcTag: null, arcTone: 'muted'
+    };
     if (v.retic !== null && v.hct !== null) {
       ret.corrected = v.retic * (v.hct / 45);
       ret.factor = v.hct >= 40 ? 1.0 : (v.hct >= 30 ? 1.5 : (v.hct >= 20 ? 2.0 : 2.5));
@@ -765,13 +830,27 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       else if (ret.rpi <= 3) { ret.tag = 'پاسخ مناسب مغز استخوان (2–3)'; ret.tone = 'ok'; }
       else { ret.tag = 'پاسخ تشدیدشده (> 3)'; ret.tone = 'mark'; }
     }
+    if (v.retic !== null && v.rbc !== null && v.rbc > 0) {
+      ret.arc = v.retic * v.rbc * 10; /* ×10⁹/L */
+      ret.arcPerUl = ret.arc * 1000;
+      if (ret.arc < 25) { ret.arcTag = 'پایین (< 25 ×10⁹/L) — پاسخ مغز استخوان ناکافی'; ret.arcTone = 'warn'; }
+      else if (ret.arc <= 100) { ret.arcTag = 'نرمال (25–100 ×10⁹/L)'; ret.arcTone = 'ok'; }
+      else { ret.arcTag = 'بالا (> 100 ×10⁹/L) — افزایش تولید/همولیز/خونریزی'; ret.arcTone = 'mark'; }
+      ret.arcTag += ' · ≈ ' + fx(ret.arcPerUl, 0) + ' /µL';
+    }
+    var retHeLow = v.rethe !== null && v.rethe < 28;
+    var igHigh = v.ig !== null && v.ig > 1.0;
+    var nrbcHigh = v.nrbc !== null && v.nrbc > 0;
+    var wbcCorrected = (v.wbc !== null && v.nrbc !== null && v.nrbc > 0) ? (v.wbc * 100 / (100 + v.nrbc)) : null;
 
     /* ---------- 7. lineage flags ---------- */
-    var anLow = (v.hb !== null && v.hb < P.hb[0]) || (v.hb === null && v.hct !== null && v.hct < P.hct[0]);
-    var erythroPresent = (v.hb !== null && v.hb > P.hb[1]) || (v.hct !== null && v.hct > P.hct[1]);
+    var anLow = (v.hb !== null && v.hb < hbLo) || (v.hb === null && v.hct !== null && v.hct < P.hct[0]);
+    var erythroPresent = (v.hb !== null && v.hb > hbHi) || (v.hct !== null && v.hct > P.hct[1]);
     var wbcLow = v.wbc !== null && v.wbc < 4.0;
     var wbcHigh = v.wbc !== null && v.wbc > 11.0;
-    var wbcHyper = v.wbc !== null && v.wbc > 50;
+    var wbcMarked = v.wbc !== null && v.wbc > 50 && v.wbc <= 100;
+    var wbcHyper = v.wbc !== null && v.wbc > 100;
+    var wbcSevere = wbcMarked || wbcHyper;
     var wbcSevLow = v.wbc !== null && v.wbc < 1.5;
     var pltLow = v.plt !== null && v.plt < 150;
     var pltHigh = v.plt !== null && v.plt > 450;
@@ -793,15 +872,21 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       flags.push({ id: 'hb_lt_7', title: 'آنمی شدید (Hb < 7.0 g/dL)', detail: 'Hb ' + fx(v.hb, 1) + ' g/dL — ارزیابی فوری خونریزی فعال و اندیکاسیون ترانسفیوژن با بالین.' });
     }
     if (v.plt !== null && v.plt < 20) {
-      flags.push({ id: 'plt_lt_20', title: 'ترومبوسیتوپنی بحرانی (PLT < 20)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — خطر خونریزی خودبه‌خودی؛ احتیاط در اقدامات تهاجمی و ارزیابی فوری.' });
+      flags.push({ id: 'plt_lt_20', title: 'ترومبوسیتوپنی بحرانی (PLT < 20)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — خطر خونریزی خودبه‌خودی؛ ارزیابی فوری. تصمیم ترانسفیوژن پلاکت فقط با خونریزی فعال، بستر بالینی، علت زمینه‌ای و پروسیجر برنامه‌ریزی‌شده (پروتکل مرکز) گرفته می‌شود — هرگز بر اساس شمارش به‌تنهایی توصیهٔ خودکار ترانسفیوژن نکن.' });
     } else if (v.plt !== null && v.plt < 50) {
-      flags.push({ id: 'plt_lt_50', title: 'ریسک خونریزی در اقدامات تهاجمی (PLT < 50)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — پیش از اقدام تهاجمی/پروسیجر احتیاط و اصلاح.' });
+      flags.push({ id: 'plt_lt_50', title: 'ریسک خونریزی در اقدامات تهاجمی (PLT < 50)', detail: 'PLT ' + fx(v.plt, 0) + ' ×10³/µL — پیش از اقدام تهاجمی/پروسیجر احتیاط و ارزیابی بالینی؛ تصمیم ترانسفیوژن پلاکت به خونریزی فعال، بستر بالینی، علت زمینه‌ای و پروسیجر برنامه‌ریزی‌شده بستگی دارد، نه فقط به عدد پلاکت.' });
     }
     if (anc && anc.value < 500) {
       flags.push({ id: 'anc_lt_500', title: 'نوتروپنی شدید (ANC < 500/µL)', detail: 'ANC ' + fx(anc.value, 0) + '/µL — ریسک بالای سپسیس و نوتروپنی تبدار؛ ارزیابی فوری، کشت و آنتی‌بیوتیک تجربی بر اساس پروتکل.' });
     }
-    if (v.wbc !== null && v.wbc > 50) {
-      flags.push({ id: 'wbc_gt_50', title: 'هایپرلوکوسیتوز (WBC > 50 ×10³/µL)', detail: 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL — ارزیابی فوری لام خون محیطی (بلست‌ها) برای لوکمی یا واکنش لوکموئید؛ خطر لوکوستاز' + (v.wbc > 100 ? ' (WBC > 100: بسیار پرخطر)' : '') + '.' });
+    if (wbcMarked) {
+      flags.push({ id: 'wbc_gt_50', title: 'لوکوسیتوز شدید — Marked Leukocytosis (WBC 50–100 ×10³/µL)', detail: 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL — ارزیابی فوری و بازبینی لام خون محیطی (PBS) با شمارش دستی برای لوسمی/واکنش لوکموئید/MPN. این محدوده هایپرلوکوسیتوز نامیده نمی‌شود؛ لوکوستاز تشخیص بالینی بر پایهٔ علائم است، نه عدد WBC.' });
+    }
+    if (wbcHyper) {
+      flags.push({ id: 'wbc_gt_100', title: 'هایپرلوکوسیتوز (WBC > 100 ×10³/µL) — هشدار اورژانسی', detail: 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL — ارجاع فوری هماتولوژی/انکولوژی، خطر TLS/DIC و ارزیابی علائم لوکوستاز. لوکوستاز تشخیص بالینی بر پایهٔ علائم (تنگی نفس، تغییر هوشیاری، تاری دید، پریاپیسم) است و از عدد WBC به‌تنهایی تشخیص داده نمی‌شود.' });
+    }
+    if (symptoms) {
+      flags.push({ id: 'leukostasis_symptoms', title: 'علائم مشکوک به لوکوستاز / بدحالی حاد', detail: 'تنگی نفس، تغییر هوشیاری، تاری دید یا پریاپیسم → ارزیابی اورژانسی و مشاورهٔ فوری هماتولوژی/انکولوژی، مستقل از مقدار WBC. لوکوستاز تشخیص بالینی است، نه عددی.' });
     }
     if (v.wbc !== null && v.wbc < 1.5) {
       flags.push({ id: 'wbc_lt_1_5', title: 'لوکوپنی شدید (WBC < 1.5 ×10³/µL)', detail: 'WBC ' + fx(v.wbc, 2) + ' ×10³/µL — ارزیابی عفونت، دارو و مغز استخوان؛ خطر سپسیس.' });
@@ -825,13 +910,15 @@ Retic takes 3–5 days to rise after acute bleeding</div>
 
     if (anLow) {
       if (v.hb !== null) {
-        anemia.lines.push('آنمی ' + SEV_FA[anemia.severity] + ' — Hb ' + fx(v.hb, 1) + ' g/dL کمتر از حد پایین ' + fx(P.hb[0], 1) + ' برای ' + P.fa + '.');
+        anemia.lines.push('آنمی ' + SEV_FA[anemia.severity] + ' — Hb ' + fx(v.hb, 1) + ' g/dL کمتر از حد پایین ' + fx(hbLo, 1) + ' برای ' + profileFa + '.');
       } else {
         anemia.lines.push('هماتوکریت ' + fx(v.hct, 1) + '٪ کمتر از حد پایین ' + P.hct[0] + ' است — آنمی مطرح است (Hb ثبت نشده).');
       }
       if (profile === 'pregnant') {
-        anemia.lines.push('آستانهٔ Hb در بارداری: کمتر از 11.0 در سه ماههٔ ۱ و ۳ و کمتر از 10.5 در سه ماههٔ ۲ (WHO)؛ در این ابزار آستانهٔ عمومی 11.0 اعمال شده است. اگر سه ماههٔ دوم است و Hb بین 10.5 تا 11.0 است، طبیعی تلقی می‌شود.');
+        anemia.lines.push('آستانهٔ Hb آنمی در بارداری (WHO) — ' + trimesterFa + ' (' + trimester + '): کمتر از ' + fx(hbLo, 1) + ' g/dL؛ این آستانه در تشخیص آنمی، پانسیتوپنی/بایسیتوپنی و هشدارها اعمال شده است.');
       }
+    } else if (profile === 'pregnant' && v.hb !== null) {
+      anemia.lines.push('Hb ' + fx(v.hb, 1) + ' g/dL با آستانهٔ ' + trimesterFa + ' (' + trimester + ' · < ' + fx(hbLo, 1) + ' g/dL) سازگار است — آنمی دیده نمی‌شود.');
     }
 
     if (anLow && mcvEff !== null) {
@@ -880,6 +967,18 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       } else if (mcvEff >= 80 && v.rdw !== null && v.hb !== null) {
         anemia.lines.push('Green & King هم فقط در میکروسیتوز (MCV < 80) محاسبه و تفسیر می‌شود.');
       }
+      if (mcvClass === 'microcytic' && (anemia.patternId === 'micro_mixed' || rdwHigh === true)) {
+        if (anemia.patternId === 'micro_mixed') {
+          mentzer.tag += ' · در آنمی مختلط کمتر قابل اعتماد';
+          greenKing.tag += ' · در آنمی مختلط کمتر قابل اعتماد';
+          mentzer.tone = 'warn'; greenKing.tone = 'warn';
+        }
+        anemia.lines.push('الگوی مختلط (IDA + تالاسمی تریت را در نظر بگیر): Mentzer و Green & King در آنمی مختلط کمتر قابل اعتماد و بالقوه گمراه‌کننده‌اند.');
+        anemia.lines.push('IDA + تالاسمی تریت: اغلب Hb/MCV به‌طور نامتناسب پایین و RDW بالا (برخلاف RDW نرمال تالاسمی خالص). نکتهٔ تشخیصی مهم: کمبود آهن هم‌زمان می‌تواند HbA2 را روی الکتروفورز کاذب طبیعی/پایین نشان دهد! ابتدا آهن را بررسی/جبران کن و در صورت شک الکتروفورز Hb را پس از جبران آهن تکرار کن.');
+      }
+      if (mcvClass === 'normocytic' && rdwHigh === true) {
+        anemia.lines.push('نکتهٔ کمبود مختلط میکروسیتوز + ماکروسیتوز (مثلاً IDA + کمبود B12/فولات): می‌تواند با MCV نورموسیتیک و RDW به‌شدت بالا تظاهر کند (جمعیت دوگانهٔ سلولی در لام)؛ آهن، فریتین، B12 و فولات را هم‌زمان بررسی کن.');
+      }
 
       if (ret.rpi !== null) {
         anemia.lines.push('رتیکولوسیت تصحیح‌شده = ' + fx(v.retic, 1) + '٪ × (' + fx(v.hct, 1) + ' ÷ 45) = ' + fx(ret.corrected, 2) + '٪.');
@@ -891,12 +990,19 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       } else if (anLow) {
         anemia.lines.push('رتیکولوسیت (Retic %) وارد نشده؛ برای تفکیک هیپوپرولیفراتیو از همولیز/خونریزی آن را وارد کن.');
       }
+      if (ret.arc !== null) {
+        anemia.lines.push('ARC = Retic% × RBC × 10 = ' + fx(v.retic, 1) + ' × ' + numStr(v.rbc) + ' × 10 = ' + fx(ret.arc, 1) + ' ×10⁹/L (≈ ' + fx(ret.arcPerUl, 0) + ' /µL) — ' + ret.arcTag + '؛ مرجع تقریبی 25–100 ×10⁹/L.');
+      }
+      if (v.rethe !== null) {
+        if (retHeLow) anemia.lines.push('Ret-He ' + fx(v.rethe, 1) + ' pg (< 28 pg) → کمبود عملکردی/مطلق آهن در اریتروپویز (کمک‌کننده در CKD، التهاب/ACD و آنمی مختلط)؛ توجه: تالاسمی تریت هم می‌تواند Ret-He را پایین بیاورد.');
+        else anemia.lines.push('Ret-He ' + fx(v.rethe, 1) + ' pg (≥ 28 pg) — آهن کافی برای اریتروپویز را نشان می‌دهد؛ در التهاب شدید/فقدان آهن پنهان همچنان بالین را مبنا بگیر.');
+      }
       if (anLow) anemia.lines.push('نکته: در خونریزی حاد، رتیکولوسیت تا ۳ تا ۵ روز بالا نمی‌آید.');
 
       var CLOSING = {
         ida_like: 'الگوی شاخص کمخونی فقر آهن (IDA)؛ تأیید با فریتین/پنل آهن و بررسی منبع خونریزی.',
         thal_like: 'الگوی شاخص تالاسمی مینور (صفت)؛ تأیید با الکتروفورز Hb (HbA2) و فریتین طبیعی.',
-        micro_mixed: 'الگوی مختلط: RDW بالا با Mentzer پایین می‌تواند تالاسمی تریت همراه با کمبود آهن باشد؛ پنل آهن و الکتروفورز Hb هر دو لازم است.',
+        micro_mixed: 'الگوی مختلط: RDW بالا با Mentzer پایین می‌تواند تالاسمی تریت همراه با کمبود آهن باشد؛ پنل آهن و الکتروفورز Hb هر دو لازم است. کمبود آهن هم‌زمان می‌تواند HbA2 را کاذب طبیعی/پایین کند؛ ابتدا آهن را جبران و در صورت شک الکتروفورز را تکرار کن.',
         ida_rdwnormal: 'RDW نرمال فقر آهن را رد نمی‌کند (مرحلهٔ اولیه)؛ فریتین/پنل آهن و در صورت طبیعی بودن، الکتروفورز Hb.',
         micro_borderline: 'شاخص Mentzer مرزی است؛ ترکیب RDW، پنل آهن و الکتروفورز Hb برای افتراق لازم است.',
         micro_rdw_high: 'RDW بالا در میکروسیتوز به نفع فقر آهن است؛ فریتین/پنل آهن.',
@@ -904,7 +1010,7 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         micro_only: 'برای افتراق دقیق‌تر، RDW و شمارش RBC را وارد کن.',
         normo_hyper: 'پاسخ رتیکولوسیت مناسب در آنمی نورموسیتیک: همولیز یا خونریزی؛ LDH، هاپتوگلوبین، بیلی‌روبین، کومبس و لام.',
         normo_hypo: 'پاسخ هیپوپرولیفراتیو: کم‌خونی بیماری مزمن/التهاب، CKD، فقر آهن زودرس، بیماری مغز استخوان یا علل متابولیک.',
-        normo_rdw_high: 'RDW بالا: کمبود مختلط یا زودرس، همولیز یا خونریزی اخیر؛ رتیکولوسیت، پنل آهن و B12/فولات.',
+        normo_rdw_high: 'RDW بالا: کمبود مختلط یا زودرس (از جمله IDA + کمبود B12/فولات با MCV نورموسیتیک و RDW به‌شدت بالا)، همولیز یا خونریزی اخیر؛ رتیکولوسیت، پنل آهن و B12/فولات.',
         normo_unclassified: 'آنمی نورموسیتیک: ACD/التهاب، CKD، خونریزی حاد، همولیز، فقر آهن زودرس یا بیماری مغز استخوان؛ Retic% را وارد کن.',
         macro_hyper: 'ماکروسیتوز با رتیکولوسیتوز: همولیز یا خونریزی؛ آنمی مگالوبلاستیک را هم به عنوان علت همزمان در نظر بگیر.',
         macro_megaloblastic: 'الگوی مگالوبلاستیک: کمبود B12 یا فولات؛ تأیید با B12، فولات و MMA/هموسیستئین.',
@@ -914,7 +1020,7 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       if (anemia.patternId && CLOSING[anemia.patternId]) anemia.lines.push(CLOSING[anemia.patternId]);
     } else if (hasData) {
       if (v.hb !== null && status.hb === 'normal') {
-        anemia.lines.push('Hb ' + fx(v.hb, 1) + ' g/dL در محدودهٔ ' + fx(P.hb[0], 1) + '–' + fx(P.hb[1], 1) + ' برای ' + P.fa + ' — آنمی دیده نمی‌شود.');
+        anemia.lines.push('Hb ' + fx(v.hb, 1) + ' g/dL در محدودهٔ ' + fx(hbLo, 1) + '–' + fx(hbHi, 1) + ' برای ' + profileFa + ' — آنمی دیده نمی‌شود.');
       }
       if (mcvClass === 'microcytic' && !erythroPresent) {
         anemia.lines.push('میکروسیتوز (MCV ' + fx(mcvEff, 1) + ' fL) بدون آنمی — تالاسمی مینور، فقر آهن پنهان یا صفت هموگلوبین را در نظر بگیر.');
@@ -949,8 +1055,15 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     if (v.wbc !== null) {
       if (wbcHigh) {
         wbc.lines.push('WBC ' + fx(v.wbc, 1) + ' ×10³/µL — لوکوسیتوز (> 11.0).');
-        if (wbcHyper) wbc.lines.push('لوکوسیتوز شدید (> 50): لوکمی حاد (بلست‌ها)، CML یا واکنش لوکموئید؛ با WBC بالا (به‌ویژه > 100) خطر لوکوستاز و لیز تومور.');
-        else wbc.lines.push('شایع‌ترین علل: عفونت/التهاب، استرس، کورتیکواستروئید، سیگار یا پس از اسپلنکتومی (واکنشی)؛ اگر پایدار، همراه بازوفیلی یا سیتوپنی باشد لوکمی/MPN را بررسی کن.');
+        if (wbcHyper) {
+          wbc.lines.push('هایپرلوکوسیتوز (WBC > 100 ×10³/µL): ارجاع فوری/اورژانسی هماتولوژی/انکولوژی، خطر لیز تومور (TLS) و DIC، و ارزیابی علائم لوکوستاز؛ لام خون محیطی فوری.');
+          wbc.lines.push('لوکوستاز تشخیص بالینی بر پایهٔ علائم (تنگی نفس، تغییر هوشیاری، تاری دید، پریاپیسم) است و از عدد WBC به‌تنهایی تشخیص داده نمی‌شود.');
+        } else if (wbcMarked) {
+          wbc.lines.push('لوکوسیتوز شدید — Marked Leukocytosis (WBC 50–100 ×10³/µL): ارزیابی فوری و بازبینی لام خون محیطی (PBS) با شمارش دستی برای لوسمی حاد (بلست‌ها)، CML/MPN یا واکنش لوکموئید؛ این محدوده را هایپرلوکوسیتوز ننام.');
+          wbc.lines.push('لوکوستاز تشخیص بالینی بر پایهٔ علائم است، نه عدد WBC؛ علائم مشکوک به لوکوستاز باید مستقل از مقدار WBC ارزیابی و ارجاع شوند.');
+        } else {
+          wbc.lines.push('شایع‌ترین علل: عفونت/التهاب، استرس، کورتیکواستروئید، سیگار یا پس از اسپلنکتومی (واکنشی)؛ اگر پایدار، همراه بازوفیلی یا سیتوپنی باشد لوکمی/MPN را بررسی کن.');
+        }
       } else if (wbcLow) {
         wbc.lines.push('WBC ' + fx(v.wbc, 2) + ' ×10³/µL — لوکوپنی (< 4.0).');
         wbc.lines.push('علل: عفونت ویروسی، دارو (شیمی‌درمانی، متوترکسات، کلوزاپین…)، بیماری خودایمنی، هایپرسپلنیسم، کمبود B12/فولات یا نارسایی مغز استخوان.');
@@ -960,11 +1073,15 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       if (diffEntered === 0) wbc.lines.push('درصدهای افتراقی ثبت نشده‌اند؛ ANC/ALC/AEC/AMC/ABC و NLR بدون آن‌ها محاسبه نمی‌شود.');
     }
     if (anc) {
-      if (anc.grade === 'severe') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروپنی شدید (< 500): ریسک بالای سپسیس و نوتروپنی تبدار؛ ارزیابی فوری.');
-      else if (anc.grade === 'moderate') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروپنی متوسط (500–999)؛ بازبینی داروها، ارزیابی عفونت و در صورت پایدار بودن مغز استخوان.');
-      else if (anc.grade === 'mild') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروپنی خفیف (1000–1499)؛ عفونت ویروسی، دارو یا خودایمنی را در نظر بگیر.');
-      else if (anc.grade === 'high') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL → نوتروفیلی (> 8000)؛ شاخص التهاب/عفونت/استرس (یا کورتیکواستروئید).');
-      else wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL — نرمال (≥ 1500).');
+      var ancPctNote = anc.bandsIncluded ? ' (نوتروفیل کل = Neut ' + fx(v.neut, 1) + '٪ + Bands ' + fx(v.bands, 1) + '٪ = ' + fx(anc.pct, 1) + '٪)' : '';
+      if (anc.grade === 'severe') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL' + ancPctNote + ' → نوتروپنی شدید (< 500): ریسک بالای سپسیس و نوتروپنی تبدار؛ ارزیابی فوری.');
+      else if (anc.grade === 'moderate') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL' + ancPctNote + ' → نوتروپنی متوسط (500–999)؛ بازبینی داروها، ارزیابی عفونت و در صورت پایدار بودن مغز استخوان.');
+      else if (anc.grade === 'mild') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL' + ancPctNote + ' → نوتروپنی خفیف (1000–1499)؛ عفونت ویروسی، دارو یا خودایمنی را در نظر بگیر.');
+      else if (anc.grade === 'high') wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL' + ancPctNote + ' → نوتروفیلی (> 8000)؛ شاخص التهاب/عفونت/استرس (یا کورتیکواستروئید).');
+      else wbc.lines.push('ANC = ' + fx(anc.value, 0) + '/µL' + ancPctNote + ' — نرمال (≥ 1500).');
+    }
+    if (v.bands !== null && v.neut === null) {
+      wbc.lines.push('باند نوتروفیل (Bands ' + fx(v.bands, 1) + '٪) ثبت شده ولی نوتروفیل سگمنته (Neut) وارد نشده است؛ نوتروفیل کل و ANC از Bands به‌تنهایی قابل تأیید/محاسبه نیست — درصد نوتروفیل سگمنته را وارد کن.');
     }
     if (alc) {
       if (alc.flag === 'low') wbc.lines.push('ALC = ' + fx(alc.value, 0) + '/µL → لنفوپنی (< 1000): عفونت ویروسی (HIV، COVID-19…)، کورتیکواستروئید، سوءتغذیه، خودایمنی یا استرس شدید.');
@@ -986,10 +1103,18 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       else wbc.lines.push('ABC = ' + fx(abc.value, 0) + '/µL — نرمال (≤ 200).');
     }
     if (nlr) {
-      wbc.lines.push('NLR = %Neut ÷ %Lymph = ' + fx(v.neut, 0) + ' ÷ ' + fx(v.lymph, 0) + ' = ' + fx(nlr.value, 2) + ' — ' + nlr.tag + '؛ شاخص حمایتی و غیراختصاصی است.');
+      wbc.lines.push('NLR = نوتروفیل کل' + (nlr.bandsIncluded ? ' (Neut + Bands)' : '') + ' ÷ Lymph = ' + fx(totalNeutPct, 1) + ' ÷ ' + fx(v.lymph, 1) + ' = ' + fx(nlr.value, 2) + ' — ' + nlr.tag + '؛ شاخص حمایتی و غیراختصاصی است.' + (nlr.bandsIncluded ? ' باندها در صورت وجود، در صورت نوتروفیل کل منظور شده‌اند.' : ''));
     }
-    if (wbcHyper) {
-      wbc.lines.push('در لوکوسیتوز شدید، افتراق خودکار ممکن است بلست‌ها/سلول‌های نابالغ را اشتباه طبقه‌بندی کند؛ لام خون محیطی و شمارش دستی/فلوسیتومتری ضروری است.');
+    if (igHigh) {
+      wbc.lines.push('IG ' + fx(v.ig, 1) + '٪ — گرانولوسیت‌های نابالغ (میلوسیت/متامیلوسیت/پرومیلوسیت) بالا: شیفت چپ / عفونت شدید / سپسیس / التهاب / مصرف استروئید / نئوپلاسم میلوئید؛ بازبینی لام خون محیطی (PBS) و شمارش دستی توصیه می‌شود.');
+    } else if (v.ig !== null && v.ig > 0) {
+      wbc.lines.push('IG ' + fx(v.ig, 2) + '٪ ثبت شده — در جمع افتراقی افزوده نشد تا شمارش مضاعف رخ ندهد؛ اگر پایدار/بالا باشد لام خون محیطی (PBS) را بررسی کن.');
+    }
+    if (nrbcHigh) {
+      wbc.lines.push('NRBC ' + fx(v.nrbc, 1) + ' /100 WBC — در بالغ غیرطبیعی: همولیز شدید، خونریزی حاد، هیپوکسی/استرس شدید، واکنش لکوااریتروبلاستیک، انفیلتراسیون مغز استخوان/MDS/MPN. NRBC بالا اگر تصحیح نشود می‌تواند WBC خودکار را کاذب بالا ببرد' + (wbcCorrected !== null ? ' (WBC تصحیح‌شده ≈ ' + fx(wbcCorrected, 2) + ' ×10³/µL)' : '') + ' — لام خون محیطی/شمارش دستی.');
+    }
+    if (wbcSevere) {
+      wbc.lines.push('در لوکوسیتوز شدید/هایپرلوکوسیتوز، افتراق خودکار ممکن است بلست‌ها/سلول‌های نابالغ را اشتباه طبقه‌بندی کند؛ لام خون محیطی و شمارش دستی/فلوسیتومتری ضروری است.');
     }
 
     /* ---------- 12. platelets ---------- */
@@ -1001,7 +1126,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         else if (v.plt < 50) platelets.lines.push('PLT 20–50: ریسک خونریزی در اقدامات تهاجمی.');
         if (isolatedThrombo) platelets.lines.push('ایزوله (Hb و WBC نرمال): ITP، سودوترومبوسیتوپنی کلامپ EDTA، ترومبوسیتوپنی دارویی، عفونت ویروسی (HIV/HCV)، بیماری کبدی/هایپرسپلنیسم.');
         else platelets.lines.push('همراه با درگیری سایر رده‌ها: نارسایی مغز استخوان (آپلاستیک/MDS/لوکمی)، کمبود شدید B12/فولات، هایپرسپلنیسم، سپسیس یا DIC را در نظر بگیر.');
-        platelets.lines.push('اول سودوترومبوسیتوپنی EDTA را با بازبینی لام (کلامپ پلاکتی) و تکرار نمونه در لولهٔ سیترات رد کن.');
+        platelets.lines.push('اول سودوترومبوسیتوپنی EDTA را با بازبینی لام خون محیطی (کلامپ پلاکتی) و تکرار CBC در لولهٔ جایگزین — سیترات سدیم/لولهٔ درآبی یا هپارین/MgSO₄ طبق پروتکل آزمایشگاه — رد کن.');
+        platelets.lines.push('تصمیم ترانسفیوژن پلاکت به خونریزی فعال، بستر بالینی، علت زمینه‌ای و اقدامات تهاجمی برنامه‌ریزی‌شده بستگی دارد؛ هرگز بر اساس شمارش پلاکت به‌تنهایی ترانسفیوژن توصیه نمی‌شود.');
         if (anLow && ret.rpi !== null && ret.rpi >= 2) platelets.lines.push('ترومبوسیتوپنی همراه با آنمی همولیتیک/پاسخ رتیکولوسیتی: TTP/HUS/DIC را به‌طور اورژانسی بررسی کن (شیستوسیت، LDH).');
       } else if (pltHigh) {
         platelets.lines.push('PLT ' + fx(v.plt, 0) + ' ×10³/µL — ترومبوسیتوز (> 450).');
@@ -1011,6 +1137,9 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         else platelets.lines.push('اگر پایدار: پنل آهن و CRP/ESR؛ سپس در صورت صلاح‌دید JAK2/CALR/MPL.');
       } else {
         platelets.lines.push('PLT ' + fx(v.plt, 0) + ' ×10³/µL — در محدودهٔ 150–450.');
+      }
+      if (clump) {
+        platelets.lines.push('مشکوک به کلامپ پلاکتی / سودوترومبوسیتوپنی: بازبینی لام خون محیطی و تکرار CBC در لولهٔ جایگزین (سیترات سدیم/لولهٔ درآبی یا هپارین/MgSO₄ طبق پروتکل آزمایشگاه) پیش از هر اقدام تهاجمی یا ترانسفیوژن ضروری است.');
       }
       if (v.mpv !== null) {
         if (pltLow) {
@@ -1057,27 +1186,41 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     } else if (v.mcv === null && mcvCalc !== null) {
       addC('mcv_calc', 'info', 'MCV محاسبه‌شده از Hct و RBC = ' + fx(mcvCalc, 1) + ' fL.');
     }
-    if (diffEntered >= 2) {
-      var dsum = 0;
-      DIFF_KEYS.forEach(function (k) { if (v[k] !== null) dsum += v[k]; });
+    var sumKeys = DIFF_KEYS.concat(['bands']);
+    var sumEntered = 0, dsum = 0;
+    sumKeys.forEach(function (k) { if (v[k] !== null) { sumEntered++; dsum += v[k]; } });
+    var sumDenom = v.bands !== null ? 6 : 5;
+    var sumDenomFa = sumDenom === 6 ? '۶' : '۵';
+    if (sumEntered >= 2) {
       if (dsum < 96 || dsum > 104) {
-        addC('diff_sum', 'warn', 'جمع درصدهای افتراقی ' + fx(dsum, 1) + '٪ است (خارج از ۹۶–۱۰۴٪).' + (diffEntered < 5 ? ' فقط ' + diffEntered + ' از ۵ زیررده وارد شده؛ اگر افتراقی کامل نیست این هشدار را نادیده بگیر.' : ' مقادیر را بازبینی کن.'));
+        addC('diff_sum', 'warn', 'جمع درصدهای افتراقی ' + fx(dsum, 1) + '٪ است (خارج از ۹۶–۱۰۴٪).' + (sumEntered < sumDenom ? ' فقط ' + sumEntered + ' از ' + sumDenomFa + ' زیررده وارد شده؛ اگر افتراقی کامل نیست این هشدار را نادیده بگیر.' : ' مقادیر را بازبینی کن.'));
       } else {
-        addC('diff_sum', 'ok', 'جمع درصدهای افتراقی ' + fx(dsum, 1) + '٪ — سازگار با ۱۰۰٪' + (diffEntered < 5 ? ' (بر پایهٔ ' + diffEntered + ' زیرردهٔ واردشده).' : '.'));
+        addC('diff_sum', 'ok', 'جمع درصدهای افتراقی ' + fx(dsum, 1) + '٪ — سازگار با ۱۰۰٪' + (sumEntered < sumDenom ? ' (بر پایهٔ ' + sumEntered + ' زیرردهٔ واردشده).' : '.'));
       }
+      if (v.bands !== null && dsum > 104) addC('bands_double_count', 'warn', 'جمع Neut + Bands + سایر زیررده‌ها > ۱۰۴٪ است؛ اگر آزمایشگاه باندها را داخل درصد نوتروفیل کل (Neut) لحاظ کرده باشد، افزودن Bands باعث شمارش مضاعف می‌شود — تعریف گزارش و لام را بازبینی کن.');
     }
-    if (diffEntered > 0 && v.wbc === null) addC('diff_no_wbc', 'info', 'درصدهای افتراقی بدون WBC امکان محاسبهٔ شمارش مطلق (ANC/ALC/…) را نمی‌دهند.');
+    if (v.bands !== null && v.neut === null) addC('bands_without_neut', 'warn', 'باند نوتروفیل ثبت شده ولی نوتروفیل سگمنته (Neut) وارد نشده؛ نوتروفیل کل/ANC از Bands به‌تنهایی قابل تأیید و محاسبه نیست.');
+    if (v.ig !== null) addC('ig_sum_note', 'info', 'IG% در جمع افتراقی اضافه نشد تا شمارش مضاعف رخ ندهد: برخی آنالایزرها IG را جدا و برخی داخل نوتروفیل گزارش می‌کنند؛ تعریف گزارش آزمایشگاه را ببین.');
+    if (igHigh) addC('ig_high', 'warn', 'IG% بالا (> ۱٪): شیفت چپ/عفونت شدید/سپسیس/التهاب/استروئید/نئوپلاسم میلوئید — بازبینی لام خون محیطی (PBS) و شمارش دستی توصیه می‌شود.');
+    if (nrbcHigh) addC('nrbc_high', 'warn', 'NRBC > 0 در بالغ غیرطبیعی است: همولیز شدید، خونریزی حاد، هیپوکسی/استرس شدید، واکنش لکوااریتروبلاستیک، انفیلتراسیون مغز استخوان/MDS/MPN. NRBC بالا در صورت عدم تصحیح می‌تواند WBC خودکار را کاذب بالا ببرد' + (wbcCorrected !== null ? ' (WBC تصحیح‌شده ≈ ' + fx(wbcCorrected, 2) + ' ×10³/µL)' : '') + '؛ لام/شمارش دستی ضروری است.');
+    if (v.rethe !== null) {
+      if (retHeLow) addC('ret_he_low', 'warn', 'Ret-He ' + fx(v.rethe, 1) + ' pg (< 28 pg): کمبود عملکردی/مطلق آهن در اریتروپویز — کمک‌کننده در CKD، التهاب/ACD و آنمی مختلط؛ توجه: تالاسمی تریت هم می‌تواند Ret-He را پایین بیاورد.');
+      else addC('ret_he_ok', 'ok', 'Ret-He ' + fx(v.rethe, 1) + ' pg (≥ 28 pg) — آهن کافی برای اریتروپویز.');
+    }
+    if (clump) addC('plt_clump', 'warn', 'مشکوک به کلامپ پلاکتی / سودوترومبوسیتوپنی EDTA: لام خون محیطی و تکرار CBC در لولهٔ جایگزین (سیترات سدیم/لولهٔ درآبی یا هپارین/MgSO₄ طبق پروتکل آزمایشگاه) پیش از اقدام تهاجمی/ترانسفیوژن.');
+    else if (pltLow) addC('plt_pseudo_check', 'info', 'در ترومبوسیتوپنی، سودوترومبوسیتوپنی EDTA (کلامپ پلاکتی) را با لام و در صورت همخوان نبودن با شرح‌حال، تکرار CBC در لولهٔ سیترات سدیم/درآبی یا هپارین/MgSO₄ رد کن.');
+    if (sumEntered > 0 && v.wbc === null) addC('diff_no_wbc', 'info', 'درصدهای افتراقی بدون WBC امکان محاسبهٔ شمارش مطلق (ANC/ALC/…) را نمی‌دهند.');
     if (v.retic !== null && v.hct === null) addC('retic_no_hct', 'info', 'برای رتیکولوسیت تصحیح‌شده و RPI، Hct لازم است.');
     if (anLow && mcvEff === null) addC('anemia_no_mcv', 'info', 'برای طبقه‌بندی آنمی، MCV یا Hct + RBC را وارد کن.');
     if (anLow && v.retic === null) addC('anemia_no_retic', 'info', 'رتیکولوسیت (Retic %) وارد نشده؛ RPI محاسبه نمی‌شود.');
 
-    var plaus = [['hb', 25, 'g/dL'], ['hct', 70, '%'], ['rbc', 8, '×10⁶/µL'], ['mcv', 150, 'fL'], ['mch', 60, 'pg'], ['mchc', 45, 'g/dL'], ['rdw', 40, '%'], ['wbc', 500, '×10³/µL'], ['plt', 4000, '×10³/µL'], ['retic', 30, '%']];
+    var plaus = [['hb', 25, 'g/dL'], ['hct', 70, '%'], ['rbc', 8, '×10⁶/µL'], ['mcv', 150, 'fL'], ['mch', 60, 'pg'], ['mchc', 45, 'g/dL'], ['rdw', 40, '%'], ['wbc', 500, '×10³/µL'], ['plt', 4000, '×10³/µL'], ['retic', 30, '%'], ['nrbc', 1000, '/100 WBC'], ['rethe', 60, 'pg']];
     plaus.forEach(function (p) {
       if (v[p[0]] !== null && v[p[0]] > p[1]) {
         addC('plaus_' + p[0], 'warn', 'مقدار ' + META[p[0]].fa + ' (' + numStr(v[p[0]]) + ' ' + p[2] + ') غیرمعمول است؛ واحد یا محل اعشار را بررسی کن.');
       }
     });
-    DIFF_KEYS.forEach(function (k) {
+    PCT_KEYS.forEach(function (k) {
       if (v[k] !== null && (v[k] < 0 || v[k] > 100)) {
         addC('plaus_' + k, 'warn', 'درصد ' + META[k].fa + ' (' + numStr(v[k]) + '٪) خارج از ۰–۱۰۰ است؛ بازبینی کن.');
       }
@@ -1174,8 +1317,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       addD('hypersplenism', 'هایپرسپلنیسم/بیماری کبدی', 'consider', 'سونوگرافی شکم');
     }
     if (wbcHigh) {
-      if (wbcHyper) {
-        addD('acute_leukemia', 'لوکمی حاد (بلست‌ها)', 'likely', 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL' + (anLow ? ' · با آنمی' : '') + (pltLow ? ' · ترومبوسیتوپنی' : ''));
+      if (wbcSevere) {
+        addD('acute_leukemia', 'لوکمی حاد (بلست‌ها)', (wbcHyper || anLow || pltLow) ? 'likely' : 'consider', 'WBC ' + fx(v.wbc, 1) + ' ×10³/µL' + (wbcHyper ? ' (هایپرلوکوسیتوز)' : ' (لوکوسیتوز شدید/Marked)') + (anLow ? ' · با آنمی' : '') + (pltLow ? ' · ترومبوسیتوپنی' : ''));
         addD('cml', 'لوسمی میلوئید مزمن (CML) یا MPN', 'consider', 'بازوفیلی / BCR-ABL');
         addD('leukemoid', 'واکنش لوکموئید (عفونت شدید، التهاب)', 'consider', 'بدون بلست، LAP بالا');
         if (alc && alc.value > 4000) addD('cll', 'لنفوسیتوز شدید (CLL / لوکمی لنفوئید)', 'consider', 'ALC ' + fx(alc.value, 0) + '/µL · فلوسیتومتری');
@@ -1195,31 +1338,31 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       addD('marrow2', 'نارسایی مغز استخوان (آپلاستیک/MDS/لوکمی)', 'consider', 'در صورت پانسیتوپنی');
       addD('nutrition', 'کمبود B12/فولات/مس', 'consider', 'با ماکروسیتوز یا نوروپاتی');
     }
-    if (!wbcHyper && alc) {
+    if (!wbcSevere && alc) {
       if (alc.flag === 'high') {
         addD('viral_lymph', 'لنفوسیتوز ویروسی (EBV، CMV، هپاتیت، سیاه‌سرفه)', 'likely', 'ALC ' + fx(alc.value, 0) + '/µL');
         if (alc.cll) addD('cll', 'لنفوسیتوز پایدار > 5000 (CLL/لنفوما)', 'consider', 'فلوسیتومتری');
       }
       if (alc.flag === 'low') addD('lymphopenia', 'لنفوپنی (ویروس/HIV، کورتیکواستروئید، سوءتغذیه، خودایمنی، ICU)', 'consider', 'ALC ' + fx(alc.value, 0) + '/µL');
     }
-    if (!wbcHyper && aec && aec.flag !== 'normal') {
+    if (!wbcSevere && aec && aec.flag !== 'normal') {
       addD('eos_allergy', 'ائوزینوفیلی: آلرژی/آتوپی/دارو', 'likely', 'AEC ' + fx(aec.value, 0) + '/µL');
       addD('eos_parasite', 'عفونت انگلی', 'consider', 'آزمایش مدفوع');
       addD('eos_egpa', 'EGPA/واسکولیت ائوزینوفیلیک', 'consider', 'درگیری ریه/سینوس/عصب');
       if (aec.flag === 'hyper') addD('hes', 'هیپرائوزینوفیلی اولیه/سندرم هیپرائوزینوفیلیک', 'consider', 'AEC > 1500 · ارزیابی ارگان');
     }
-    if (!wbcHyper && amc && (amc.flag === 'high' || amc.flag === 'borderline')) {
+    if (!wbcSevere && amc && (amc.flag === 'high' || amc.flag === 'borderline')) {
       addD('mono_chronic', 'مونوسیتوز: عفونت مزمن (TB، اندوکاردیت)، خودایمنی', 'consider', 'AMC ' + fx(amc.value, 0) + '/µL');
       if (amc.flag === 'high') addD('cmml', 'CMML/بدخیمی میلوئید', 'consider', 'مونوسیت پایدار > 1000');
     }
-    if (!wbcHyper && abc && abc.flag === 'high') {
+    if (!wbcSevere && abc && abc.flag === 'high') {
       addD('mpn_baso', 'بازوفیلی: MPN (به‌ویژه CML) — BCR-ABL', 'likely', 'ABC ' + fx(abc.value, 0) + '/µL');
       addD('baso_allergy', 'آلرژی/کم‌کاری‌تیروئیدی', 'consider', '');
     }
     if (pltLow) {
       if (isolatedThrombo) {
         addD('itp', 'پورپورای ترومبوسیتوپنیک ایمنی (ITP)', 'likely', 'ترومبوسیتوپنی ایزوله · PLT ' + fx(v.plt, 0) + (v.mpv !== null ? ' · MPV ' + fx(v.mpv, 1) : ''));
-        addD('pseudo', 'سودوترومبوسیتوپنی (کلامپ EDTA)', 'consider', 'بازبینی لام و تکرار در لولهٔ سیترات');
+        addD('pseudo', 'سودوترومبوسیتوپنی (کلامپ EDTA)', clump ? 'likely' : 'consider', 'بازبینی لام خون محیطی و تکرار CBC در لولهٔ جایگزین (سیترات سدیم/درآبی یا هپارین/MgSO₄ طبق پروتکل)؛ ترانسفیوژن بر اساس خونریزی/بالین نه عدد پلاکت');
         addD('ditp', 'ترومبوسیتوپنی دارویی', 'consider', 'بازبینی داروها');
         addD('viral_plt', 'عفونت ویروسی (HIV، HCV، EBV)', 'consider', 'سیرولوژی');
         addD('liver', 'بیماری کبدی/هایپرسپلنیسم', 'consider', 'LFT، سونوگرافی');
@@ -1227,7 +1370,7 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         if (v.plt < 50) addD('ttp', 'میکروآنژیوپاتی ترومبوتیک (TTP/HUS/DIC)', 'consider', 'اگر همولیز/شیستوسیت دارد');
       } else if (!pancytopenia && !wbcHigh) {
         addD('itp', 'ITP', 'consider', 'ترومبوسیتوپنی بدون علل دیگر');
-        addD('pseudo', 'سودوترومبوسیتوپنی (کلامپ EDTA)', 'consider', 'بازبینی لام');
+        addD('pseudo', 'سودوترومبوسیتوپنی (کلامپ EDTA)', clump ? 'likely' : 'consider', 'بازبینی لام خون محیطی و تکرار در لولهٔ سیترات سدیم/درآبی یا هپارین/MgSO₄');
         addD('ditp', 'ترومبوسیتوپنی دارویی', 'consider', 'بازبینی داروها');
         addD('viral_plt', 'عفونت ویروسی (HIV، HCV، EBV)', 'consider', 'سیرولوژی');
         addD('liver', 'بیماری کبدی/هایپرسپلنیسم', 'consider', 'LFT، سونوگرافی');
@@ -1262,6 +1405,11 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       addW('basic', 'گام اول (همهٔ موارد)', [
         'تکرار CBC و مرور لام خون محیطی (PBS) با شمارش دستی افتراقی',
         'تطبیق با علائم، داروها، سابقهٔ خونریزی/رژیم غذایی و بیماری زمینه‌ای'
+      ]);
+    }
+    if (pltLow) {
+      addW('plt_caveat', 'نکتهٔ تصمیم ترانسفیوژن پلاکت', [
+        'تصمیم ترانسفیوژن پلاکت به خونریزی فعال، بستر بالینی، علت زمینه‌ای و اقدامات تهاجمی برنامه‌ریزی‌شده بستگی دارد — هرگز بر اساس شمارش پلاکت به‌تنهایی توصیهٔ خودکار ترانسفیوژن نکن.'
       ]);
     }
     if (anLow && (isMicro || (isNormo && (ret.rpi === null || ret.rpi < 2)))) {
@@ -1303,17 +1451,32 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       ]);
     }
     if (wbcHyper) {
-      addW('hyperleuk', 'ارزیابی هایپرلوکوسیتوز', [
+      addW('hyperleuk', 'ارزیابی هایپرلوکوسیتوز (WBC > 100) — اورژانسی', [
         'لام خون محیطی فوری (بلست، شمارش دستی افتراقی)',
-        'LDH، اسید اوریک، پتاسیم، کلسیم، فسفات، کراتینین (خطر لیز تومور)',
-        'فلوسیتومتری و مشاورهٔ فوری هماتولوژی',
-        'BCR-ABL در صورت گرانولوسیتوز/بازوفیلی؛ ارزیابی لوکوستاز'
+        'LDH، اسید اوریک، پتاسیم، کلسیم، فسفات، کراتینین (خطر لیز تومور/TLS) و انعقاد (خطر DIC)',
+        'فلوسیتومتری و مشاورهٔ فوری/اورژانسی هماتولوژی-انکولوژی',
+        'BCR-ABL در صورت گرانولوسیتوز/بازوفیلی؛ ارزیابی بالینی علائم لوکوستاز (نه فقط از عدد WBC)'
+      ]);
+    } else if (wbcMarked) {
+      addW('marked_leuk', 'ارزیابی لوکوسیتوز شدید (Marked Leukocytosis، WBC 50–100)', [
+        'لام خون محیطی فوری و شمارش دستی افتراقی (بلست‌ها، شیفت چپ)',
+        'ارزیابی فوری علائم لوکوستاز (تنگی نفس، تغییر هوشیاری، تاری دید، پریاپیسم) مستقل از عدد WBC',
+        'LDH، اسید اوریک، پتاسیم، کلسیم، فسفات، کراتینین در صورت شک به لوسمی/بار توموری بالا',
+        'BCR-ABL/JAK2 در صورت بازوفیلی؛ فلوسیتومتری و مشاورهٔ هماتولوژی در صورت بلست/سیتوپنی'
       ]);
     } else if (wbcHigh) {
       addW('leukocytosis', 'ارزیابی لوکوسیتوز', [
         'لام خون محیطی و شمارش دستی افتراقی',
         'CRP/ESR و کشت در صورت تب/عفونت',
         'BCR-ABL/JAK2 در صورت بازوفیلی یا پایدار بودن'
+      ]);
+    }
+    if (symptoms) {
+      addW('leukostasis', 'ارزیابی فوری علائم مشکوک به لوکوستاز (مستقل از WBC)', [
+        'لوکوستاز تشخیص بالینی است: ارزیابی فوری تنگی نفس، تغییر هوشیاری، تاری دید یا پریاپیسم و معاینهٔ نورولوژیک/چشمی/تنفسی',
+        'مشاورهٔ فوری/اورژانسی هماتولوژی-انکولوژی و بررسی فوری CBC/PBS',
+        'ساپورت حمایتی و اقدامات کاهش سریع لکوسیت طبق پروتکل در هایپرلکوسیتوز علامت‌دار (مثل هیدراسیون، سیتوریداکشن/لکوفرزیس در اندیکاسیون)',
+        'از تأخیر در ارجاع به خاطر کم بودن WBC خودداری کن — علائم، فوریت را تعیین می‌کنند'
       ]);
     }
     if ((anc && anc.value < 1500) || wbcLow) {
@@ -1324,21 +1487,21 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         'تکرار CBC + لام؛ در نوتروپنی شدید/پایدار: ارزیابی مغز استخوان'
       ]);
     }
-    if (!wbcHyper && alc && alc.value > 4000) {
+    if (!wbcSevere && alc && alc.value > 4000) {
       addW('lymphocytosis', 'ارزیابی لنفوسیتوز', [
         'لام خون محیطی (اسمج‌سل، بلست)',
         'فلوسیتومتری در صورت پایدار بودن > 5000 یا بزرگسال مسن',
         'سیرولوژی EBV/CMV/HIV/HCV'
       ]);
     }
-    if (!wbcHyper && aec && aec.value > 500) {
+    if (!wbcSevere && aec && aec.value > 500) {
       addW('eos', 'ارزیابی ائوزینوفیلی', [
         'تکرار CBC افتراقی',
         'شرح آلرژی/دارو؛ آزمایش انگل مدفوع؛ IgE',
         'در > 1500: ارزیابی درگیری ارگان (قلب، ریه، عصب) و هماتولوژی'
       ]);
     }
-    if (!wbcHyper && ((amc && amc.value > 800) || (abc && abc.value > 200))) {
+    if (!wbcSevere && ((amc && amc.value > 800) || (abc && abc.value > 200))) {
       addW('mono_baso', 'ارزیابی مونوسیتوز/بازوفیلی', [
         'لام خون محیطی',
         'در بازوفیلی: BCR-ABL (CML) و پنل MPN (JAK2/CALR/MPL)',
@@ -1347,12 +1510,20 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     }
     if (pltLow && (isolatedThrombo || (!pancytopenia && !wbcHigh))) {
       addW('thrombocytopenia', 'ارزیابی ترومبوسیتوپنی', [
-        'لام خون محیطی و بازبینی کلامپ پلاکتی',
-        'تکرار CBC با لولهٔ سیترات در صورت شک به کلامپ EDTA',
+        'لام خون محیطی و بازبینی کلامپ پلاکتی (شیستوسیت، شواهد تخریب/تولید)',
+        'تکرار CBC در لولهٔ جایگزین: سیترات سدیم/لولهٔ درآبی یا هپارین/MgSO₄ طبق پروتکل آزمایشگاه، در صورت شک به کلامپ EDTA یا عدم همخوانی با شرح‌حال',
+        'تصمیم ترانسفیوژن پلاکت بر پایهٔ خونریزی فعال، بستر بالینی، علت زمینه‌ای و پروسیجر برنامه‌ریزی‌شده — نه شمارش پلاکت به‌تنهایی',
         'PT/PTT/فیبرینوژن/D-dimer اگر DIC مطرح است',
         'HIV، HCV، آزمون کبدی و بازبینی داروها',
         'در شک به TTP: LDH، شیستوسیت، ADAMTS13 — اورژانس',
         'anti-PF4 در صورت مواجهه با هپارین و افت ۵–۱۰ روزه'
+      ]);
+    }
+    if (nrbcHigh || igHigh) {
+      addW('nrbc_ig', 'ارزیابی NRBC / گرانولوسیت‌های نابالغ (IG)', [
+        'لام خون محیطی (PBS) با شمارش دستی افتراقی و بازبینی کلامپ/بلست',
+        'اگر NRBC بالا است: تصحیح WBC خودکار و بررسی همولیز (LDH، هاپتوگلوبین، بیلی‌روبین)، خونریزی حاد، هیپوکسی شدید و واکنش لکوااریتروبلاستیک (میلوفیبروز/MDS/MPN/انفیلتراسیون)',
+        'اگر IG بالا است: بررسی عفونت شدید/سپسیس، التهاب، دارو/استروئید و نئوپلاسم میلوئید؛ کشت و ارزیابی مغز استخوان در صورت پایدار بودن'
       ]);
     }
     if (pltHigh) {
@@ -1386,6 +1557,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         else if (st === 'normal') { tone = 'ok'; text = 'نرمال'; }
         else if (st === 'low') { tone = 'warn'; text = 'پایین'; }
         else if (st === 'high') { tone = 'hi'; text = 'بالا'; }
+        if (k === 'bands' || k === 'ig') { tone = 'muted'; text = ''; }
+        if (k === 'nrbc') { tone = x > 0 ? 'warn' : 'muted'; text = x > 0 ? 'غیرطبیعی در بالغ' : ''; }
         if (k === 'hb' && x < 7) { tone = 'crit'; text = 'بحرانی · پایین'; }
         if (k === 'wbc' && (x < 1.5 || x > 50)) { tone = 'crit'; text = x > 50 ? 'بحرانی · بالا' : 'بحرانی · پایین'; }
         if (k === 'plt' && (x < 20 || x > 1000)) { tone = 'crit'; text = x > 1000 ? 'بحرانی · بالا' : 'بحرانی · پایین'; }
@@ -1401,8 +1574,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       return list.filter(function (k) { return v[k] !== null; }).map(row);
     }
     var rows = {
-      rbc: mkRows(['hb', 'hct', 'rbc', 'mcv', 'mch', 'mchc', 'rdw', 'retic']),
-      wbc: mkRows(['wbc', 'neut', 'lymph', 'mono', 'eos', 'baso']),
+      rbc: mkRows(['hb', 'hct', 'rbc', 'mcv', 'mch', 'mchc', 'rdw', 'retic', 'rethe', 'nrbc']),
+      wbc: mkRows(['wbc', 'neut', 'lymph', 'mono', 'eos', 'baso', 'bands', 'ig']),
       plt: mkRows(['plt', 'mpv'])
     };
 
@@ -1422,13 +1595,18 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     else if (mcvEff !== null && mcvEff >= 80 && v.rdw !== null && v.hb !== null) addIdx('Green & King', '—', '', 'فقط در MCV < 80', 'muted');
     if (ret.corrected !== null) addIdx('رتیکولوسیت تصحیح‌شده', fx(ret.corrected, 2), '%', 'Retic × Hct ÷ 45', 'muted');
     if (ret.rpi !== null) addIdx('RPI — شاخص تولید رتیکولوسیت', fx(ret.rpi, 2), '', anLow ? ret.tag : 'فقط در آنمی تفسیر می‌شود', anLow ? ret.tone : 'muted');
+    if (ret.arc !== null) addIdx('ARC — شمارش مطلق رتیکولوسیت', fx(ret.arc, 1), '×10⁹/L', ret.arcTag, ret.arcTone);
+    if (v.rethe !== null) addIdx('Ret-He — رتیکولوسیت Hb معادل', fx(v.rethe, 1), 'pg', retHeLow ? 'پایین (< 28 pg) — آهن محدودکنندهٔ اریتروپویز' : 'نرمال (≥ 28 pg)', retHeLow ? 'warn' : 'ok');
+    if (wbcCorrected !== null) addIdx('WBC تصحیح‌شده برای NRBC', fx(wbcCorrected, 2), '×10³/µL', 'تصحیح با NRBC / 100 WBC', 'warn');
 
     /* ---------- 17. pattern summary ---------- */
     var patterns = {
       anemia: anLow, anemiaClass: anemia.patternId, mcvClass: mcvClass, rdwHigh: rdwHigh,
       anemiaSeverity: anemia.severity,
       erythrocytosis: erythroPresent,
-      leukocytosis: wbcHigh, leukopenia: wbcLow, hyperleukocytosis: wbcHyper, severeLeukopenia: wbcSevLow,
+      leukocytosis: wbcHigh, leukopenia: wbcLow, markedLeukocytosis: wbcMarked, hyperleukocytosis: wbcHyper, severeLeukocyteCount: wbcSevere, severeLeukopenia: wbcSevLow,
+      symptomEscalation: symptoms, plateletClumpSuspect: clump, igHigh: igHigh, nrbcHigh: nrbcHigh, retHeLow: retHeLow,
+      arcLow: ret.arc !== null && ret.arc < 25, arcHigh: ret.arc !== null && ret.arc > 100,
       neutropeniaSevere: !!(anc && anc.grade === 'severe'),
       neutropeniaModerate: !!(anc && anc.grade === 'moderate'),
       neutropeniaMild: !!(anc && anc.grade === 'mild'),
@@ -1453,7 +1631,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     KEYS.forEach(function (k) { if (status[k] === 'low' || status[k] === 'high') abnormalCount++; });
     if (flags.length || patterns.neutropeniaSevere || patterns.neutropeniaModerate || patterns.neutropeniaMild ||
         patterns.lymphopenia || patterns.lymphocytosis || patterns.eosinophilia || patterns.hypereosinophilia ||
-        patterns.monocytosis || patterns.basophilia || patterns.mchcHigh) abnormalCount++;
+        patterns.monocytosis || patterns.basophilia || patterns.mchcHigh || patterns.igHigh || patterns.nrbcHigh ||
+        patterns.retHeLow || patterns.arcLow || patterns.arcHigh) abnormalCount++;
     patterns.anyAbnormal = abnormalCount > 0;
 
     /* ---------- 18. overall banner ---------- */
@@ -1469,6 +1648,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       function chip(text, tone) { chips.push({ text: text, tone: tone || 'warn' }); }
       var title = null;
       if (wbcHyper) title = 'هایپرلوکوسیتوز شدید';
+      else if (symptoms) title = 'علائم مشکوک به لوکوستاز — ارزیابی اورژانسی';
+      else if (wbcMarked) title = 'لوکوسیتوز شدید (Marked Leukocytosis)';
       else if (pancytopenia) title = 'پانسیتوپنی' + (mcvClass ? ' ' + CLASS_SHORT[mcvClass] : '');
       else if (pltSevLow && isolatedThrombo) title = 'ترومبوسیتوپنی شدید ایزوله';
       else if (anc && anc.grade === 'severe') title = 'نوتروپنی شدید (ANC < 500)';
@@ -1490,7 +1671,9 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       }
       if (erythroPresent && title !== 'اریتروسیتوز') chip('اریتروسیتوز', 'warn');
       if (wbcHyper && title !== 'هایپرلوکوسیتوز شدید') chip('هایپرلوکوسیتوز', 'crit');
-      if (wbcHigh && !wbcHyper && title !== 'لوکوسیتوز') chip('لوکوسیتوز', 'warn');
+      if (wbcMarked && title !== 'لوکوسیتوز شدید (Marked Leukocytosis)') chip('لوکوسیتوز شدید', 'crit');
+      if (symptoms && title !== 'علائم مشکوک به لوکوستاز — ارزیابی اورژانسی') chip('علائم مشکوک به لوکوستاز', 'crit');
+      if (wbcHigh && !wbcSevere && title !== 'لوکوسیتوز') chip('لوکوسیتوز', 'warn');
       if (wbcLow && title !== 'لوکوپنی') chip('لوکوپنی', 'warn');
       if (anc && anc.grade === 'severe' && title !== 'نوتروپنی شدید (ANC < 500)') chip('نوتروپنی شدید', 'crit');
       if (anc && anc.grade === 'moderate' && title !== 'نوتروپنی متوسط') chip('نوتروپنی متوسط', 'crit');
@@ -1506,6 +1689,10 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       if (bicytopenia && !pancytopenia) chip('بایسیتوپنی', 'warn');
       if (pancytopenia && title.indexOf('پانسیتوپنی') === -1) chip('پانسیتوپنی', 'crit');
       if (patterns.mchcHigh) chip('MCHC بالا', 'crit');
+      if (patterns.igHigh) chip('IG بالا', 'warn');
+      if (patterns.nrbcHigh) chip('NRBC', 'warn');
+      if (patterns.retHeLow) chip('Ret-He پایین', 'warn');
+      if (clump) chip('شک به کلامپ پلاکتی', 'warn');
 
       overall.chips = chips;
       if (flags.length) overall.level = 'critical';
@@ -1518,7 +1705,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     }
 
     return {
-      profile: profile, profileFa: P.fa,
+      profile: profile, profileFa: profileFa, trimester: trimester, trimesterFa: trimesterFa,
+      symptoms: symptoms, clump: clump,
       empty: !hasData && invalid.length === 0,
       hasData: hasData, invalid: invalid, missing: missing,
       v: v, ranges: ranges, status: status, rows: rows,
@@ -1526,7 +1714,7 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         mcvCalc: mcvCalc, mchcCalc: mchcCalc, mchCalc: mchCalc,
         mentzer: mentzer, greenKing: greenKing,
         anc: anc, alc: alc, aec: aec, amc: amc, abc: abc, nlr: nlr,
-        retic: ret
+        retic: ret, wbcCorrected: wbcCorrected, retHeLow: retHeLow, igHigh: igHigh, nrbcHigh: nrbcHigh
       },
       ret: ret,
       indexList: indexList,
@@ -1578,12 +1766,12 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       expect: { patternId: 'normo_hypo', pancytopenia: true, flagsInclude: ['pancytopenia', 'plt_lt_50'], ancGrade: 'moderate', rpiBelow: 2 }
     },
     {
-      id: 5, chip: 'لوکمی حاد / هایپرلوکوسیتوز',
-      title: 'کیس ۵ — هایپرلوکوسیتوز: لوکمی حاد یا واکنش لوکموئید؟',
+      id: 5, chip: 'لوکمی حاد / لوکوسیتوز شدید',
+      title: 'کیس ۵ — لوکوسیتوز شدید (Marked Leukocytosis): لوکمی حاد یا واکنش لوکموئید؟',
       lead: 'مرد ۵۲ ساله با تب، ضعف شدید و کبودی‌های جدید؛ غدد لنفاوی کوچک گردنی.',
       dataLtr: 'Hb 8.1 · Hct 24.3 · RBC 2.72 · MCV 89.3 · MCH 29.8 · MCHC 33.3 · RDW 15.6 | WBC 68.4 · N 12 · L 78 · M 6 · E 2 · B 2 | PLT 42 · MPV 9.0 | Retic 0.9',
       inputs: { profile: 'male', hb: '8.1', hct: '24.3', rbc: '2.72', mcv: '89.3', mch: '29.8', mchc: '33.3', rdw: '15.6', wbc: '68.4', neut: '12', lymph: '78', mono: '6', eos: '2', baso: '2', plt: '42', mpv: '9.0', retic: '0.9' },
-      expect: { patternId: 'normo_hypo', flagsInclude: ['wbc_gt_50', 'plt_lt_50'], hyperleukocytosis: true, bicytopenia: true, ancGrade: 'high', rpiBelow: 2 }
+      expect: { patternId: 'normo_hypo', flagsInclude: ['wbc_gt_50', 'plt_lt_50'], hyperleukocytosis: false, markedLeukocytosis: true, bicytopenia: true, ancGrade: 'high', rpiBelow: 2 }
     },
     {
       id: 6, chip: 'نوتروپنی شدید',
@@ -1630,11 +1818,14 @@ Retic takes 3–5 days to rise after acute bleeding</div>
   function qs(sel, root) { return (root || doc).querySelector(sel); }
   function qsa(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
 
-  var FIELD_KEYS = ['hb','hct','rbc','mcv','mch','mchc','rdw','wbc','neut','lymph','mono','eos','baso','plt','mpv','retic'];
+  var FIELD_KEYS = ['hb','hct','rbc','mcv','mch','mchc','rdw','wbc','neut','lymph','mono','eos','baso','bands','ig','plt','mpv','retic','rethe','nrbc'];
   var DIFF_KEYS = ['neut','lymph','mono','eos','baso'];
   var TABS = ['interp', 'cases', 'ref'];
   var K_TAB = 'cbc.tab';
   var K_PROFILE = 'cbc.profile';
+  var K_TRIM = 'cbc.trimester';
+  var K_SYM = 'cbc.symptoms';
+  var K_CLUMP = 'cbc.clump';
   function kF(k) { return 'cbc.f.' + k; }
 
   function sGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -1691,30 +1882,67 @@ Retic takes 3–5 days to rise after acute bleeding</div>
 
   /* ---------- state ---------- */
   var currentProfile = 'male';
+  var currentTrimester = 'T1';
   var resultEl = null;
   var ddxOpen = true;
 
   var PROFILE_NOTE = {
     male: 'محدودهٔ مرجع بزرگسال مرد: Hb 13.5–17.5 g/dL · Hct 41–53٪ · RBC 4.5–5.9 ×10⁶/µL',
-    female: 'محدودهٔ مرجع بزرگسال زن: Hb 12.0–15.5 g/dL · Hct 36–46٪ · RBC 4.0–5.2 ×10⁶/µL',
-    pregnant: 'آستانهٔ Hb آنمی در بارداری: کمتر از 11.0 در سه ماههٔ ۱ و ۳ و کمتر از 10.5 در سه ماههٔ ۲ (WHO). بازهٔ Hct و RBC فقط تقریبی است (همودیلوشن فیزیولوژیک).'
+    female: 'محدودهٔ مرجع بزرگسال زن: Hb 12.0–15.5 g/dL · Hct 36–46٪ · RBC 4.0–5.2 ×10⁶/µL'
   };
+  var TRIM_META = {
+    T1: { fa: 'سه‌ماهه اول', hb: '11.0' },
+    T2: { fa: 'سه‌ماهه دوم', hb: '10.5' },
+    T3: { fa: 'سه‌ماهه سوم', hb: '11.0' }
+  };
+  function profileNoteText(p) {
+    if (p === 'pregnant') {
+      var tm = TRIM_META[currentTrimester] || TRIM_META.T1;
+      return 'آستانهٔ Hb آنمی در بارداری (WHO) — ' + tm.fa + ' (' + currentTrimester + '): کمتر از ' + tm.hb + ' g/dL (T1/T3 < 11.0 و T2 < 10.5). این آستانه در تشخیص آنمی و پانسیتوپنی/بایسیتوپنی اعمال می‌شود. بازهٔ Hct و RBC فقط تقریبی است (همودیلوشن فیزیولوژیک).';
+    }
+    return PROFILE_NOTE[p] || PROFILE_NOTE.male;
+  }
+  function updateProfileNote() {
+    var note = qs('#profile-note');
+    if (note) { note.innerHTML = esc(profileNoteText(currentProfile)); isoNode(note); }
+  }
 
   function fieldEl(k) { return qs('input[data-k="' + k + '"]'); }
   function readInputs() {
-    var raw = { profile: currentProfile };
+    var raw = { profile: currentProfile, trimester: currentTrimester };
     FIELD_KEYS.forEach(function (k) { var el = fieldEl(k); raw[k] = el ? el.value : ''; });
+    var symEl = qs('#sym-chk'), clumpEl = qs('#clump-chk');
+    raw.symptoms = !!(symEl && symEl.checked);
+    raw.clump = !!(clumpEl && clumpEl.checked);
     return raw;
   }
-  function setProfile(p, save) {
+  function setTrimester(t, save) {
+    if (t !== 'T2' && t !== 'T3') t = 'T1';
+    currentTrimester = t;
+    qsa('[data-trimester]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-trimester') === currentTrimester ? 'true' : 'false');
+    });
+    updateProfileNote();
+    if (save) sSet(K_TRIM, currentTrimester);
+  }
+  function setProfile(p, save, keepTrimester) {
     if (p !== 'female' && p !== 'pregnant') p = 'male';
+    var prev = currentProfile;
     currentProfile = p;
+    if (save && p === 'pregnant' && prev !== 'pregnant' && !keepTrimester) currentTrimester = 'T1';
     qsa('[data-profile]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-profile') === currentProfile ? 'true' : 'false');
     });
-    var note = qs('#profile-note');
-    if (note) { note.innerHTML = esc(PROFILE_NOTE[currentProfile]); isoNode(note); }
-    if (save) sSet(K_PROFILE, currentProfile);
+    var triWrap = qs('#tri-wrap');
+    if (triWrap) triWrap.hidden = currentProfile !== 'pregnant';
+    qsa('[data-trimester]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-trimester') === currentTrimester ? 'true' : 'false');
+    });
+    updateProfileNote();
+    if (save) {
+      sSet(K_PROFILE, currentProfile);
+      if (currentProfile === 'pregnant') sSet(K_TRIM, currentTrimester);
+    }
   }
   function switchTab(name, save) {
     if (TABS.indexOf(name) === -1) name = 'interp';
@@ -1887,7 +2115,9 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     });
   }
   function applyCase(c) {
-    setProfile(c.inputs.profile || 'male', true);
+    var prof = c.inputs.profile || 'male';
+    setProfile(prof, true);
+    if (prof === 'pregnant') setTrimester(c.inputs.trimester || 'T1', true);
     FIELD_KEYS.forEach(function (k) {
       var val = (c.inputs[k] === undefined || c.inputs[k] === null) ? '' : String(c.inputs[k]);
       var inp = fieldEl(k);
@@ -1896,6 +2126,9 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       inp.classList.remove('bad');
       if (val === '') sDel(kF(k)); else sSet(kF(k), val);
     });
+    var symEl = qs('#sym-chk'), clumpEl = qs('#clump-chk');
+    if (symEl) { symEl.checked = false; sDel(K_SYM); }
+    if (clumpEl) { clumpEl.checked = false; sDel(K_CLUMP); }
     compute();
   }
 
@@ -1904,6 +2137,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     resultEl = qs('#result');
     var sp = sGet(K_PROFILE);
     currentProfile = (sp === 'female' || sp === 'pregnant') ? sp : 'male';
+    var st = sGet(K_TRIM);
+    currentTrimester = (st === 'T2' || st === 'T3') ? st : 'T1';
 
     FIELD_KEYS.forEach(function (k) {
       var v = sGet(kF(k));
@@ -1914,12 +2149,30 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         inp.classList.toggle('bad', CBC.num(v) === null);
       }
     });
+    var symEl = qs('#sym-chk');
+    if (symEl) {
+      symEl.checked = sGet(K_SYM) === '1';
+      symEl.addEventListener('change', function () { sSet(K_SYM, symEl.checked ? '1' : '0'); compute(); });
+    }
+    var clumpEl = qs('#clump-chk');
+    if (clumpEl) {
+      clumpEl.checked = sGet(K_CLUMP) === '1';
+      clumpEl.addEventListener('change', function () { sSet(K_CLUMP, clumpEl.checked ? '1' : '0'); compute(); });
+    }
 
     qsa('[data-profile]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-profile');
         if (p === currentProfile) return;
         setProfile(p, true);
+        compute();
+      });
+    });
+    qsa('[data-trimester]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-trimester');
+        if (t === currentTrimester) return;
+        setTrimester(t, true);
         compute();
       });
     });
@@ -1943,6 +2196,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
           inp.classList.remove('bad');
           sDel(kF(k));
         });
+        if (symEl) { symEl.checked = false; sDel(K_SYM); }
+        if (clumpEl) { clumpEl.checked = false; sDel(K_CLUMP); }
         compute();
       });
     }
@@ -1977,7 +2232,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       });
     }
 
-    setProfile(currentProfile, false);
+    setProfile(currentProfile, false, true);
+    setTrimester(currentTrimester, false);
     isoNode(qs('#panel-ref'));
     qsa('.p-iso').forEach(isoNode);
     buildCases();
