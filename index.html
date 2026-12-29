@@ -2335,5 +2335,12 @@ Retic takes 3–5 days to rise after acute bleeding</div>
   else init();
 })();
 </script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
