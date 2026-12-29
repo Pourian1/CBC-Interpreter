@@ -972,12 +972,12 @@ Retic takes 3–5 days to rise after acute bleeding</div>
         else if (rdwHigh === false) { anemia.patternId = 'micro_rdw_normal'; anemia.headline = 'آنمی میکروسیتیک با RDW نرمال — تالاسمی تریت مطرح است'; }
         else { anemia.patternId = 'micro_only'; anemia.headline = 'آنمی میکروسیتیک'; }
       } else if (mcvClass === 'normocytic') {
-        if (ret.rpi !== null && ret.rpi >= 2) { anemia.patternId = 'normo_hyper'; anemia.headline = 'آنمی نورموسیتیک با پاسخ رتیکولوسیتی مناسب/افزایش‌یافته (RPI ≥ 2) — همولیز یا خونریزی مطرح است'; }
+        if (ret.rpi !== null && ret.rpi >= 2) { anemia.patternId = 'normo_hyper'; anemia.headline = 'آنمی نورموسیتیک با پاسخ مناسب/افزایش‌یافتهٔ مغز استخوان (RPI ≥ 2) — همولیز، خونریزی یا بازیابی پس از درمان مطرح است'; }
         else if (ret.rpi !== null) { anemia.patternId = 'normo_hypo'; anemia.headline = 'آنمی نورموسیتیک هیپوپرولیفراتیو (RPI < 2)'; }
         else if (rdwHigh === true) { anemia.patternId = 'normo_rdw_high'; anemia.headline = 'آنمی نورموسیتیک با RDW بالا'; }
         else { anemia.patternId = 'normo_unclassified'; anemia.headline = 'آنمی نورموسیتیک'; }
       } else {
-        if (ret.rpi !== null && ret.rpi >= 2) { anemia.patternId = 'macro_hyper'; anemia.headline = 'آنمی ماکروسیتیک با پاسخ رتیکولوسیتی مناسب/افزایش‌یافته (RPI ≥ 2) — همولیز یا خونریزی مطرح است'; }
+        if (ret.rpi !== null && ret.rpi >= 2) { anemia.patternId = 'macro_hyper'; anemia.headline = 'آنمی ماکروسیتیک با پاسخ مناسب/افزایش‌یافتهٔ مغز استخوان (RPI ≥ 2) — همولیز، خونریزی یا بازیابی پس از درمان مطرح است'; }
         else if (rdwHigh === true) { anemia.patternId = 'macro_megaloblastic'; anemia.headline = 'آنمی ماکروسیتیک با RDW بالا — الگوی مگالوبلاستیک'; }
         else if (rdwHigh === false) { anemia.patternId = 'macro_nonmegaloblastic'; anemia.headline = 'آنمی ماکروسیتیک با RDW نرمال — غیرمگالوبلاستیک'; }
         else { anemia.patternId = 'macro_only'; anemia.headline = 'آنمی ماکروسیتیک'; }
