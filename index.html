@@ -423,9 +423,9 @@ ul,ol{padding:0;list-style:none;}
 
       <article class="card span2">
         <h2 class="rt">شاخص‌ها و فرمول‌ها</h2>
-        <div class="formula ltr" dir="ltr">Rule of Three    Hb (g/dL) × 3 ≈ Hct (%)          warn if > 10% off
+        <div class="formula ltr" dir="ltr">Rule of Three    Hb (g/dL) × 3 ≈ Hct (%)          rough plausibility check (not strict diagnostic rule)
 MCHC             Hb ÷ Hct × 100             warn if > 5% off entered MCHC
-MCV              Hct ÷ RBC × 10             warn if > 6% off entered MCV
+MCV              Hct × 10 ÷ RBC             warn if > tolerance (default 6%, configurable) off entered MCV
 MCH              Hb ÷ RBC × 10
 Mentzer          MCV ÷ RBC                  ONLY if MCV < 80:  > 13 IDA · < 13 thal trait
 Green &amp; King   (MCV² × RDW) ÷ (100 × Hb)  ONLY if MCV < 80:  < 65 thal trait · > 65 IDA
@@ -693,6 +693,9 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     var symptoms = truthy(raw.symptoms);
     var clump = truthy(raw.clump);
     var neutIncludesBands = truthy(raw.neutIncludesBands);
+    var DEFAULT_MCV_TOL_PCT = 6;
+    var rawMcvTol = (raw.mcvTolPct !== null && raw.mcvTolPct !== undefined && String(raw.mcvTolPct).trim() !== '') ? num(raw.mcvTolPct) : null;
+    var mcvTolPct = (rawMcvTol !== null && rawMcvTol > 0 && rawMcvTol <= 50) ? rawMcvTol : DEFAULT_MCV_TOL_PCT;
     var profileFa = P.fa + (trimester ? ' · ' + trimesterFa : '');
 
     /* ---------- 1. parse ---------- */
@@ -1197,16 +1200,19 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     invalid.forEach(function (k) {
       addC('invalid_' + k, 'warn', 'مقدار «' + rawS[k] + '» برای ' + META[k].fa + ' عدد معتبر نیست و نادیده گرفته شد.');
     });
-    if (v.hb !== null && v.hct !== null) {
+    if (v.hb !== null && v.hct !== null && v.hct > 0) {
       var expHb = v.hct / 3;
       var dev3 = ((v.hb - expHb) / expHb) * 100;
-      if (Math.abs(dev3) > 10) {
-        var why3 = 'خطای اندازه‌گیری/نمونه، میکروسیتوز شدید، هموگلوبینوپاتی یا همولیز را بررسی کن.';
-        if (mchcEval !== null && mchcEval > 36.5) why3 = 'این انحراف با MCHC بالا سازگار است (اسفروسیتوز/همولیز)؛ خطای نمونه را هم بررسی کن.';
-        else if (mcvClass === 'microcytic') why3 = 'در میکروسیتوز شدید Hb نسبت به Hct کمتر می‌شود؛ خطای اندازه‌گیری/نمونه را هم بررسی کن.';
-        addC('rule3', 'warn', 'قاعدهٔ سه‌گانه: Hb ' + fx(v.hb, 1) + ' در برابر Hct ÷ 3 = ' + fx(expHb, 1) + ' (اختلاف ' + fx(Math.abs(dev3), 1) + '٪ بیشتر از ۱۰٪). ' + why3);
+      var absDev3 = Math.abs(dev3);
+      if (absDev3 > 10) {
+        var severity3 = absDev3 > 20 ? 'انحراف قابل‌توجه' : 'انحراف متوسط';
+        var why3 = 'این قاعده فقط یک بررسی تقریبی معقول‌بودن است (نه معیار تشخیصی قطعی) و اختلاف آن به‌تنهایی خطای قطعی آزمایشگاه محسوب نمی‌شود.';
+        if (mchcEval !== null && mchcEval > 36.5) why3 += ' با MCHC بالا (اسفروسیتوز/همولیز) سازگار است؛ گزارش اصلی را هم ببین.';
+        else if (mcvClass === 'microcytic') why3 += ' در میکروسیتوز ممکن است Hb نسبت به Hct پایین‌تر باشد؛ گزارش اصلی و واحدها را بازبینی کن.';
+        else why3 += ' خطای رونویسی/واحدها، همولیز، هموگلوبینوپاتی یا غلیظ‌شدن خون را در کنار گزارش اصلی بررسی کن.';
+        addC('rule3', 'warn', 'قاعدهٔ سه‌گانه (بررسی تقریبی معقول‌بودن): Hb ' + fx(v.hb, 1) + ' در برابر Hct ÷ 3 = ' + fx(expHb, 1) + ' — ' + severity3 + ' (' + fx(absDev3, 1) + '٪). ' + why3);
       } else {
-        addC('rule3', 'ok', 'قاعدهٔ سه‌گانه: Hb ' + fx(v.hb, 1) + ' ≈ Hct ÷ 3 = ' + fx(expHb, 1) + ' (اختلاف ' + fx(Math.abs(dev3), 1) + '٪) — سازگار.');
+        addC('rule3', 'ok', 'قاعدهٔ سه‌گانه (بررسی تقریبی معقول‌بودن، نه معیار قطعی): Hb ' + fx(v.hb, 1) + ' ≈ Hct ÷ 3 = ' + fx(expHb, 1) + ' (اختلاف ' + fx(absDev3, 1) + '٪) — سازگار.');
       }
       if (v.wbc !== null && v.wbc > 50) addC('rule3_leuk', 'info', 'با WBC > 50 ×10³/µL، قاعدهٔ سه‌گانه (Hb ≈ Hct/3) قابل اعتماد نیست؛ MCV/MCHC محاسبه‌شده را هم با احتیاط ببین.');
     }
@@ -1219,10 +1225,14 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     }
     if (v.mcv !== null && mcvCalc !== null) {
       var devm = ((v.mcv - mcvCalc) / mcvCalc) * 100;
-      if (Math.abs(devm) > 6) addC('mcv_check', 'warn', 'MCV ثبت‌شده ' + fx(v.mcv, 1) + ' با محاسبهٔ Hct ÷ RBC × 10 = ' + fx(mcvCalc, 1) + ' اختلاف ' + fx(Math.abs(devm), 1) + '٪ دارد (> ۶٪) — بازبینی کن.');
-      else addC('mcv_check', 'ok', 'MCV ثبت‌شده با Hct ÷ RBC × 10 (' + fx(mcvCalc, 1) + ') هماهنگ است (اختلاف ' + fx(Math.abs(devm), 1) + '٪).');
+      var absDevm = Math.abs(devm);
+      if (absDevm > mcvTolPct) {
+        addC('mcv_check', 'warn', 'عدم تطابق MCV: مقدار گزارش‌شده ' + fx(v.mcv, 1) + ' fL در برابر MCV محاسبه‌شده (Hct × 10 ÷ RBC) = ' + fx(mcvCalc, 1) + ' fL — اختلاف ' + fx(absDevm, 1) + '٪ (> آستانهٔ ' + fx(mcvTolPct, 1) + '٪). رونویسی اعداد، واحدها و برگهٔ اصلی آزمایشگاه را بررسی کن؛ هیچ مقدار واردشده‌ای خودکار بازنویسی نمی‌شود.');
+      } else {
+        addC('mcv_check', 'ok', 'MCV گزارش‌شده (' + fx(v.mcv, 1) + ' fL) با MCV محاسبه‌شده (Hct × 10 ÷ RBC = ' + fx(mcvCalc, 1) + ' fL) سازگار است (اختلاف ' + fx(absDevm, 1) + '٪ ≤ آستانهٔ ' + fx(mcvTolPct, 1) + '٪).');
+      }
     } else if (v.mcv === null && mcvCalc !== null) {
-      addC('mcv_calc', 'info', 'MCV محاسبه‌شده از Hct و RBC = ' + fx(mcvCalc, 1) + ' fL.');
+      addC('mcv_calc', 'info', 'MCV محاسبه‌شده از Hct × 10 ÷ RBC = ' + fx(mcvCalc, 1) + ' fL.');
     }
     /* وقتی Neut گزارش‌شده خودش شامل باندهاست (neutIncludesBands)، Bands دوباره در جمع افتراقی افزوده نمی‌شود. */
     var bandsInSum = v.bands !== null && !neutIncludesBands;
@@ -1757,7 +1767,7 @@ Retic takes 3–5 days to rise after acute bleeding</div>
       hasData: hasData, invalid: invalid, missing: missing,
       v: v, ranges: ranges, status: status, rows: rows,
       idx: {
-        mcvCalc: mcvCalc, mchcCalc: mchcCalc, mchCalc: mchCalc,
+        mcvCalc: mcvCalc, mcvTolPct: mcvTolPct, mchcCalc: mchcCalc, mchCalc: mchCalc,
         mentzer: mentzer, greenKing: greenKing,
         anc: anc, alc: alc, aec: aec, amc: amc, abc: abc, nlr: nlr,
         retic: ret, wbcCorrected: wbcCorrected, retHeLow: retHeLow, igHigh: igHigh, nrbcHigh: nrbcHigh
@@ -1852,7 +1862,8 @@ Retic takes 3–5 days to rise after acute bleeding</div>
     PROFILES: PROFILES,
     SHARED_RANGES: SHARED_RANGES,
     META: META,
-    rangeFor: rangeFor
+    rangeFor: rangeFor,
+    DEFAULT_MCV_TOL_PCT: 6
   };
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 </script>
